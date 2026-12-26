@@ -1,0 +1,90 @@
+# Frankfurter API (OpenAPI 3.1.2)
+version: 2.1.1
+servers: https://api.frankfurter.dev/v2
+Frankfurter is an open-source API for current and historical foreign exchange rates published by central banks.
+
+global security: []
+
+## GET /coverage
+Get queryable history coverage Returns the first and last eligible observation dates at which /rates with the same base, quotes and providers returns at least one record. Defaults to the EUR-based daily blended feed. Supplying providers selects their history, including non-daily observations. Null bounds mean no queryable pair. Bounds are request dates, not necessarily returned record dates: a carried quote can predate the bridge required to convert its base. Interior gaps are possible. Bounds do not extend beyond stored observation dates merely because carry-forward can answer later requests. With several quotes, at least one must be available. Only base, quotes and providers are accepted.
+- query param base (string, optional) {"default": "EUR"}: Base currency (default: EUR)
+- query param quotes (string, optional): Comma-separated list of quote currencies to include
+- query param providers (string, optional): Comma-separated list of data providers to include. A provider key selects its default datasets; a dataset key such as NBP.B selects that dataset alone (see `datasets` on `/providers`). A single provider includes its stored non-currency series. Selecting multiple providers blends only registered curr
+- response 200: Coverage of the selected rate query {base: string, quotes: [string], providers: [string], start_date: ['string', 'null'], end_date: ['string', 'null']}
+- response 422: Invalid request {message: string}
+- response 503: The request deadline expired before the response could be computed, or the worker process is already running its limit o {message: string}
+
+## GET /rates
+Get exchange rates Returns exchange rates blended across providers. Without date params, returns the latest rates. Each record is a single currency pair. The response includes an identity record for the base currency (base equals quote, rate 1), subject to the quotes filter like any other record. Daily date ranges of any length are served, including full history. Limit: requests using `providers` or `expand=providers` recompute the blend per date, so at daily granularity they return 422 for ranges longer than 5 years. A single provider is exempt and serves any range. With `providers` naming 2 to 5 providers, a `quotes` list of at most 5 currencies lifts the cap; without `providers`, `expand=
+- query param date (string, optional): Specific date (YYYY-MM-DD). Cannot be combined with from/to.
+- query param from (string, optional): Start of date range (YYYY-MM-DD)
+- query param to (string, optional): End of date range (YYYY-MM-DD). Defaults to today.
+- query param base (string, optional) {"default": "EUR"}: Base currency (default: EUR)
+- query param quotes (string, optional): Comma-separated list of quote currencies to include
+- query param providers (string, optional): Comma-separated list of data providers to include. A provider key selects its default datasets; a dataset key such as NBP.B selects that dataset alone (see `datasets` on `/providers`). A single provider includes its stored non-currency series. Selecting multiple providers blends only registered curr
+- query param group (string, optional) {"enum": ["week", "month"]}: Downsample rates by time period. Only applies to date ranges. Weekly buckets cover ISO weeks (Monday to Sunday), dated on Monday; monthly buckets cover calendar months, dated on the first of the month.
+- query param expand (string, optional) {"enum": ["providers"]}: Comma-separated list of optional fields to include per record. Currently supports `providers`, which adds an array of `{ key, date, rate }` objects per record showing each provider's individual observation date and rate. Outliers excluded from the blend (and providers whose rate was overridden by a
+- response 200: Exchange rates [{date: string, base: string, quote: string, rate: number, providers: [{key: string, date: string, rate: number, excluded: boolean}]}]
+- response 422: Invalid request {message: string}
+- response 404: No data found {message: string}
+- response 503: The request deadline expired before the response could be computed, or the worker process is already running its limit o {message: string}
+
+## GET /rate/{base}/{quote}
+Get a single exchange rate pair Returns the blended exchange rate for a single currency pair. Without a date param, returns the latest rate. A same-currency pair returns the identity rate of 1.
+- path param base (string, required):
+- path param quote (string, required):
+- query param date (string, optional): Specific date (YYYY-MM-DD). Cannot be combined with from/to.
+- query param providers (string, optional): Comma-separated list of data providers to include. A provider key selects its default datasets; a dataset key such as NBP.B selects that dataset alone (see `datasets` on `/providers`). A single provider includes its stored non-currency series. Selecting multiple providers blends only registered curr
+- response 200: Exchange rate {date: string, base: string, quote: string, rate: number, providers: [{key: string, date: string, rate: number, excluded: boolean}]}
+- response 422: Invalid request {message: string}
+- response 404: No data found {message: string}
+- response 503: The request deadline expired before the response could be computed, or the worker process is already running its limit o {message: string}
+
+## GET /providers/{provider}
+Get a provider One entry from `/providers`, by key (case-insensitive).
+- path param provider (string, required): Provider key, case-insensitive. See `/providers` for the list.
+- response 200: Provider {key: string, name: string, country_code: ['string', 'null'], rate_type: ['string', 'null'], pivot_currency: ['string', 'null'], data_url: ['string', 'null'], terms_url: ['string', 'null'], start_date: ['string', 'null'], end_date: ['string', 'null'], publish_cadence: ['string', 'null'], frequency: string, publishes_missed: ['integer', 'null'], currencies: [string], unknown_currencies: [string], datasets: [{key: string, default: boolean, rate_type: ['string', 'null'], pivot_currency: ['string', 'null'], data_url: ['string', 'null'], start_date: ['string', 'null'], end_date: ['string', 'null'], publish_cadence: ['string', 'null'], frequency: string, publishes_missed: ['integer', 'null'], currencies: [string], unknown_currencies: [string]}]}
+- response 404: No data found {message: string}
+
+## GET /providers/{provider}/rates
+Get a provider's exchange rates Returns one provider's rates as published, unblended. Identical to `/rates?providers={provider}`: same parameters, same records, same limits. Native-base records carry the provider's published digits; other bases are derived. Sending `providers` here returns 422. Unknown provider returns 404.
+- path param provider (string, required): Provider or dataset key, case-insensitive, such as ECB or NBP.B. See `/providers` for the list.
+- query param date (string, optional): Specific date (YYYY-MM-DD). Cannot be combined with from/to.
+- query param from (string, optional): Start of date range (YYYY-MM-DD)
+- query param to (string, optional): End of date range (YYYY-MM-DD). Defaults to today.
+- query param base (string, optional) {"default": "EUR"}: Base currency (default: EUR)
+- query param quotes (string, optional): Comma-separated list of quote currencies to include
+- query param group (string, optional) {"enum": ["week", "month"]}: Downsample rates by time period. Only applies to date ranges. Weekly buckets cover ISO weeks (Monday to Sunday), dated on Monday; monthly buckets cover calendar months, dated on the first of the month.
+- query param expand (string, optional) {"enum": ["providers"]}: Comma-separated list of optional fields to include per record. Currently supports `providers`, which adds an array of `{ key, date, rate }` objects per record showing each provider's individual observation date and rate. Outliers excluded from the blend (and providers whose rate was overridden by a
+- response 200: Exchange rates [{date: string, base: string, quote: string, rate: number, providers: [{key: string, date: string, rate: number, excluded: boolean}]}]
+- response 422: Invalid request {message: string}
+- response 404: No data found {message: string}
+- response 503: The request deadline expired before the response could be computed, or the worker process is already running its limit o {message: string}
+
+## GET /providers/{provider}/rate/{base}/{quote}
+Get a single pair from a provider Returns one provider's rate for a single currency pair. Identical to `/rate/{base}/{quote}?providers={provider}`. The pair may be published directly or derived from the provider's own rates for both currencies. Returns 404 when the provider has no data for either currency on the date.
+- path param provider (string, required): Provider or dataset key, case-insensitive, such as ECB or NBP.B. See `/providers` for the list.
+- path param base (string, required):
+- path param quote (string, required):
+- query param date (string, optional): Specific date (YYYY-MM-DD). Cannot be combined with from/to.
+- response 200: Exchange rate {date: string, base: string, quote: string, rate: number, providers: [{key: string, date: string, rate: number, excluded: boolean}]}
+- response 422: Invalid request {message: string}
+- response 404: No data found {message: string}
+- response 503: The request deadline expired before the response could be computed, or the worker process is already running its limit o {message: string}
+
+## GET /currency/{code}
+Get a single currency Returns details for a single currency, including provider information or peg metadata.
+- path param code (string, required):
+- response 200: Currency details {iso_code: string, iso_numeric: ['string', 'null'], name: string, symbol: ['string', 'null'], subunit_to_unit: ['integer', 'null'], type: string, providers: [string], peg: {base: string, rate: number, authority: string, source: string}}
+- response 404: No data found {message: string}
+
+## GET /currencies
+Get available currencies Returns available currencies, precious metals and crypto assets with their names, types and publication date ranges. Without providers, the catalogue covers eligible daily sources plus pegged currencies; scope=all also includes historical currencies. With providers, it covers recognized currencies published by those sources, including period-only history. These dates do not guarantee a queryable base/quote pair; use /coverage with matching query filters. By default, only active currencies are included.
+- query param scope (string, optional) {"enum": ["all"]}: Set to 'all' to include legacy currencies. Omit for the default list. Other values, including an empty string, return 422.
+- query param providers (string, optional): Comma-separated list of data providers to include. A provider key selects its default datasets; a dataset key such as NBP.B selects that dataset alone (see `datasets` on `/providers`). A single provider includes its stored non-currency series. Selecting multiple providers blends only registered curr
+- response 200: Available currencies [{iso_code: string, iso_numeric: ['string', 'null'], name: string, symbol: ['string', 'null'], subunit_to_unit: ['integer', 'null'], type: string, start_date: ['string', 'null'], end_date: ['string', 'null']}]
+- response 422: Invalid request {message: string}
+
+## GET /providers
+Get available data providers Returns available exchange rate data providers with their publication coverage. A provider start_date can predate the daily blend or the availability of a requested base or quote. Use /coverage for queryable history.
+- response 200: Available providers [{key: string, name: string, country_code: ['string', 'null'], rate_type: ['string', 'null'], pivot_currency: ['string', 'null'], data_url: ['string', 'null'], terms_url: ['string', 'null'], start_date: ['string', 'null'], end_date: ['string', 'null'], publish_cadence: ['string', 'null'], frequency: string, publishes_missed: ['integer', 'null'], currencies: [string], unknown_currencies: [string], datasets: [{key: string, default: boolean, rate_type: ['string', 'null'], pivot_currency: ['string', 'null'], data_url: ['string', 'null'], start_date: ['string', 'null'], end_date: ['string', 'null'], publish_cadence: ['string', 'null'], frequency: string, publishes_missed: ['integer', 'null'], currencies: [string], unknown_currencies: [string]}]}]

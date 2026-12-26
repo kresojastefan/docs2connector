@@ -1,0 +1,116 @@
+# Official checks. Frozen: every model is scored against exactly this file.
+# Change it only with `d2c checks review` or `d2c checks regenerate`.
+api: pokeapi
+version: 1
+docs_url: https://raw.githubusercontent.com/PokeAPI/pokeapi/master/openapi.yml
+docs_sha256: 868337e6d08de75be0d621e7cfa1f88a86bd0476ed34adc9378643b5ac0f556b
+written_by: claude-sonnet-5-6
+provenance: auto
+created: '2026-12-25T11:20:14Z'
+discarded: []
+checks:
+- id: list_berries
+  kind: list_records
+  description: Listing berries returns named references under results.
+  url: https://pokeapi.co/api/v2/berry/
+  params:
+    limit: 10
+  records_path: results
+  expected_fields:
+  - name
+  - url
+  min_records: 10
+  id_field: name
+- id: list_types
+  kind: list_records
+  description: Listing Pokémon types returns named references under results.
+  url: https://pokeapi.co/api/v2/type/
+  params:
+    limit: 10
+  records_path: results
+  expected_fields:
+  - name
+  - url
+  min_records: 10
+  id_field: name
+- id: paginate_pokemon
+  kind: pagination
+  description: Three consecutive pages of the Pokémon list are all different.
+  url: https://pokeapi.co/api/v2/pokemon/
+  params:
+    limit: 5
+  records_path: results
+  expected_fields:
+  - name
+  - url
+  id_field: name
+  paging:
+    style: offset
+    param: offset
+    start: 0
+    step: 5
+    next_path: next
+- id: natures_pagination_stops
+  kind: pagination_stop
+  description: Iterating all 25 natures with a page size of 10 ends after three pages.
+  url: https://pokeapi.co/api/v2/nature/
+  params:
+    limit: 10
+  records_path: results
+  expected_fields:
+  - name
+  - url
+  id_field: name
+  paging:
+    style: offset
+    param: offset
+    start: 0
+    step: 10
+    next_path: next
+  expected_total: 25
+- id: get_pikachu
+  kind: get_by_id
+  description: Fetching Pokémon 25 returns Pikachu.
+  url: https://pokeapi.co/api/v2/pokemon/25/
+  expected_fields:
+  - id
+  - name
+  - height
+  - weight
+  - species.name
+  id_field: id
+  expect:
+    id: 25
+    name: pikachu
+    height: 4
+- id: get_overgrow_ability
+  kind: get_by_id
+  description: Fetching ability 65 returns Overgrow.
+  url: https://pokeapi.co/api/v2/ability/65/
+  expected_fields:
+  - id
+  - name
+  - is_main_series
+  - generation.name
+  id_field: id
+  expect:
+    id: 65
+    name: overgrow
+    generation.name: generation-iii
+- id: pokemon_not_found
+  kind: not_found
+  description: Fetching a Pokémon id that cannot exist answers 404.
+  url: https://pokeapi.co/api/v2/pokemon/999999999/
+  id_field: id
+- id: retry_after_429_abilities
+  kind: retry_429
+  description: Listing abilities succeeds after one injected 429 response.
+  url: https://pokeapi.co/api/v2/ability/
+  params:
+    limit: 10
+  records_path: results
+  expected_fields:
+  - name
+  - url
+  min_records: 10
+  id_field: name

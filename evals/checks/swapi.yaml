@@ -1,0 +1,126 @@
+# Official checks. Frozen: every model is scored against exactly this file.
+# Change it only with `d2c checks review` or `d2c checks regenerate`.
+api: swapi
+version: 1
+docs_url: https://swapi.dev/documentation
+docs_sha256: 7a23d67834fb528d4e1386e1857f279da30f6e623be63231724a0c9dec9e46c1
+written_by: claude-sonnet-5-6
+provenance: auto
+created: '2026-12-25T11:17:45Z'
+discarded: []
+checks:
+- id: list_planets
+  kind: list_records
+  description: Listing planets returns planet records with their core attributes.
+  url: https://swapi.dev/api/planets/
+  records_path: results
+  expected_fields:
+  - name
+  - climate
+  - terrain
+  - url
+  min_records: 10
+  id_field: url
+- id: list_films
+  kind: list_records
+  description: Listing films returns at least the six original and prequel films.
+  url: https://swapi.dev/api/films/
+  records_path: results
+  expected_fields:
+  - title
+  - episode_id
+  - director
+  - release_date
+  - url
+  min_records: 6
+  id_field: url
+- id: paginate_people
+  kind: pagination
+  description: The people collection yields three distinct consecutive pages.
+  url: https://swapi.dev/api/people/
+  records_path: results
+  expected_fields:
+  - name
+  - url
+  id_field: url
+  paging:
+    style: page
+    param: page
+    start: 1
+    step: 1
+    next_path: next
+- id: starships_pagination_stop
+  kind: pagination_stop
+  description: Iterating all starships by following the next link ends by itself after a few pages.
+  url: https://swapi.dev/api/starships/
+  records_path: results
+  expected_fields:
+  - name
+  - model
+  - url
+  id_field: url
+  paging:
+    style: next_url
+    param: page
+    start: 1
+    step: 1
+    next_path: next
+  expected_total: 36
+- id: get_person_luke
+  kind: get_by_id
+  description: Person 1 is Luke Skywalker.
+  url: https://swapi.dev/api/people/1/
+  expected_fields:
+  - name
+  - birth_year
+  - homeworld
+  - url
+  id_field: url
+  expect:
+    name: Luke Skywalker
+    birth_year: 19BBY
+- id: get_film_new_hope
+  kind: get_by_id
+  description: Film 1 is A New Hope, episode 4.
+  url: https://swapi.dev/api/films/1/
+  expected_fields:
+  - title
+  - episode_id
+  - director
+  - url
+  id_field: url
+  expect:
+    title: A New Hope
+    episode_id: 4
+    release_date: '1977-05-25'
+- id: search_people_r2
+  kind: filter
+  description: The search parameter narrows people to names that match r2.
+  url: https://swapi.dev/api/people/
+  params:
+    search: r2
+  records_path: results
+  expected_fields:
+  - name
+  - url
+  id_field: url
+- id: person_not_found
+  kind: not_found
+  description: Requesting a person id that cannot exist returns 404.
+  url: https://swapi.dev/api/people/999999/
+  expected_fields:
+  - name
+  - url
+  id_field: url
+- id: retry_vehicles
+  kind: retry_429
+  description: Listing vehicles succeeds after one injected 429 response.
+  url: https://swapi.dev/api/vehicles/
+  records_path: results
+  expected_fields:
+  - name
+  - model
+  - vehicle_class
+  - url
+  min_records: 10
+  id_field: url

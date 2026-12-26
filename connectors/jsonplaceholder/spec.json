@@ -1,0 +1,666 @@
+{
+  "api": {
+    "name": "JSONPlaceholder",
+    "version": null,
+    "base_url": "https://jsonplaceholder.typicode.com",
+    "environments": {},
+    "docs_source": {
+      "url": "https://raw.githubusercontent.com/typicode/jsonplaceholder/master/README.md",
+      "snapshot_hash": "25eb4d4ff6ae45ab525a3e058f4d1c13b73c9b68578beeedad613a44f12387e6"
+    },
+    "docs_type": "mixed"
+  },
+  "auth": {
+    "type": "none",
+    "location": null,
+    "param_name": null,
+    "env_var": null,
+    "notes": "No signup and no API key. Requests need no credentials."
+  },
+  "endpoints": [
+    {
+      "id": "list_posts",
+      "method": "GET",
+      "path": "/posts",
+      "summary": "List posts",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "userId",
+          "type": "integer",
+          "required": false,
+          "description": "Filter posts by author user id"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_post",
+      "method": "GET",
+      "path": "/posts/{id}",
+      "summary": "Get post by id",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Post id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_post_comments",
+      "method": "GET",
+      "path": "/posts/{id}/comments",
+      "summary": "List comments on a post",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Post id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_comments",
+      "method": "GET",
+      "path": "/comments",
+      "summary": "List comments",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "postId",
+          "type": "integer",
+          "required": false,
+          "description": "Filter comments by post id"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_comment",
+      "method": "GET",
+      "path": "/comments/{id}",
+      "summary": "Get comment by id",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Comment id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_albums",
+      "method": "GET",
+      "path": "/albums",
+      "summary": "List albums",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_album",
+      "method": "GET",
+      "path": "/albums/{id}",
+      "summary": "Get album by id",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Album id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_album_photos",
+      "method": "GET",
+      "path": "/albums/{id}/photos",
+      "summary": "List photos in an album",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Album id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_photos",
+      "method": "GET",
+      "path": "/photos",
+      "summary": "List photos",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_photo",
+      "method": "GET",
+      "path": "/photos/{id}",
+      "summary": "Get photo by id",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Photo id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_todos",
+      "method": "GET",
+      "path": "/todos",
+      "summary": "List todos",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_todo",
+      "method": "GET",
+      "path": "/todos/{id}",
+      "summary": "Get todo by id",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Todo id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_users",
+      "method": "GET",
+      "path": "/users",
+      "summary": "List users",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_user",
+      "method": "GET",
+      "path": "/users/{id}",
+      "summary": "Get user by id",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "User id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_user_posts",
+      "method": "GET",
+      "path": "/users/{id}/posts",
+      "summary": "List posts by a user",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "User id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_user_albums",
+      "method": "GET",
+      "path": "/users/{id}/albums",
+      "summary": "List albums by a user",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "User id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_user_todos",
+      "method": "GET",
+      "path": "/users/{id}/todos",
+      "summary": "List todos by a user",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "User id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "create_post",
+      "method": "POST",
+      "path": "/posts",
+      "summary": "Create post (faked, not stored)",
+      "operation_type": "create",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": "Post title"
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": false,
+          "description": "Post body"
+        },
+        {
+          "name": "userId",
+          "type": "integer",
+          "required": false,
+          "description": "Author user id"
+        }
+      ],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": false
+    },
+    {
+      "id": "update_post",
+      "method": "PUT",
+      "path": "/posts/{id}",
+      "summary": "Replace post (faked, not stored)",
+      "operation_type": "update",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Post id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": false,
+          "description": "Post id"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": "Post title"
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": false,
+          "description": "Post body"
+        },
+        {
+          "name": "userId",
+          "type": "integer",
+          "required": false,
+          "description": "Author user id"
+        }
+      ],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": false
+    },
+    {
+      "id": "patch_post",
+      "method": "PATCH",
+      "path": "/posts/{id}",
+      "summary": "Patch post (faked, not stored)",
+      "operation_type": "update",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Post id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": "Post title"
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": false,
+          "description": "Post body"
+        },
+        {
+          "name": "userId",
+          "type": "integer",
+          "required": false,
+          "description": "Author user id"
+        }
+      ],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": false
+    },
+    {
+      "id": "delete_post",
+      "method": "DELETE",
+      "path": "/posts/{id}",
+      "summary": "Delete post (faked, not stored)",
+      "operation_type": "delete",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Post id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": false
+    }
+  ],
+  "pagination": {
+    "style": "none",
+    "request_params": [],
+    "page_size_param": null,
+    "response_fields": [],
+    "first_page": null,
+    "max_page_size": null,
+    "notes": "No pagination is documented. List endpoints return the full collection: posts 100, comments 500, albums 100, photos 5000, todos 200, users 10. The docs do not describe a limit or page parameter for the 5000-photo list."
+  },
+  "rate_limits": {
+    "documented": null,
+    "headers": [],
+    "backoff": "Honour Retry-After, otherwise exponential backoff"
+  },
+  "errors": {
+    "format": "",
+    "retryable_status": [],
+    "not_found": "",
+    "unauthorized": ""
+  },
+  "quirks": [
+    "Write methods (POST, PUT, PATCH, DELETE) are faked. Nothing is stored; the response only looks as if the change happened.",
+    "POST returns id 101 for every new resource, regardless of the stored data.",
+    "DELETE returns an empty JSON object {}.",
+    "Nested routes exist only one level deep: /posts/{id}/comments, /albums/{id}/photos, /users/{id}/albums, /users/{id}/todos, /users/{id}/posts.",
+    "Filtering uses query parameters, e.g. /comments?postId=1 and /posts?userId=1. Other fields may also filter, but only userId and postId are documented.",
+    "Examples use no trailing slash on paths.",
+    "The API is served over both HTTP and HTTPS. Use HTTPS as the base."
+  ],
+  "confidence": {
+    "api": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Base URL and resource set are documented",
+          "quote": "JSONPlaceholder comes with a set of 6 common resources.",
+          "source": "https://jsonplaceholder.typicode.com/guide/"
+        }
+      ]
+    },
+    "auth": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "No authentication required",
+          "quote": "Free for everyone, and it stays that way. No signup, no API key.",
+          "source": "https://jsonplaceholder.typicode.com/guide/"
+        }
+      ]
+    },
+    "endpoints": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Routes listed for posts, comments, and nested resources",
+          "quote": "One level of nested route is available: /posts/1/comments, /albums/1/photos, /users/1/albums, /users/1/todos and /users/1/posts.",
+          "source": "https://jsonplaceholder.typicode.com/guide/"
+        }
+      ]
+    },
+    "pagination": {
+      "level": "low",
+      "evidence": [
+        {
+          "claim": "Only filtering is documented, not pagination",
+          "quote": "Basic filtering is supported through query parameters.",
+          "source": "https://jsonplaceholder.typicode.com/guide/"
+        }
+      ]
+    },
+    "rate_limits": {
+      "level": "low",
+      "evidence": [
+        {
+          "claim": "Only a traffic figure is given, not a limit",
+          "quote": "120 billion requests / month",
+          "source": "https://jsonplaceholder.typicode.com/guide/"
+        }
+      ]
+    },
+    "errors": {
+      "level": "low",
+      "evidence": []
+    }
+  },
+  "unknowns": [
+    "Status codes and body for a missing record (for example GET /posts/999999) are not documented.",
+    "Status codes and body for invalid requests are not documented.",
+    "No rate limit values or rate-limit headers are documented.",
+    "Pagination for large lists such as /photos (5000 items) is not documented.",
+    "Filter fields beyond userId and postId are not documented.",
+    "The response for PUT and PATCH on ids that do not exist is not documented."
+  ]
+}

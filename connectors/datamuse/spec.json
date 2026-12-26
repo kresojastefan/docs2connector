@@ -1,0 +1,280 @@
+{
+  "api": {
+    "name": "Datamuse API",
+    "version": "1.1",
+    "base_url": "https://api.datamuse.com",
+    "environments": {},
+    "docs_source": {
+      "url": "https://www.datamuse.com/api/",
+      "snapshot_hash": "66ab3f3c04f4b32b71425d6a33b82f99fc52d3b2a2811794a4628da97e03362b"
+    },
+    "docs_type": "html"
+  },
+  "auth": {
+    "type": "none",
+    "location": null,
+    "param_name": null,
+    "env_var": null,
+    "notes": "No credential is needed today. Docs say an API key will be required in all requests from 2027-02-01; the header or parameter name for it is not documented."
+  },
+  "endpoints": [
+    {
+      "id": "search_words",
+      "method": "GET",
+      "path": "/words",
+      "summary": "Find words matching constraints",
+      "operation_type": "search",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "ml",
+          "type": "string",
+          "required": false,
+          "description": "Meaning-related to this word or phrase (reverse dictionary)"
+        },
+        {
+          "name": "sl",
+          "type": "string",
+          "required": false,
+          "description": "Pronounced similarly to this string"
+        },
+        {
+          "name": "sp",
+          "type": "string",
+          "required": false,
+          "description": "Spelled like this string or wildcard pattern; * any run, ? one char"
+        },
+        {
+          "name": "rel_jja",
+          "type": "string",
+          "required": false,
+          "description": "Popular nouns modified by the given adjective (English)"
+        },
+        {
+          "name": "rel_jjb",
+          "type": "string",
+          "required": false,
+          "description": "Popular adjectives modifying the given noun (English)"
+        },
+        {
+          "name": "rel_syn",
+          "type": "string",
+          "required": false,
+          "description": "Synonyms (English); other rel_[code] values exist, see docs"
+        },
+        {
+          "name": "rel_trg",
+          "type": "string",
+          "required": false,
+          "description": "Triggers, statistically associated words (English)"
+        },
+        {
+          "name": "v",
+          "type": "string",
+          "required": false,
+          "description": "Vocabulary; default English, es for Spanish"
+        },
+        {
+          "name": "topics",
+          "type": "string",
+          "required": false,
+          "description": "Up to 5 topic words, space or comma delimited; reorders results"
+        },
+        {
+          "name": "lc",
+          "type": "string",
+          "required": false,
+          "description": "Single word immediately to the left; reorders results"
+        },
+        {
+          "name": "rc",
+          "type": "string",
+          "required": false,
+          "description": "Single word immediately to the right; reorders results"
+        },
+        {
+          "name": "max",
+          "type": "integer",
+          "required": false,
+          "description": "Max results, up to 1000 (default 100)"
+        },
+        {
+          "name": "md",
+          "type": "string",
+          "required": false,
+          "description": "Metadata letters, no delimiter: d defs, p parts of speech, s syllables, r pronunciation, f frequency"
+        },
+        {
+          "name": "qe",
+          "type": "string",
+          "required": false,
+          "description": "Query echo: prepends a result for the word in the named param, e.g. sp"
+        },
+        {
+          "name": "ipa",
+          "type": "integer",
+          "required": false,
+          "description": "Set to 1 for IPA pronunciation when md includes r"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "word",
+          "score"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "suggest_words",
+      "method": "GET",
+      "path": "/sug",
+      "summary": "Autocomplete word suggestions",
+      "operation_type": "search",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "s",
+          "type": "string",
+          "required": true,
+          "description": "Prefix hint, usually what the user has typed so far"
+        },
+        {
+          "name": "max",
+          "type": "integer",
+          "required": false,
+          "description": "Max results, up to 1000 (default 10)"
+        },
+        {
+          "name": "v",
+          "type": "string",
+          "required": false,
+          "description": "Vocabulary; same as /words"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "word",
+          "score"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    }
+  ],
+  "pagination": {
+    "style": "none",
+    "request_params": [],
+    "page_size_param": null,
+    "response_fields": [],
+    "first_page": null,
+    "max_page_size": 1000,
+    "notes": "No paging. Result count is capped by max (/words default 100, /sug default 10, limit 1000). The response is a bare JSON array, so a short or empty list means the results are exhausted."
+  },
+  "rate_limits": {
+    "documented": "Free use without a key up to 100,000 requests per day. Beyond that, requests may be rate-limited without notice.",
+    "headers": [],
+    "backoff": "Honour Retry-After if present, otherwise exponential backoff"
+  },
+  "errors": {
+    "format": "JSON",
+    "retryable_status": [],
+    "not_found": "No record-level 404 exists; no matches returns HTTP 200 with an empty JSON list []",
+    "unauthorized": "Not documented; the key requirement applies only from 2027-02-01"
+  },
+  "quirks": [
+    "No matches returns an empty list [] with 200, not a 404 error.",
+    "Multiword expressions such as 'hot dog' are returned as space-delimited strings in word.",
+    "Metadata fields appear only when requested via md. Tags carry prefixes: 'pron:' for pronunciation and 'f:' for frequency.",
+    "md is a run of letters with no delimiter, e.g. md=dpsrf.",
+    "The ipa=1 parameter switches the pronunciation in tags to IPA; it only applies when md includes r.",
+    "qe=sp with md=fr returns a leading echo result describing the queried word.",
+    "Semantic rel_[code] constraints and metadata are English-only, but v=es selects the Spanish vocabulary.",
+    "topics accepts at most 5 words; lc and rc accept a single word each.",
+    "The score field has no interpretable meaning beyond ranking.",
+    "Query values must be URL-encoded; wildcards * and ? are used in sp.",
+    "/sug results may be spell-corrected or semantically similar and need not start with the s prefix.",
+    "Both HTTP and HTTPS are accepted; use HTTPS.",
+    "Docs say an API key will be required in all requests from 2027-02-01, which will break keyless clients."
+  ],
+  "confidence": {
+    "api": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Read-only service at api.datamuse.com",
+          "quote": "This is a strictly read-only service and an API token is not required.",
+          "source": "How can I use it?"
+        }
+      ]
+    },
+    "auth": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "No API token needed currently",
+          "quote": "an API token is not required",
+          "source": "How can I use it?"
+        },
+        {
+          "claim": "Key required from 2027",
+          "quote": "starting February 1, 2027, an API key will be required in all requests",
+          "source": "Intro banner"
+        }
+      ]
+    },
+    "endpoints": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "/words and /sug are the endpoints",
+          "quote": "access most of the features of the API at the URL api.datamuse.com/words",
+          "source": "How can I use it?"
+        }
+      ]
+    },
+    "pagination": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "Result cap via max with 1000 limit",
+          "quote": "Maximum number of results to return, not to exceed 1000. (default: 100)",
+          "source": "/words query parameters"
+        }
+      ]
+    },
+    "rate_limits": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "100,000 requests/day without key",
+          "quote": "you can use this service without restriction and without an API key for up to 100,000 requests per day",
+          "source": "Usage limits"
+        }
+      ]
+    },
+    "errors": {
+      "level": "low",
+      "evidence": [
+        {
+          "claim": "Empty list on no match",
+          "quote": "An empty list ([]) will be returned if no words or phrases are found",
+          "source": "Interpreting the results"
+        }
+      ]
+    }
+  },
+  "unknowns": [
+    "Header or parameter name for the API key once it is required from 2027-02-01",
+    "Error status codes and bodies for invalid parameters or server errors",
+    "Rate limit response headers and exact status code returned when limited",
+    "Whether a /words query with no constraints is valid or returns an error",
+    "Full list of rel_[code] values beyond those shown in the table",
+    "Current queries-per-second figure (the docs field is blank)"
+  ]
+}

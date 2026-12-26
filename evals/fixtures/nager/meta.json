@@ -1,0 +1,6 @@
+{
+  "model": "claude-haiku-5-5",
+  "status": "PASS_FIRST_TRY",
+  "checks": "ea3cbf9ad59f",
+  "prompts": "af642b743b"
+}

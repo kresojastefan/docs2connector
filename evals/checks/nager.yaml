@@ -1,0 +1,86 @@
+# Official checks. Frozen: every model is scored against exactly this file.
+# Change it only with `d2c checks review` or `d2c checks regenerate`.
+api: nager
+version: 1
+docs_url: https://nagerholidays.com/openapi/community-v4.json
+docs_sha256: fd0829f72adc1ce43742e4a9320299424c33ff423736a176b0663cf5535c448d
+written_by: claude-sonnet-5-6
+provenance: auto
+created: '2026-12-25T11:17:37Z'
+discarded: []
+checks:
+- id: list_available_countries
+  kind: list_records
+  description: The list of supported countries contains many entries, each with a country code and name.
+  url: https://nagerholidays.com/api/v4/Countries/Available
+  expected_fields:
+  - countryCode
+  - name
+  min_records: 90
+  id_field: countryCode
+- id: list_holidays_austria_2025
+  kind: list_records
+  description: Austria's public holidays for 2025 are returned as a collection of dated, named entries.
+  url: https://nagerholidays.com/api/v4/Holidays/AT/2025
+  expected_fields:
+  - date
+  - name
+  - countryCode
+  - nationalHoliday
+  - holidayTypes
+  min_records: 10
+  id_field: date
+- id: get_country_germany
+  kind: get_by_id
+  description: Country information for DE identifies Germany in Europe.
+  url: https://nagerholidays.com/api/v4/Countries/DE
+  expected_fields:
+  - countryCode
+  - commonName
+  - officialName
+  - region
+  id_field: countryCode
+  expect:
+    countryCode: DE
+    commonName: Germany
+    region: Europe
+- id: get_country_japan
+  kind: get_by_id
+  description: Country information for JP identifies Japan in Asia.
+  url: https://nagerholidays.com/api/v4/Countries/JP
+  expected_fields:
+  - countryCode
+  - commonName
+  - officialName
+  - region
+  id_field: countryCode
+  expect:
+    countryCode: JP
+    commonName: Japan
+    region: Asia
+- id: country_not_found
+  kind: not_found
+  description: An unassigned country code returns 404.
+  url: https://nagerholidays.com/api/v4/Countries/XX
+  id_field: countryCode
+- id: retry_429_holidays_us_2025
+  kind: retry_429
+  description: Listing US holidays for 2025 succeeds after one injected 429 response.
+  url: https://nagerholidays.com/api/v4/Holidays/US/2025
+  expected_fields:
+  - date
+  - name
+  - countryCode
+  min_records: 10
+  id_field: date
+- id: list_holidays_germany_2025
+  kind: list_records
+  description: Germany's public holidays for 2025 are returned as a collection of dated, named entries.
+  url: https://nagerholidays.com/api/v4/Holidays/DE/2025
+  expected_fields:
+  - date
+  - name
+  - countryCode
+  - nationalHoliday
+  min_records: 9
+  id_field: date

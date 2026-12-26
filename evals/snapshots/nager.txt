@@ -1,0 +1,61 @@
+# Community - API V4 (OpenAPI 3.1.1)
+version: v4
+servers: not stated
+The Nager.Date Community API is a public service that provides reliable information about public holidays for countries around the world. It allows developers to query national holiday dates, check whether a specific day is a public holiday and list upcoming holidays.
+
+By using the API, you agree to the <a href="https://date.nager.at/Legal/TermsOfService">Terms of Service.</a>
+
+global security: []
+
+## GET /api/v4/Countries/{countryCode}
+Retrieves detailed information about a specific country Provide a valid `ISO 3166-1 alpha-2` country code to retrieve country metadata.
+The response includes commonly used and official country names, the assigned region, and if available neighboring countries based on geographical borders.
+- path param countryCode (string, required) {"default": "us"}: The 2-letter ISO 3166-1 country code (e.g., "US", "GB").
+- response 200: Returns the requested country information. {commonName: string, nativeName: string, officialName: string, countryCode: string, region: string, borders: [{commonName: string, nativeName: string, officialName: string, countryCode: string, region: string}]}
+- response 404: The provided country code is invalid or not recognized. {type: ['null', 'string'], title: ['null', 'string'], status: ['null', 'integer'], detail: ['null', 'string'], instance: ['null', 'string']}
+
+## GET /api/v4/Countries/Available
+Retrieve the complete list of all supported countries This endpoint returns all countries for which public-holiday data is available.
+Each entry includes the country's name and ISO code.
+- response 200: Successfully returns the list of supported countries. [{countryCode: string, name: string}]
+
+## GET /api/v4/Holidays/{countryCode}/{year}
+Retrieve the list of all public holidays for the specified year and country This endpoint returns all officially recognized public holidays for the given country
+and year. Each holiday entry includes the local and English holiday names, information
+about whether the holiday applies nationally or only in specific subdivisions, and the
+associated holiday type classifications.
+- path param countryCode (string, required) {"default": "us"}: A valid `ISO 3166-1 alpha-2` country code.
+- path param year (integer, required) {"default": 2026}: The target year for which public holidays should be retrieved.
+- response 200: Successfully retrieved the list of public holidays. [{date: string, name: string, countryCode: string, nationalHoliday: boolean, subdivisionCodes: [string], holidayTypes: [string]}]
+- response 400: The request was invalid. See the validation details for more information. {type: ['null', 'string'], title: ['null', 'string'], status: ['null', 'integer'], detail: ['null', 'string'], instance: ['null', 'string']}
+- response 404: The provided country code is invalid or not recognized. {type: ['null', 'string'], title: ['null', 'string'], status: ['null', 'integer'], detail: ['null', 'string'], instance: ['null', 'string']}
+
+## GET /api/v4/Holidays/{countryCode}/Next
+Retrieve all upcoming public holidays occurring within the next 365 days for a given country The list includes only future holidays relative to the current date and is useful for forecasting, event planning, and applications that provide forward-looking holiday insights.
+- path param countryCode (string, required) {"default": "us"}: A valid `ISO 3166-1 alpha-2` country code.
+- response 200: A list of upcoming public holidays for the next 365 days. [{date: string, name: string, countryCode: string, nationalHoliday: boolean, subdivisionCodes: [string], holidayTypes: [string]}]
+- response 204: No upcoming holidays were found for the specified country.
+- response 404: The provided country code is invalid or not recognized. {type: ['null', 'string'], title: ['null', 'string'], status: ['null', 'integer'], detail: ['null', 'string'], instance: ['null', 'string']}
+
+## GET /api/v4/IotHolidays/{isoCode}/IsToday/{offset}
+Determines whether today is a public holiday in the specified country or subdivision, optionally adjusted by a UTC offset. By default, the calculation is based on the current UTC date.
+You may optionally provide a timezone offset to evaluate the holiday status relative to a different local timezone.
+
+This endpoint is optimized for simple command-line or automation workflows where only the HTTP status code is required
+
+```
+STATUSCODE=$(curl --silent --output /dev/stderr --write-out "%{http_code}" https://date.nager.at/Api/v4/IotHolidays/AT-1/IsToday/2)
+if [ $STATUSCODE -eq 200 ]; then
+    # Today is a public holiday
+fi
+```
+- path param isoCode (string, required) {"default": "us"}: A valid ISO 3166-1 alpha-2 country code (e.g., "AT") or an ISO 3166-2 subdivision code (e.g., "AT-1").
+- path param offset (integer, required) {"default": 0, "minimum": -12, "maximum": 12}: UTC timezone offset in hours (range: -12 to +12). Default is 0.
+- response 200: Today is a public holiday
+- response 204: Today is not a public holiday
+- response 400: The request was invalid. See the validation details for more information. {type: ['null', 'string'], title: ['null', 'string'], status: ['null', 'integer'], detail: ['null', 'string'], instance: ['null', 'string'], errors: {<key>: [string]}}
+
+## GET /api/v4/Versions
+Retrieve the current version information of the Nager.Date library This endpoint returns detailed version information about the Nager.Date implementation running on the server, including the exact NuGet package version used by the API.
+- response 200: Successfully retrieved version information. {name: string, version: string}
+- response 500: An unexpected server error occurred.

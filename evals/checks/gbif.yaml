@@ -1,0 +1,132 @@
+# Official checks. Frozen: every model is scored against exactly this file.
+# Change it only with `d2c checks review` or `d2c checks regenerate`.
+api: gbif
+version: 1
+docs_url: https://techdocs.gbif.org/openapi/checklistbank.json
+docs_sha256: 2bf48a12589f0e915c5899b72c6ce36767c684945ce1db2beb256113ed5b7ab9
+written_by: claude-sonnet-5-6
+provenance: auto
+created: '2026-12-25T11:20:32Z'
+discarded: []
+checks:
+- id: list_usages_by_name
+  kind: list_records
+  description: Listing name usages by the exact name Puma concolor returns records from several checklists.
+  url: https://api.gbif.org/v1/species
+  params:
+    name: Puma concolor
+    limit: 5
+  records_path: results
+  expected_fields:
+  - key
+  - datasetKey
+  - scientificName
+  min_records: 3
+  id_field: key
+- id: list_lion_vernacular_names
+  kind: list_records
+  description: The lion's name usage has a collection of vernacular names.
+  url: https://api.gbif.org/v1/species/5219404/vernacularNames
+  params:
+    limit: 10
+  records_path: results
+  expected_fields:
+  - vernacularName
+  - taxonKey
+  min_records: 5
+  id_field: vernacularName
+- id: paginate_felidae_children
+  kind: pagination
+  description: The children of the family Felidae can be paged by offset with distinct pages.
+  url: https://api.gbif.org/v1/species/9703/children
+  params:
+    limit: 5
+  records_path: results
+  expected_fields:
+  - key
+  - scientificName
+  - parentKey
+  id_field: key
+  paging:
+    style: offset
+    param: offset
+    start: 0
+    step: 5
+- id: backbone_roots_stop
+  kind: pagination_stop
+  description: Iterating over all root name usages of the GBIF Backbone ends after a few pages.
+  url: https://api.gbif.org/v1/species/root/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
+  params:
+    limit: 3
+  records_path: results
+  expected_fields:
+  - key
+  - scientificName
+  - datasetKey
+  id_field: key
+  paging:
+    style: offset
+    param: offset
+    start: 0
+    step: 3
+  expected_total: 9
+- id: get_lion_usage
+  kind: get_by_id
+  description: Name usage 5219404 is the species Panthera leo.
+  url: https://api.gbif.org/v1/species/5219404
+  expected_fields:
+  - key
+  - scientificName
+  - rank
+  id_field: key
+  expect:
+    key: 5219404
+    canonicalName: Panthera leo
+    rank: SPECIES
+- id: get_puma_usage
+  kind: get_by_id
+  description: Name usage 2435099 is Puma concolor in the family Felidae.
+  url: https://api.gbif.org/v1/species/2435099
+  expected_fields:
+  - key
+  - scientificName
+  - family
+  id_field: key
+  expect:
+    key: 2435099
+    canonicalName: Puma concolor
+    family: Felidae
+- id: filter_name_by_dataset
+  kind: filter
+  description: Restricting a name listing to the GBIF Backbone dataset changes the results.
+  url: https://api.gbif.org/v1/species
+  params:
+    name: Puma concolor
+    datasetKey: d7dddbf4-2cf0-4f39-9b2a-bb099caae36c
+    limit: 20
+  records_path: results
+  expected_fields:
+  - key
+  - datasetKey
+  - scientificName
+  id_field: key
+  baseline_params:
+    name: Puma concolor
+    limit: 20
+- id: usage_not_found
+  kind: not_found
+  description: A name usage key that does not exist answers 404.
+  url: https://api.gbif.org/v1/species/999999999
+  id_field: key
+- id: retry_children_after_429
+  kind: retry_429
+  description: Listing the children of Felidae succeeds after one injected 429 response.
+  url: https://api.gbif.org/v1/species/9703/children
+  params:
+    limit: 5
+  records_path: results
+  expected_fields:
+  - key
+  - scientificName
+  min_records: 3
+  id_field: key

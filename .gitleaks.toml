@@ -1,0 +1,20 @@
+title = "docs2connector"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "anthropic-any"
+description = "Anything that looks like an Anthropic key"
+regex = '''sk-ant-[A-Za-z0-9_\-]{16,}'''
+
+[[rules]]
+id = "openrouter-any"
+description = "Anything that looks like an OpenRouter key"
+regex = '''sk-or-[A-Za-z0-9_\-]{16,}'''
+
+# GBIF's public dataset identifiers are plain UUIDs in a parameter called datasetKey.
+[[allowlists]]
+description = "GBIF public dataset UUIDs"
+regexTarget = "line"
+regexes = ['''datasetKey["']?[:=]\s*["']?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}''']

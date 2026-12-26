@@ -1,0 +1,12 @@
+{
+ "model": "claude-haiku-5-5",
+ "prompt_sha": "f1bbb658829a2107",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6513,
+  "output_tokens": 1164,
+  "cache_read_tokens": 8139,
+  "cache_write_tokens": 0
+ },
+ "text": "```json\n{\"findings\": [{\"test\": \"test_name_filter_param_is_accepted_and_returns_named_records\", \"fault\": \"test\", \"problem\": \"The test assumes `q` returns matching records from the production host. The spec says `q` is documented as 'Only available locally and not at pokeapi.co' and lists its production behaviour as unknown. The test's own comment admits the filter may be ignored, yet it still requires at least one record. The recorded response is an HTTP 403 with a Cloudflare 'Attention Required!' HTML page, which is a edge/WAF block and not a PokéAPI JSON response. The connector's `_fetch` maps 403 to AuthError, which matches the contract (401/403 -> AuthError), so the connector is not at fault. The test should either be removed for the production host or changed to expect a documented outcome. It could assert that `q` is either ignored (200 JSON) or blocked (a ConnectorError with status 403), and never assert that matching records come back. Separately, the spec's unknowns should be updated: on pokeapi.co, `q` is not a working filter and can trigger a 403 Cloudflare block. A 403 with HTML is not an authentication failure, and the spec should say so.\"}]}\n```"
+}

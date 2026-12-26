@@ -1,0 +1,680 @@
+{
+  "api": {
+    "name": "USGS Earthquake Catalog (FDSN Event Web Service)",
+    "version": "1",
+    "base_url": "https://earthquake.usgs.gov/fdsnws/event/1",
+    "environments": {},
+    "docs_source": {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "snapshot_hash": "72ccf78cdbbce4a983f340ec60f139492d834e6d887fd4be9e5025334e51c8c8"
+    },
+    "docs_type": "html"
+  },
+  "auth": {
+    "type": "none",
+    "location": null,
+    "param_name": null,
+    "env_var": null,
+    "notes": "The docs describe no key, token or login."
+  },
+  "endpoints": [
+    {
+      "id": "search_events",
+      "method": "GET",
+      "path": "/query",
+      "summary": "Search earthquake events",
+      "operation_type": "search",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "description": "Send geojson; default quakeml. Also csv, kml, text, xml"
+        },
+        {
+          "name": "starttime",
+          "type": "string",
+          "required": false,
+          "description": "ISO8601; default now-30 days"
+        },
+        {
+          "name": "endtime",
+          "type": "string",
+          "required": false,
+          "description": "ISO8601; default now"
+        },
+        {
+          "name": "updatedafter",
+          "type": "string",
+          "required": false,
+          "description": "ISO8601"
+        },
+        {
+          "name": "minlatitude",
+          "type": "number",
+          "required": false,
+          "description": "-90 to 90"
+        },
+        {
+          "name": "maxlatitude",
+          "type": "number",
+          "required": false,
+          "description": "-90 to 90"
+        },
+        {
+          "name": "minlongitude",
+          "type": "number",
+          "required": false,
+          "description": "-360 to 360"
+        },
+        {
+          "name": "maxlongitude",
+          "type": "number",
+          "required": false,
+          "description": "-360 to 360"
+        },
+        {
+          "name": "latitude",
+          "type": "number",
+          "required": false,
+          "description": "Circle centre"
+        },
+        {
+          "name": "longitude",
+          "type": "number",
+          "required": false,
+          "description": "Circle centre"
+        },
+        {
+          "name": "maxradius",
+          "type": "number",
+          "required": false,
+          "description": "Degrees; excludes maxradiuskm"
+        },
+        {
+          "name": "maxradiuskm",
+          "type": "number",
+          "required": false,
+          "description": "Km; excludes maxradius"
+        },
+        {
+          "name": "catalog",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "contributor",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "includeallorigins",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "includeallmagnitudes",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "includedeleted",
+          "type": "string",
+          "required": false,
+          "description": "true, false or only; csv/geojson"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "1-20000"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "1-based"
+        },
+        {
+          "name": "orderby",
+          "type": "string",
+          "required": false,
+          "description": "time, time-asc, magnitude, magnitude-asc"
+        },
+        {
+          "name": "mindepth",
+          "type": "number",
+          "required": false,
+          "description": "Km"
+        },
+        {
+          "name": "maxdepth",
+          "type": "number",
+          "required": false,
+          "description": "Km"
+        },
+        {
+          "name": "minmagnitude",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxmagnitude",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "alertlevel",
+          "type": "string",
+          "required": false,
+          "description": "green, yellow, orange, red"
+        },
+        {
+          "name": "minalertlevel",
+          "type": "string",
+          "required": false,
+          "description": "PAGER level or higher"
+        },
+        {
+          "name": "maxalertlevel",
+          "type": "string",
+          "required": false,
+          "description": "PAGER level or lower"
+        },
+        {
+          "name": "eventtype",
+          "type": "string",
+          "required": false,
+          "description": "e.g. earthquake"
+        },
+        {
+          "name": "reviewstatus",
+          "type": "string",
+          "required": false,
+          "description": "automatic, reviewed; default all"
+        },
+        {
+          "name": "mincdi",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxcdi",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxmmi",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "minfelt",
+          "type": "integer",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "mingap",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxgap",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "minsig",
+          "type": "integer",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxsig",
+          "type": "integer",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "producttype",
+          "type": "string",
+          "required": false,
+          "description": "e.g. shakemap, dyfi"
+        },
+        {
+          "name": "productcode",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "nodata",
+          "type": "integer",
+          "required": false,
+          "description": "204 (default) or 404"
+        },
+        {
+          "name": "jsonerror",
+          "type": "boolean",
+          "required": false,
+          "description": "JSON errors; geojson only"
+        },
+        {
+          "name": "callback",
+          "type": "string",
+          "required": false,
+          "description": "JSONP; geojson only"
+        },
+        {
+          "name": "kmlanimated",
+          "type": "boolean",
+          "required": false,
+          "description": "kml only"
+        },
+        {
+          "name": "kmlcolorby",
+          "type": "string",
+          "required": false,
+          "description": "age or depth; kml only"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [],
+        "records_path": "features"
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_event",
+      "method": "GET",
+      "path": "/query",
+      "summary": "Get one event by ID",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "eventid",
+          "type": "string",
+          "required": true,
+          "description": "Data-center-specific event ID"
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "description": "Send geojson; default quakeml"
+        },
+        {
+          "name": "includesuperseded",
+          "type": "boolean",
+          "required": false,
+          "description": "Excludes includedeleted"
+        },
+        {
+          "name": "includedeleted",
+          "type": "string",
+          "required": false,
+          "description": "true, false or only"
+        },
+        {
+          "name": "nodata",
+          "type": "integer",
+          "required": false,
+          "description": "204 or 404"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "count_events",
+      "method": "GET",
+      "path": "/count",
+      "summary": "Count matching events",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "description": "text (default), geojson, xml"
+        },
+        {
+          "name": "starttime",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "endtime",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "updatedafter",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "minmagnitude",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxmagnitude",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "minlatitude",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxlatitude",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "minlongitude",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxlongitude",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "latitude",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "longitude",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxradius",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxradiuskm",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "catalog",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "contributor",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "eventtype",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "alertlevel",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "reviewstatus",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "other",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_catalogs",
+      "method": "GET",
+      "path": "/catalogs",
+      "summary": "Available catalogs",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "other",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_contributors",
+      "method": "GET",
+      "path": "/contributors",
+      "summary": "Available contributors",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "other",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_enumerations",
+      "method": "GET",
+      "path": "/application.json",
+      "summary": "Known enumerated parameter values",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_wadl",
+      "method": "GET",
+      "path": "/application.wadl",
+      "summary": "WADL interface description",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "xml",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_version",
+      "method": "GET",
+      "path": "/version",
+      "summary": "Service version number",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "other",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    }
+  ],
+  "pagination": {
+    "style": "offset_limit",
+    "request_params": [
+      "offset",
+      "limit"
+    ],
+    "page_size_param": "limit",
+    "response_fields": [],
+    "first_page": null,
+    "max_page_size": 20000,
+    "notes": "Applies to /query searches. offset is 1-based, so the next offset is offset + limit. No next link or total field is documented. Stop when fewer than limit records return, or on the no-data response (204 by default). /count gives the number of matches. Other endpoints are not paginated."
+  },
+  "rate_limits": {
+    "documented": null,
+    "headers": [],
+    "backoff": "Honour Retry-After, otherwise exponential backoff"
+  },
+  "errors": {
+    "format": "Body format is not documented. With format=geojson, jsonerror=true requests JSON(P) error output.",
+    "retryable_status": [],
+    "not_found": "No data returns 204 by default, or 404 with nodata=404. Deleted events return 409 Conflict unless includedeleted is used.",
+    "unauthorized": "Not applicable; no authentication is documented."
+  },
+  "quirks": [
+    "The default format of /query is QuakeML XML. Send format=geojson for JSON.",
+    "An empty result is HTTP 204 by default, so do not try to parse a body.",
+    "Deleted events return 409 Conflict. includedeleted works only with csv and geojson.",
+    "A limit above 20000 returns 400 Bad Request.",
+    "Without starttime, searches cover only the last 30 days.",
+    "Times are UTC unless a timezone is given.",
+    "Do not repeat a query parameter; the result is undefined.",
+    "maxradius and maxradiuskm together cause an error. A circle search needs latitude, longitude and a maximum radius.",
+    "Using both rectangle and circle filters returns their intersection.",
+    "Longitudes beyond -180/180 let a rectangle cross the date line.",
+    "Time and area limits are documented but not yet enforced. Future rejections are possible: without a limit of 1000 or less and time ordering, the whole world is limited to 731 days and a region to 1830 days. Requests with eventid are exempt.",
+    "includesuperseded works only with eventid and excludes includedeleted.",
+    "The text format is available only for count, query and version.",
+    "Automated applications are asked to use the Real-time GeoJSON Feeds for displaying earthquake information where possible."
+  ],
+  "confidence": {
+    "api": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Base URL and method layout",
+          "quote": "https://earthquake.usgs.gov/fdsnws/event/1/[METHOD[?PARAMETERS]]",
+          "source": ""
+        }
+      ]
+    },
+    "auth": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "Example requests carry no credentials",
+          "quote": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2014-01-01&endtime=2014-01-02",
+          "source": ""
+        }
+      ]
+    },
+    "endpoints": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "Count shares query parameters",
+          "quote": "Count uses the same parameters as the query method",
+          "source": ""
+        },
+        {
+          "claim": "Default format is QuakeML",
+          "quote": "If no format is specified quakeml will be returned by default.",
+          "source": ""
+        }
+      ]
+    },
+    "pagination": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "Offset is 1-based",
+          "quote": "Return results starting at the event count specified, starting at 1.",
+          "source": ""
+        },
+        {
+          "claim": "Maximum of 20000",
+          "quote": "The service limits queries to 20000, and any that exceed this limit will generate a HTTP response code",
+          "source": ""
+        }
+      ]
+    },
+    "rate_limits": {
+      "level": "low",
+      "evidence": []
+    },
+    "errors": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "Deleted events give 409",
+          "quote": "Deleted events otherwise return the HTTP status 409 Conflict.",
+          "source": ""
+        },
+        {
+          "claim": "No-data status is configurable",
+          "quote": "Define the error code that will be returned when no data is found.",
+          "source": ""
+        }
+      ]
+    }
+  },
+  "unknowns": [
+    "Rate limits, throttling status codes and rate-limit headers.",
+    "Retryable status codes and error body format.",
+    "Response field names. records_path 'features' assumes a standard GeoJSON FeatureCollection; the docs only name the format.",
+    "Whether an eventid lookup with format=geojson returns a single Feature or a collection.",
+    "Response structure of count, catalogs, contributors, version and application.json.",
+    "Format of catalogs and contributors responses.",
+    "Status returned for a nonexistent eventid, beyond the general no-data rule."
+  ]
+}

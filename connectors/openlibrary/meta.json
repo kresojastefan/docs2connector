@@ -1,0 +1,21 @@
+{
+  "api": {
+    "id": "openlibrary",
+    "name": "Open Library Search",
+    "docs_url": "https://openlibrary.org/dev/docs/api/search",
+    "hosts": [
+      "openlibrary.org"
+    ],
+    "min_interval": 0.5
+  },
+  "status": "PASS_FIRST_TRY",
+  "checks": "7/7",
+  "checks_digest": "b80dcc66107f",
+  "docs_sha256": "70cb716d843cdb65c78dc6a372898f6079dd1b55a00c06d15c79a3b90d688ca1",
+  "checks_provenance": "auto",
+  "checks_written_by": "claude-sonnet-5-6",
+  "built_by": "claude-haiku-5-5",
+  "built_at": "2026-12-25T12:04:48Z",
+  "retries": 0,
+  "cost_usd": 0.014481
+}

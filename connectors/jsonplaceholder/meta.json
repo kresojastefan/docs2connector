@@ -1,0 +1,25 @@
+{
+  "api": {
+    "id": "jsonplaceholder",
+    "name": "JSONPlaceholder",
+    "docs_url": "https://raw.githubusercontent.com/typicode/jsonplaceholder/master/README.md",
+    "extra_docs": [
+      "https://jsonplaceholder.typicode.com/guide/"
+    ],
+    "hosts": [
+      "jsonplaceholder.typicode.com"
+    ],
+    "snapshot": "commit",
+    "license": "MIT"
+  },
+  "status": "PASS_FIRST_TRY",
+  "checks": "8/8",
+  "checks_digest": "324ab7f0cb05",
+  "docs_sha256": "25eb4d4ff6ae45ab525a3e058f4d1c13b73c9b68578beeedad613a44f12387e6",
+  "checks_provenance": "auto",
+  "checks_written_by": "claude-sonnet-5-6",
+  "built_by": "claude-haiku-5-5",
+  "built_at": "2026-12-25T12:10:13Z",
+  "retries": 0,
+  "cost_usd": 0.014622
+}

@@ -1,0 +1,378 @@
+{
+  "api": {
+    "name": "Open Brewery DB",
+    "version": "v1",
+    "base_url": "https://api.openbrewerydb.org/v1",
+    "environments": {},
+    "docs_source": {
+      "url": "https://www.openbrewerydb.org/documentation",
+      "snapshot_hash": "65e8544e9252e28c8ed778d165a58f4c28790e73fdaac31059a116b2837cdf69"
+    },
+    "docs_type": "html"
+  },
+  "auth": {
+    "type": "none",
+    "location": null,
+    "param_name": null,
+    "env_var": null,
+    "notes": "The docs describe no authentication or API key."
+  },
+  "endpoints": [
+    {
+      "id": "get_brewery",
+      "method": "GET",
+      "path": "/breweries/{obdb-id}",
+      "summary": "Get one brewery by id",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "obdb-id",
+          "type": "string",
+          "required": true,
+          "description": "Unique identifier for the brewery"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name",
+          "brewery_type",
+          "city",
+          "state_province",
+          "country"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_breweries",
+      "method": "GET",
+      "path": "/breweries",
+      "summary": "List breweries with filters and paging",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "by_city",
+          "type": "string",
+          "required": false,
+          "description": "Filter by city; underscores or URL encoding for spaces"
+        },
+        {
+          "name": "by_country",
+          "type": "string",
+          "required": false,
+          "description": "Filter by country"
+        },
+        {
+          "name": "by_dist",
+          "type": "string",
+          "required": false,
+          "description": "Sort by distance from latitude,longitude; cannot be combined with sort"
+        },
+        {
+          "name": "by_ids",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated brewery IDs"
+        },
+        {
+          "name": "by_name",
+          "type": "string",
+          "required": false,
+          "description": "Filter by name"
+        },
+        {
+          "name": "by_state",
+          "type": "string",
+          "required": false,
+          "description": "Full state name, no abbreviations"
+        },
+        {
+          "name": "by_postal",
+          "type": "string",
+          "required": false,
+          "description": "5-digit or postal+4 code; postal+4 needs a hyphen or underscore"
+        },
+        {
+          "name": "by_type",
+          "type": "string",
+          "required": false,
+          "description": "micro, nano, regional, brewpub, large, planning, bar, contract, proprietor, closed"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page number, default 1"
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Page size, default 50, max 200"
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "description": "Sort fields with asc or desc"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id",
+          "name",
+          "brewery_type",
+          "city",
+          "state_province"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "random_brewery",
+      "method": "GET",
+      "path": "/breweries/random",
+      "summary": "Get random brewery or breweries",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "size",
+          "type": "integer",
+          "required": false,
+          "description": "Number of breweries, default 1, max 50"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "other",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "search_breweries",
+      "method": "GET",
+      "path": "/breweries/search",
+      "summary": "Partial case-insensitive name search",
+      "operation_type": "search",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "description": "Search term matched against brewery names"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page number, default 1"
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Page size, default 50, max 200"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "brewery_meta",
+      "method": "GET",
+      "path": "/breweries/meta",
+      "summary": "Count metadata for filtered breweries",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "by_city",
+          "type": "string",
+          "required": false,
+          "description": "Same filters as list_breweries"
+        },
+        {
+          "name": "by_country",
+          "type": "string",
+          "required": false,
+          "description": "Same filters as list_breweries"
+        },
+        {
+          "name": "by_dist",
+          "type": "string",
+          "required": false,
+          "description": "Same filters as list_breweries"
+        },
+        {
+          "name": "by_ids",
+          "type": "string",
+          "required": false,
+          "description": "Same filters as list_breweries"
+        },
+        {
+          "name": "by_name",
+          "type": "string",
+          "required": false,
+          "description": "Same filters as list_breweries"
+        },
+        {
+          "name": "by_state",
+          "type": "string",
+          "required": false,
+          "description": "Same filters as list_breweries"
+        },
+        {
+          "name": "by_postal",
+          "type": "string",
+          "required": false,
+          "description": "Same filters as list_breweries"
+        },
+        {
+          "name": "by_type",
+          "type": "string",
+          "required": false,
+          "description": "Same filters as list_breweries"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page number, default 1"
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Page size, default 50, max 200"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    }
+  ],
+  "pagination": {
+    "style": "page",
+    "request_params": [
+      "page",
+      "per_page"
+    ],
+    "page_size_param": "per_page",
+    "response_fields": [],
+    "first_page": 1,
+    "max_page_size": 200,
+    "notes": "Applies to list_breweries, search_breweries and brewery_meta. Default page size 50. The docs do not say how the end of the data is signalled; an empty array is the likely end marker but is not documented. Random and single-get endpoints do not paginate."
+  },
+  "rate_limits": {
+    "documented": null,
+    "headers": [],
+    "backoff": "Honour Retry-After, otherwise exponential backoff"
+  },
+  "errors": {
+    "format": "",
+    "retryable_status": [],
+    "not_found": "",
+    "unauthorized": ""
+  },
+  "quirks": [
+    "Random brewery returns a single object by default but an array when size > 1; handle both shapes.",
+    "/breweries/random is a fixed route, not an id lookup; do not treat 'random' as an obdb-id.",
+    "Search returns [] when nothing matches.",
+    "by_state requires the full state name, not an abbreviation.",
+    "by_postal postal+4 values must include a hyphen or underscore.",
+    "by_dist cannot be combined with sort.",
+    "Filter values accept underscores or URL encoding for spaces.",
+    "Fields state and street are deprecated; state_province and address_1 replace them.",
+    "brewery_type values large and bar are deprecated.",
+    "The docs ask consumers not to bulk-crawl the API; bulk files (breweries.json, breweries.csv, breweries.sql) are offered instead.",
+    "Several response fields may be null (address lines, longitude, latitude, phone, website_url, street)."
+  ],
+  "confidence": {
+    "api": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Base URL for the v1 API",
+          "quote": "https://api.openbrewerydb.org/v1/breweries/{obdb-id}",
+          "source": "Single Brewery"
+        }
+      ]
+    },
+    "auth": {
+      "level": "low",
+      "evidence": []
+    },
+    "endpoints": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Search endpoint path",
+          "quote": "https://api.openbrewerydb.org/v1/breweries/search?query={search}",
+          "source": "Search Breweries"
+        },
+        {
+          "claim": "Random endpoint path",
+          "quote": "https://api.openbrewerydb.org/v1/breweries/random",
+          "source": "Random Brewery"
+        }
+      ]
+    },
+    "pagination": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "Page parameter with default",
+          "quote": "Page number for pagination. Default: 1.",
+          "source": "List Breweries"
+        }
+      ]
+    },
+    "rate_limits": {
+      "level": "low",
+      "evidence": []
+    },
+    "errors": {
+      "level": "low",
+      "evidence": []
+    }
+  },
+  "unknowns": [
+    "Whether authentication or an API key is required in production.",
+    "Rate limits, quotas and their response headers.",
+    "Error response format, status codes and bodies for 404 and 401/403.",
+    "How the end of paginated results is signalled.",
+    "Response shape of /breweries/meta (keys and types are not documented).",
+    "Whether the /breweries/random size parameter limit applies with array output, and its exact array form.",
+    "Whether sort field names are restricted and what the sort syntax looks like in practice.",
+    "Date or timestamp fields, if any, and their format.",
+    "Whether the single-brewery endpoint accepts non-v1 versions or environments such as a sandbox."
+  ]
+}

@@ -1,0 +1,83 @@
+# Official checks. Frozen: every model is scored against exactly this file.
+# Change it only with `d2c checks review` or `d2c checks regenerate`.
+api: frankfurter
+version: 1
+docs_url: https://api.frankfurter.dev/v2/openapi.json
+docs_sha256: c4bea30f52e9f1476912cbbb2cc184ac3a064535f292dcec68ec4f8290d73a42
+written_by: claude-sonnet-5-6
+provenance: auto
+created: '2026-12-25T11:17:38Z'
+discarded: []
+checks:
+- id: list_currencies
+  kind: list_records
+  description: The currencies endpoint returns a root array of currency records.
+  url: https://api.frankfurter.dev/v2/currencies
+  expected_fields:
+  - iso_code
+  - name
+  min_records: 50
+  id_field: iso_code
+- id: list_providers
+  kind: list_records
+  description: The providers endpoint returns a root array of data providers.
+  url: https://api.frankfurter.dev/v2/providers
+  expected_fields:
+  - key
+  - name
+  - currencies
+  min_records: 10
+  id_field: key
+- id: get_currency_usd
+  kind: get_by_id
+  description: Fetching the currency USD returns the US dollar record.
+  url: https://api.frankfurter.dev/v2/currency/USD
+  expected_fields:
+  - iso_code
+  - name
+  - providers
+  id_field: iso_code
+  expect:
+    iso_code: USD
+    iso_numeric: '840'
+- id: get_provider_ecb
+  kind: get_by_id
+  description: Fetching the provider ECB returns the European Central Bank.
+  url: https://api.frankfurter.dev/v2/providers/ECB
+  expected_fields:
+  - key
+  - name
+  - currencies
+  id_field: key
+  expect:
+    key: ECB
+    name: European Central Bank
+- id: filter_rates_quotes
+  kind: filter
+  description: The quotes parameter restricts the rates for a fixed past date to the requested currencies.
+  url: https://api.frankfurter.dev/v2/rates
+  params:
+    date: '2024-01-15'
+    quotes: USD,GBP
+  expected_fields:
+  - date
+  - base
+  - quote
+  - rate
+  id_field: quote
+  baseline_params:
+    date: '2024-01-15'
+- id: provider_not_found
+  kind: not_found
+  description: An unknown provider key answers 404.
+  url: https://api.frankfurter.dev/v2/providers/NOSUCHPROVIDERXYZ
+  id_field: key
+- id: retry_currencies_429
+  kind: retry_429
+  description: Listing currencies succeeds after one injected 429 response.
+  url: https://api.frankfurter.dev/v2/currencies
+  expected_fields:
+  - iso_code
+  - name
+  min_records: 50
+  id_field: iso_code

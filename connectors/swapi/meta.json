@@ -1,0 +1,22 @@
+{
+  "api": {
+    "id": "swapi",
+    "name": "SWAPI",
+    "docs_url": "https://swapi.dev/documentation",
+    "hosts": [
+      "swapi.dev"
+    ],
+    "snapshot": "commit",
+    "license": "BSD-3-Clause"
+  },
+  "status": "PASS_FIRST_TRY",
+  "checks": "9/9",
+  "checks_digest": "b3212d144be1",
+  "docs_sha256": "7a23d67834fb528d4e1386e1857f279da30f6e623be63231724a0c9dec9e46c1",
+  "checks_provenance": "auto",
+  "checks_written_by": "claude-sonnet-5-6",
+  "built_by": "claude-haiku-5-5",
+  "built_at": "2026-12-25T12:11:57Z",
+  "retries": 0,
+  "cost_usd": 0.015335
+}

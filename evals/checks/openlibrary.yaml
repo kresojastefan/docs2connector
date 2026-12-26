@@ -1,0 +1,116 @@
+# Official checks. Frozen: every model is scored against exactly this file.
+# Change it only with `d2c checks review` or `d2c checks regenerate`.
+api: openlibrary
+version: 1
+docs_url: https://openlibrary.org/dev/docs/api/search
+docs_sha256: 70cb716d843cdb65c78dc6a372898f6079dd1b55a00c06d15c79a3b90d688ca1
+written_by: claude-sonnet-5-6
+provenance: auto
+created: '2026-12-25T11:18:11Z'
+discarded: []
+checks:
+- id: list_works_search
+  kind: list_records
+  description: Searching works for a well-known title returns records with a key and a title.
+  url: https://openlibrary.org/search.json
+  params:
+    q: the lord of the rings
+    limit: 5
+  records_path: docs
+  expected_fields:
+  - key
+  - title
+  min_records: 5
+  id_field: key
+- id: list_authors_search
+  kind: list_records
+  description: Searching authors for 'twain' returns author records with a key and a name.
+  url: https://openlibrary.org/search/authors.json
+  params:
+    q: twain
+    limit: 5
+  records_path: docs
+  expected_fields:
+  - key
+  - name
+  min_records: 3
+  id_field: key
+- id: paginate_works
+  kind: pagination
+  description: Three consecutive pages of a broad work search are all different.
+  url: https://openlibrary.org/search.json
+  params:
+    q: tolkien
+    limit: 5
+  records_path: docs
+  expected_fields:
+  - key
+  - title
+  id_field: key
+  paging:
+    style: page
+    param: page
+    start: 1
+    step: 1
+- id: paginate_works_to_end
+  kind: pagination_stop
+  description: Iterating all works by one author key with 100 per page ends by itself after a few pages.
+  url: https://openlibrary.org/search.json
+  params:
+    q: author_key:OL26320A
+    fields: key,title
+    limit: 100
+  records_path: docs
+  expected_fields:
+  - key
+  - title
+  id_field: key
+  paging:
+    style: page
+    param: page
+    start: 1
+    step: 1
+  expected_total: 371
+- id: filter_works_by_author
+  kind: filter
+  description: Adding the author parameter to a work search changes the results.
+  url: https://openlibrary.org/search.json
+  params:
+    q: adventures
+    author: tolkien
+    limit: 10
+  records_path: docs
+  expected_fields:
+  - key
+  - title
+  id_field: key
+  baseline_params:
+    q: adventures
+    limit: 10
+- id: list_works_by_title
+  kind: list_records
+  description: Searching works with the title parameter returns records with a key and a title.
+  url: https://openlibrary.org/search.json
+  params:
+    title: crime and punishment
+    fields: key,title
+    limit: 5
+  records_path: docs
+  expected_fields:
+  - key
+  - title
+  min_records: 5
+  id_field: key
+- id: retry_429_works_search
+  kind: retry_429
+  description: A work search still succeeds after one injected 429 response.
+  url: https://openlibrary.org/search.json
+  params:
+    q: sherlock holmes
+    limit: 5
+  records_path: docs
+  expected_fields:
+  - key
+  - title
+  min_records: 5
+  id_field: key

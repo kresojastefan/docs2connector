@@ -1,0 +1,21 @@
+{
+  "api": {
+    "id": "datamuse",
+    "name": "Datamuse",
+    "held_out": true,
+    "docs_url": "https://www.datamuse.com/api/",
+    "hosts": [
+      "api.datamuse.com"
+    ]
+  },
+  "status": "PASS_FIRST_TRY",
+  "checks": "7/7",
+  "checks_digest": "4faa3c22e41e",
+  "docs_sha256": "66ab3f3c04f4b32b71425d6a33b82f99fc52d3b2a2811794a4628da97e03362b",
+  "checks_provenance": "auto",
+  "checks_written_by": "claude-sonnet-5-6",
+  "built_by": "claude-haiku-5-5",
+  "built_at": "2026-12-25T11:57:13Z",
+  "retries": 0,
+  "cost_usd": 0.011257
+}

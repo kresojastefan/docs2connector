@@ -1,0 +1,308 @@
+{
+  "api": {
+    "name": "Hacker News API",
+    "version": "v0",
+    "base_url": "https://hacker-news.firebaseio.com/v0",
+    "environments": {},
+    "docs_source": {
+      "url": "https://raw.githubusercontent.com/HackerNews/API/HEAD/README.md",
+      "snapshot_hash": "d05432c450dbf604b62611ec012cdf18ca15e31005a3c2ab071d6bb8de82e61b"
+    },
+    "docs_type": "markdown"
+  },
+  "auth": {
+    "type": "none",
+    "location": null,
+    "param_name": null,
+    "env_var": null,
+    "notes": "The docs describe no authentication. Public read-only Firebase endpoints."
+  },
+  "endpoints": [
+    {
+      "id": "list_topstories",
+      "method": "GET",
+      "path": "/topstories.json",
+      "summary": "Top stories ids (includes jobs)",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "scalar_array",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_newstories",
+      "method": "GET",
+      "path": "/newstories.json",
+      "summary": "Newest stories ids, up to 500",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "scalar_array",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_beststories",
+      "method": "GET",
+      "path": "/beststories.json",
+      "summary": "Best stories ids",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "scalar_array",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_askstories",
+      "method": "GET",
+      "path": "/askstories.json",
+      "summary": "Latest Ask HN ids, up to 200",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "scalar_array",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_showstories",
+      "method": "GET",
+      "path": "/showstories.json",
+      "summary": "Latest Show HN ids, up to 200",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "scalar_array",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_jobstories",
+      "method": "GET",
+      "path": "/jobstories.json",
+      "summary": "Latest job story ids, up to 200",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "scalar_array",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_item",
+      "method": "GET",
+      "path": "/item/{id}.json",
+      "summary": "Get item (story, comment, job, poll, pollopt)",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Unique item id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "type",
+          "by",
+          "time",
+          "kids",
+          "deleted",
+          "dead"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_user",
+      "method": "GET",
+      "path": "/user/{id}.json",
+      "summary": "Get user profile",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Case-sensitive username"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "created",
+          "karma",
+          "submitted"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_maxitem",
+      "method": "GET",
+      "path": "/maxitem.json",
+      "summary": "Current largest item id",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "other",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_updates",
+      "method": "GET",
+      "path": "/updates.json",
+      "summary": "Changed item ids and profile names",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "items",
+          "profiles"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    }
+  ],
+  "pagination": {
+    "style": "none",
+    "request_params": [],
+    "page_size_param": null,
+    "response_fields": [],
+    "first_page": null,
+    "max_page_size": null,
+    "notes": "No paging. List endpoints return a single JSON array of ids (top and new up to 500, ask/show/job up to 200). Fetch each item by id. The end of the data is the end of the array."
+  },
+  "rate_limits": {
+    "documented": "There is currently no rate limit.",
+    "headers": [],
+    "backoff": "Honour Retry-After, otherwise exponential backoff"
+  },
+  "errors": {
+    "format": "",
+    "retryable_status": [],
+    "not_found": "",
+    "unauthorized": ""
+  },
+  "quirks": [
+    "Paths end in .json (for example /item/8863.json). Omitting the suffix is not documented.",
+    "Responses are JSON. The ?print=pretty parameter in the docs is only for human reading.",
+    "Item fields are optional. Only id is required, so clients must tolerate missing keys such as url, text, score, descendants, parent, and kids.",
+    "Item text and title are HTML. Job items can have url set to an empty string.",
+    "Items can have deleted or dead set to true.",
+    "Unix time fields (time, created) are in seconds.",
+    "User ids are case-sensitive. Only users with public activity (comments or submissions) are available.",
+    "/maxitem returns a bare number, not an object.",
+    "Comment trees must be walked through kids ids, one request per item.",
+    "The docs say clients should ignore unexpected extra fields."
+  ],
+  "confidence": {
+    "api": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Base URL prefix for v0",
+          "quote": "URIs prefixed with `https://hacker-news.firebaseio.com/v0/`",
+          "source": "URI and Versioning"
+        }
+      ]
+    },
+    "auth": {
+      "level": "low",
+      "evidence": []
+    },
+    "endpoints": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "User endpoint location",
+          "quote": "live under `/v0/user/`",
+          "source": "Users"
+        },
+        {
+          "claim": "Item endpoint location",
+          "quote": "live under `/v0/item/<id>.json`",
+          "source": "Items"
+        }
+      ]
+    },
+    "pagination": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "List caps and no paging",
+          "quote": "Up to 500 top and new stories are at `/v0/topstories`",
+          "source": "Live Data"
+        }
+      ]
+    },
+    "rate_limits": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "No rate limit documented",
+          "quote": "There is currently no rate limit.",
+          "source": "URI and Versioning"
+        }
+      ]
+    },
+    "errors": {
+      "level": "low",
+      "evidence": []
+    }
+  },
+  "unknowns": [
+    "Whether authentication, API keys, or tokens are required is not stated in the docs; no auth section exists.",
+    "Response for a missing item or user (for example null body or 404) is not documented.",
+    "Error response format and status codes are not documented.",
+    "Whether rate-limit headers are returned is not documented.",
+    "Behaviour of the updates endpoint beyond the example is not documented.",
+    "Whether list endpoints can be filtered or limited is not documented.",
+    "Whether item and user objects can be null for deleted content is not documented."
+  ]
+}

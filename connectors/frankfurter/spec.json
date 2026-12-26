@@ -1,0 +1,503 @@
+{
+  "api": {
+    "name": "Frankfurter API",
+    "version": "2.1.1",
+    "base_url": "https://api.frankfurter.dev/v2",
+    "environments": {},
+    "docs_source": {
+      "url": "https://api.frankfurter.dev/v2/openapi.json",
+      "snapshot_hash": "c4bea30f52e9f1476912cbbb2cc184ac3a064535f292dcec68ec4f8290d73a42"
+    },
+    "docs_type": "openapi"
+  },
+  "auth": {
+    "type": "none",
+    "location": null,
+    "param_name": null,
+    "env_var": null,
+    "notes": "Global security is empty; no credentials are documented."
+  },
+  "endpoints": [
+    {
+      "id": "rates_list",
+      "method": "GET",
+      "path": "/rates",
+      "summary": "Exchange rates, latest or by date range",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "date",
+          "type": "string",
+          "required": false,
+          "description": "YYYY-MM-DD; not combinable with from/to"
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "required": false,
+          "description": "Range start YYYY-MM-DD"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "required": false,
+          "description": "Range end YYYY-MM-DD; defaults to today"
+        },
+        {
+          "name": "base",
+          "type": "string",
+          "required": false,
+          "description": "Base currency, default EUR"
+        },
+        {
+          "name": "quotes",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated quote currencies"
+        },
+        {
+          "name": "providers",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated provider or dataset keys"
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "required": false,
+          "description": "week or month downsampling"
+        },
+        {
+          "name": "expand",
+          "type": "string",
+          "required": false,
+          "description": "Only 'providers' supported"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "date",
+          "base",
+          "quote",
+          "rate"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "rate_pair",
+      "method": "GET",
+      "path": "/rate/{base}/{quote}",
+      "summary": "Single blended rate for a currency pair",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "base",
+          "type": "string",
+          "required": true,
+          "description": "Base currency code"
+        },
+        {
+          "name": "quote",
+          "type": "string",
+          "required": true,
+          "description": "Quote currency code"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "date",
+          "type": "string",
+          "required": false,
+          "description": "YYYY-MM-DD; latest if omitted"
+        },
+        {
+          "name": "providers",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated provider or dataset keys"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "date",
+          "base",
+          "quote",
+          "rate"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "providers_list",
+      "method": "GET",
+      "path": "/providers",
+      "summary": "Available data providers and coverage",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "key",
+          "datasets",
+          "currencies"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "provider_get",
+      "method": "GET",
+      "path": "/providers/{provider}",
+      "summary": "One provider by key",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "provider",
+          "type": "string",
+          "required": true,
+          "description": "Provider key, case-insensitive"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "key",
+          "datasets",
+          "currencies"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "currencies_list",
+      "method": "GET",
+      "path": "/currencies",
+      "summary": "Available currencies, metals and crypto",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "description": "Only 'all' (includes legacy) or omitted"
+        },
+        {
+          "name": "providers",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated provider or dataset keys"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "iso_code",
+          "type"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "currency_get",
+      "method": "GET",
+      "path": "/currency/{code}",
+      "summary": "Details for one currency",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "description": "Currency code"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "iso_code",
+          "type",
+          "providers",
+          "peg"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "provider_rates",
+      "method": "GET",
+      "path": "/providers/{provider}/rates",
+      "summary": "One provider's unblended rates",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "provider",
+          "type": "string",
+          "required": true,
+          "description": "Provider or dataset key, e.g. ECB or NBP.B"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "date",
+          "type": "string",
+          "required": false,
+          "description": "YYYY-MM-DD; not combinable with from/to"
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "required": false,
+          "description": "Range start YYYY-MM-DD"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "required": false,
+          "description": "Range end YYYY-MM-DD; defaults to today"
+        },
+        {
+          "name": "base",
+          "type": "string",
+          "required": false,
+          "description": "Base currency, default EUR"
+        },
+        {
+          "name": "quotes",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated quote currencies"
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "required": false,
+          "description": "week or month downsampling"
+        },
+        {
+          "name": "expand",
+          "type": "string",
+          "required": false,
+          "description": "Only 'providers' supported"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "date",
+          "base",
+          "quote",
+          "rate"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "provider_rate_pair",
+      "method": "GET",
+      "path": "/providers/{provider}/rate/{base}/{quote}",
+      "summary": "One provider's rate for a currency pair",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "provider",
+          "type": "string",
+          "required": true,
+          "description": "Provider or dataset key"
+        },
+        {
+          "name": "base",
+          "type": "string",
+          "required": true,
+          "description": "Base currency code"
+        },
+        {
+          "name": "quote",
+          "type": "string",
+          "required": true,
+          "description": "Quote currency code"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "date",
+          "type": "string",
+          "required": false,
+          "description": "YYYY-MM-DD; latest if omitted"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "date",
+          "base",
+          "quote",
+          "rate"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "coverage",
+      "method": "GET",
+      "path": "/coverage",
+      "summary": "Queryable first and last dates for a rate query",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "base",
+          "type": "string",
+          "required": false,
+          "description": "Base currency, default EUR"
+        },
+        {
+          "name": "quotes",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated quote currencies"
+        },
+        {
+          "name": "providers",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated provider or dataset keys"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "start_date",
+          "end_date"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    }
+  ],
+  "pagination": {
+    "style": "none",
+    "request_params": [],
+    "page_size_param": null,
+    "response_fields": [],
+    "first_page": null,
+    "max_page_size": null,
+    "notes": "No paging parameters are documented. Date ranges are returned in one response; group=week or group=month reduces volume. End of data is not signalled; the response simply ends."
+  },
+  "rate_limits": {
+    "documented": null,
+    "headers": [],
+    "backoff": "Honour Retry-After if sent, otherwise exponential backoff"
+  },
+  "errors": {
+    "format": "JSON object with a 'message' string field",
+    "retryable_status": [
+      503
+    ],
+    "not_found": "HTTP 404 with body {message: string} for /rates, /rate, provider and currency lookups with no data",
+    "unauthorized": ""
+  },
+  "quirks": [
+    "/rates and /providers/{provider}/rates with providers or expand=providers return 422 for daily ranges longer than 5 years, except a single provider, or 2 to 5 providers with at most 5 quotes.",
+    "/providers/{provider}/rates returns 422 if a providers parameter is sent; it is identical to /rates?providers={provider} otherwise.",
+    "/rates includes an identity record (base equals quote, rate 1), subject to the quotes filter.",
+    "date cannot be combined with from or to.",
+    "to defaults to today and base defaults to EUR.",
+    "group=week buckets are ISO weeks dated Monday; group=month buckets are dated the 1st of the month. group applies only to date ranges.",
+    "/currencies scope accepts only 'all' or no value; an empty string returns 422.",
+    "Provider and dataset keys are case-insensitive; dataset keys look like NBP.B.",
+    "Native-base records carry the provider's published digits; other bases are derived.",
+    "/coverage bounds are request dates, not necessarily record dates, and interior gaps are possible; a null bound means no queryable pair.",
+    "Provider start_date can predate the daily blend or the base/quote availability; use /coverage for queryable history.",
+    "Many response fields are nullable (for example country_code, symbol, subunit_to_unit, start_date, end_date); treat null as a valid value."
+  ],
+  "confidence": {
+    "api": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "API purpose and source of rates",
+          "quote": "Frankfurter is an open-source API for current and historical foreign exchange rates published by central banks.",
+          "source": "docs intro"
+        }
+      ]
+    },
+    "auth": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "No authentication required",
+          "quote": "global security: []",
+          "source": "docs header"
+        }
+      ]
+    },
+    "endpoints": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Rates are blended across providers and are the principal read resource",
+          "quote": "Returns exchange rates blended across providers. Without date params, returns the latest rates.",
+          "source": "GET /rates"
+        }
+      ]
+    },
+    "pagination": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "Full history is returned for a daily date range, with no paging documented",
+          "quote": "Daily date ranges of any length are served, including full history.",
+          "source": "GET /rates"
+        }
+      ]
+    },
+    "rate_limits": {
+      "level": "low",
+      "evidence": []
+    },
+    "errors": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "Deadline expiry returns 503",
+          "quote": "The request deadline expired before the response could be computed",
+          "source": "GET /rates 503"
+        }
+      ]
+    }
+  },
+  "unknowns": [
+    "No rate limits, quotas or rate-limit headers are documented.",
+    "The docs do not say whether 503 responses are retryable or how long to wait.",
+    "No unauthorized (401/403) response is documented.",
+    "The exact item shape of the 404 and 422 error bodies beyond a 'message' string is not specified.",
+    "The full wording of some truncated parameter descriptions (for example the providers blend rules) was cut off in the docs excerpt.",
+    "The list of valid currency and provider keys is not enumerated in the docs; they must be read from /currencies and /providers at runtime.",
+    "The docs do not state a maximum date range for non-provider /rates requests."
+  ]
+}

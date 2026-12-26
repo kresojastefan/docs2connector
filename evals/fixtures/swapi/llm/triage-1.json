@@ -1,0 +1,12 @@
+{
+ "model": "claude-haiku-5-5",
+ "prompt_sha": "2b294867b1b20f91",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6780,
+  "output_tokens": 560,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 4801
+ },
+ "text": "The only failure is in the root/schema test. The connector behaves as the spec requires: the schema endpoints are documented but return 404 live, so they were removed from `ENDPOINTS`. The test calls `c.get(\"people_schema\")`, an endpoint the spec explicitly says not to rely on. The root part of the test is valid and matches the recorded response, which is a JSON object with all six resource links.\n\n```json\n{\"findings\": [{\"test\": \"test_root_and_schema_endpoints_return_objects\", \"fault\": \"test\", \"problem\": \"The test calls c.get(\\\"people_schema\\\"), but that endpoint is not in ENDPOINTS. The spec says the /{resource}/schema/ endpoints return HTTP 404 live and must not be relied on, and the connector omits them on purpose. The test assumed an endpoint the spec and contract do not promise. The root_get assertions are correct: the recorded response is a JSON object containing people, planets, films, species, vehicles and starships links, so the root part should stay. Remove the schema half of the test, or change it to assert that the schema path returns NotFoundError (via a direct request, not an endpoint id), which would document the live 404 behaviour. No connector change is needed.\"}]}\n```"
+}

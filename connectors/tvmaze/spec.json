@@ -1,0 +1,1080 @@
+{
+  "api": {
+    "name": "TVmaze API",
+    "version": null,
+    "base_url": "https://api.tvmaze.com",
+    "environments": {},
+    "docs_source": {
+      "url": "https://www.tvmaze.com/api",
+      "snapshot_hash": "265e31fa9bc2d05ec7b5bb32fbe83882e0ea230da060c8e47a223832798100e7"
+    },
+    "docs_type": "html"
+  },
+  "auth": {
+    "type": "none",
+    "location": null,
+    "param_name": null,
+    "env_var": null,
+    "notes": "The docs describe a free public API with no key or login for the endpoints listed. A separate user-level API exists for Premium members and is not covered here."
+  },
+  "endpoints": [
+    {
+      "id": "shows_index",
+      "method": "GET",
+      "path": "/shows",
+      "summary": "List all shows (paginated)",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page number, starts at 0; 250 shows per page"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id",
+          "name",
+          "url"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "show_get",
+      "method": "GET",
+      "path": "/shows/{id}",
+      "summary": "Show main information",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "TVmaze show ID"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "embed",
+          "type": "string",
+          "required": false,
+          "description": "Embed related collections, e.g. episodes, cast"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name",
+          "premiered",
+          "status",
+          "_links"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "show_episodes",
+      "method": "GET",
+      "path": "/shows/{id}/episodes",
+      "summary": "Episode list for a show",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "TVmaze show ID"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "specials",
+          "type": "integer",
+          "required": false,
+          "description": "Set to 1 to include specials"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id",
+          "season",
+          "number",
+          "airdate"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "show_seasons",
+      "method": "GET",
+      "path": "/shows/{id}/seasons",
+      "summary": "Seasons for a show",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "TVmaze show ID"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id",
+          "number",
+          "episodeOrder"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "season_episodes",
+      "method": "GET",
+      "path": "/seasons/{id}/episodes",
+      "summary": "Episodes in a season",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "TVmaze season ID"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "embed",
+          "type": "string",
+          "required": false,
+          "description": "e.g. guestcast"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id",
+          "season",
+          "number"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "show_episode_by_number",
+      "method": "GET",
+      "path": "/shows/{id}/episodebynumber",
+      "summary": "Episode by season and number",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "TVmaze show ID"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "season",
+          "type": "integer",
+          "required": true,
+          "description": "Season number"
+        },
+        {
+          "name": "number",
+          "type": "integer",
+          "required": true,
+          "description": "Episode number"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name",
+          "season",
+          "number"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "show_episodes_by_date",
+      "method": "GET",
+      "path": "/shows/{id}/episodesbydate",
+      "summary": "Show episodes aired on a date",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "TVmaze show ID"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "date",
+          "type": "date",
+          "required": true,
+          "description": "ISO 8601 date, e.g. 2013-07-01"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id",
+          "airdate"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "show_cast",
+      "method": "GET",
+      "path": "/shows/{id}/cast",
+      "summary": "Main cast for a show",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "TVmaze show ID"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "person",
+          "character"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "show_crew",
+      "method": "GET",
+      "path": "/shows/{id}/crew",
+      "summary": "Main crew for a show",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "TVmaze show ID"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "type",
+          "person"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "show_akas",
+      "method": "GET",
+      "path": "/shows/{id}/akas",
+      "summary": "Show aliases (AKAs)",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "TVmaze show ID"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "name",
+          "country"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "show_images",
+      "method": "GET",
+      "path": "/shows/{id}/images",
+      "summary": "Images for a show",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "TVmaze show ID"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "type",
+          "resolutions"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "show_alternatelists",
+      "method": "GET",
+      "path": "/shows/{id}/alternatelists",
+      "summary": "Alternate episode lists for a show",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "TVmaze show ID"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id",
+          "type"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "alternatelist_get",
+      "method": "GET",
+      "path": "/alternatelists/{id}",
+      "summary": "Alternate list details",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Alternate list ID"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "embed",
+          "type": "string",
+          "required": false,
+          "description": "e.g. alternateepisodes"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "type"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "alternatelist_episodes",
+      "method": "GET",
+      "path": "/alternatelists/{id}/alternateepisodes",
+      "summary": "Episodes in an alternate list",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Alternate list ID"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "embed",
+          "type": "string",
+          "required": false,
+          "description": "e.g. episodes"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id",
+          "season",
+          "number"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "episode_get",
+      "method": "GET",
+      "path": "/episodes/{id}",
+      "summary": "Episode main information",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "TVmaze episode ID"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "embed",
+          "type": "string",
+          "required": false,
+          "description": "e.g. show"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name",
+          "season",
+          "number",
+          "airdate"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "episode_guestcast",
+      "method": "GET",
+      "path": "/episodes/{id}/guestcast",
+      "summary": "Guest cast for an episode",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "TVmaze episode ID"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "person",
+          "character"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "episode_guestcrew",
+      "method": "GET",
+      "path": "/episodes/{id}/guestcrew",
+      "summary": "Guest crew for an episode",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "TVmaze episode ID"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "type",
+          "person"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "person_get",
+      "method": "GET",
+      "path": "/people/{id}",
+      "summary": "Person main information",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "TVmaze person ID"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "embed",
+          "type": "string",
+          "required": false,
+          "description": "e.g. castcredits"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name",
+          "birthday"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "people_index",
+      "method": "GET",
+      "path": "/people",
+      "summary": "List all people (paginated)",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page number; up to 1000 results per page"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "person_castcredits",
+      "method": "GET",
+      "path": "/people/{id}/castcredits",
+      "summary": "Show-level cast credits for a person",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "TVmaze person ID"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "embed",
+          "type": "string",
+          "required": false,
+          "description": "e.g. show"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "_links"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "person_crewcredits",
+      "method": "GET",
+      "path": "/people/{id}/crewcredits",
+      "summary": "Show-level crew credits for a person",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "TVmaze person ID"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "embed",
+          "type": "string",
+          "required": false,
+          "description": "e.g. show"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "type",
+          "_links"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "person_guestcastcredits",
+      "method": "GET",
+      "path": "/people/{id}/guestcastcredits",
+      "summary": "Episode-level guest cast credits for a person",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "TVmaze person ID"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "embed",
+          "type": "string",
+          "required": false,
+          "description": "e.g. episode"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "_links"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "search_shows",
+      "method": "GET",
+      "path": "/search/shows",
+      "summary": "Fuzzy search shows by name",
+      "operation_type": "search",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "description": "Search text"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "score",
+          "show"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "singlesearch_shows",
+      "method": "GET",
+      "path": "/singlesearch/shows",
+      "summary": "Best single show match by name",
+      "operation_type": "search",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "description": "Search text"
+        },
+        {
+          "name": "embed",
+          "type": "string",
+          "required": false,
+          "description": "e.g. episodes"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "lookup_shows",
+      "method": "GET",
+      "path": "/lookup/shows",
+      "summary": "Find show by TheTVDB, IMDB or TVRage ID",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "thetvdb",
+          "type": "integer",
+          "required": false,
+          "description": "TheTVDB ID (one of thetvdb, imdb, tvrage)"
+        },
+        {
+          "name": "imdb",
+          "type": "string",
+          "required": false,
+          "description": "IMDB ID, e.g. tt0944947"
+        },
+        {
+          "name": "tvrage",
+          "type": "integer",
+          "required": false,
+          "description": "TVRage ID"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "search_people",
+      "method": "GET",
+      "path": "/search/people",
+      "summary": "Fuzzy search people by name",
+      "operation_type": "search",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "description": "Search text"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "score",
+          "person"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "schedule",
+      "method": "GET",
+      "path": "/schedule",
+      "summary": "Episodes airing in a country on a date",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "country",
+          "type": "string",
+          "required": false,
+          "description": "ISO 3166-1 code; defaults to US. UK is GB"
+        },
+        {
+          "name": "date",
+          "type": "date",
+          "required": false,
+          "description": "ISO 8601 date; defaults to today"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id",
+          "airdate",
+          "airtime",
+          "show"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "schedule_web",
+      "method": "GET",
+      "path": "/schedule/web",
+      "summary": "Episodes on web/streaming channels on a date",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "country",
+          "type": "string",
+          "required": false,
+          "description": "Omit for local and global; empty string for global only; code for local only"
+        },
+        {
+          "name": "date",
+          "type": "date",
+          "required": false,
+          "description": "ISO 8601 date; defaults to today"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id",
+          "airdate",
+          "show"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "schedule_full",
+      "method": "GET",
+      "path": "/schedule/full",
+      "summary": "All future episodes, any country",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id",
+          "airdate",
+          "show"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "updates_shows",
+      "method": "GET",
+      "path": "/updates/shows",
+      "summary": "Show IDs with last-updated timestamps",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "since",
+          "type": "string",
+          "required": false,
+          "description": "day, week or month"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "object_map",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "updates_people",
+      "method": "GET",
+      "path": "/updates/people",
+      "summary": "Person IDs with last-updated timestamps",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "since",
+          "type": "string",
+          "required": false,
+          "description": "day, week or month"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "object_map",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    }
+  ],
+  "pagination": {
+    "style": "page",
+    "request_params": [
+      "page"
+    ],
+    "page_size_param": null,
+    "response_fields": [],
+    "first_page": 0,
+    "max_page_size": 250,
+    "notes": "Only /shows and /people are paginated. Show index returns up to 250 shows per page, keyed by ID ranges (page 0 = IDs 0-249ish; use floor(lastId/250) to resume). Pages can hold fewer than 250 items after deletions. The end is signalled by an HTTP 404 on a page past the last one. People index returns up to 1000 per page; the docs do not state its end signal beyond 'like the show index', so assume a 404 as well. All other endpoints return a full list or object in one response, with no paging parameters."
+  },
+  "rate_limits": {
+    "documented": "At least 20 calls every 10 seconds per IP address; exceeding it can return HTTP 429.",
+    "headers": [],
+    "backoff": "On 429, pause briefly and retry rather than failing. Keep at most one idle connection open, or close after each request."
+  },
+  "errors": {
+    "format": "JSON",
+    "retryable_status": [
+      429
+    ],
+    "not_found": "HTTP 404 status. The docs do not describe the body. Used by episodebynumber, episodesbydate, lookup when no match, and the end of show index paging.",
+    "unauthorized": "No authentication is documented, so no 401 response is expected for the public endpoints."
+  },
+  "quirks": [
+    "Base URL is https://api.tvmaze.com with no version prefix. Paths have no trailing slash in the docs.",
+    "United Kingdom is country code GB, not UK.",
+    "/schedule/web country semantics: omit for local and global channels, empty string for global only, a code for local only.",
+    "/schedule excludes episodes from global web channels such as Netflix.",
+    "/singlesearch/shows returns one show or nothing; when several shows share a name the returned one is undefined. Use /search/shows to disambiguate.",
+    "/lookup/shows answers with an HTTP 301 redirect to the show URL instead of a body; clients must follow it. It returns 404 when no match.",
+    "embed can be given as embed=episodes or as an array form embed[]=episodes&embed[]=cast for several values.",
+    "Responses are HAL-style with _links; related collections are only available through embed or separate endpoints.",
+    "The image property is null when no image exists. Otherwise it has medium and original URLs.",
+    "Specials are excluded from /shows/{id}/episodes unless specials=1 is passed. Season episodes always include specials.",
+    "Full schedule is several MB and is cached for 24 hours; other output is cached for 60 minutes, so updates can take up to an hour to appear.",
+    "Links in responses are HTTPS by default. Image URLs never change content, so they can be cached indefinitely.",
+    "All endpoints allow CORS, so browser clients can call them directly.",
+    "The docs recommend setting a unique User-Agent header.",
+    "Data is CC BY-SA and requires attribution to TVmaze."
+  ],
+  "confidence": {
+    "api": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Root URL of the API",
+          "quote": "The root url is https://api.tvmaze.com and the available endpoints are documented below.",
+          "source": "introduction"
+        }
+      ]
+    },
+    "auth": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "Public API is free",
+          "quote": "In addition to the free public API, there's a user-level API available for all Premium members.",
+          "source": "introduction"
+        }
+      ]
+    },
+    "endpoints": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Show index URL",
+          "quote": "URL: /shows?page=:num",
+          "source": "Show index"
+        },
+        {
+          "claim": "Show lookup URL",
+          "quote": "URL: /lookup/shows?tvrage=:id or /lookup/shows?thetvdb=:id",
+          "source": "Show Lookup"
+        }
+      ]
+    },
+    "pagination": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Show index paginated at 250",
+          "quote": "This endpoint is paginated, with a maximum of 250 results per page.",
+          "source": "Show index"
+        },
+        {
+          "claim": "End signalled by 404",
+          "quote": "until you receive a HTTP 404 response code, which indicates that you've reached the end of the list.",
+          "source": "Show index"
+        }
+      ]
+    },
+    "rate_limits": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Rate limit window",
+          "quote": "API calls are rate limited to allow at least 20 calls every 10 seconds per IP address.",
+          "source": "Rate limiting"
+        }
+      ]
+    },
+    "errors": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "Lookup 404 on no match",
+          "quote": "Otherwise, a HTTP 404 is sent.",
+          "source": "Show Lookup"
+        },
+        {
+          "claim": "429 when rate limited",
+          "quote": "you might receive an HTTP 429 error.",
+          "source": "Rate limiting"
+        }
+      ]
+    }
+  },
+  "unknowns": [
+    "The docs contain no sample response bodies, so key_fields are inferred from HAL conventions and descriptions, not from a verified example.",
+    "Shape of /updates/shows and /updates/people responses is not shown; object_map is an assumption based on the description.",
+    "Body of 404 responses is not documented.",
+    "No explicit statement that authentication is unnecessary; behaviour is inferred from the absence of any credential mention.",
+    "People index starting page number and end signal are not explicitly stated.",
+    "Whether /shows?page=0 is valid is not stated; the example uses page=1 and the page logic implies 0 is valid.",
+    "Exact fields returned by /schedule/web and /schedule/full are not shown.",
+    "Records path for search endpoints (score and show wrapper) is inferred from the description of relevancy search, not an example."
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "api": {
+    "name": "Open Library Search API",
+    "version": null,
+    "base_url": "https://openlibrary.org",
+    "environments": {},
+    "docs_source": {
+      "url": "https://openlibrary.org/dev/docs/api/search",
+      "snapshot_hash": "70cb716d843cdb65c78dc6a372898f6079dd1b55a00c06d15c79a3b90d688ca1"
+    },
+    "docs_type": "html"
+  },
+  "auth": {
+    "type": "none",
+    "location": null,
+    "param_name": null,
+    "env_var": null,
+    "notes": "No authentication is documented for the search endpoints."
+  },
+  "endpoints": [
+    {
+      "id": "search_works",
+      "method": "GET",
+      "path": "/search.json",
+      "summary": "Search works and editions",
+      "operation_type": "search",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "Solr query; supports field syntax such as language:fre"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": "Title filter, shown in examples as a field parameter"
+        },
+        {
+          "name": "author",
+          "type": "string",
+          "required": false,
+          "description": "Author filter, shown in examples as a field parameter"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated fields to return; * for all (expensive); availability; editions.<field>"
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "description": "Sort facet such as new, old, random, key; default is relevance"
+        },
+        {
+          "name": "lang",
+          "type": "string",
+          "required": false,
+          "description": "Two-letter ISO 639-1 code; boosts results, does not filter"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Page number, starts at 1; use with limit"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Page size"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Offset into results; alternative to page"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "key",
+          "title",
+          "author_name",
+          "author_key",
+          "first_publish_year",
+          "edition_count",
+          "cover_i",
+          "ia",
+          "has_fulltext"
+        ],
+        "records_path": "docs"
+      },
+      "read_only": true
+    },
+    {
+      "id": "search_authors",
+      "method": "GET",
+      "path": "/search/authors.json",
+      "summary": "Search authors",
+      "operation_type": "search",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true,
+          "description": "Author name query, e.g. twain"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "other",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    }
+  ],
+  "pagination": {
+    "style": "page",
+    "request_params": [
+      "page",
+      "limit"
+    ],
+    "page_size_param": "limit",
+    "response_fields": [
+      "start",
+      "num_found"
+    ],
+    "first_page": 1,
+    "max_page_size": null,
+    "notes": "The docs say page starts at 1 with limit as page size; offset/limit is also documented as an alternative. The end of data is not stated explicitly; infer it from start and num_found. The docs have no maximum page size. The authors endpoint's pagination is not documented. Editions shown per work are not paginated."
+  },
+  "rate_limits": {
+    "documented": null,
+    "headers": [],
+    "backoff": "Honour Retry-After, otherwise exponential backoff"
+  },
+  "errors": {
+    "format": "",
+    "retryable_status": [],
+    "not_found": "",
+    "unauthorized": ""
+  },
+  "quirks": [
+    "The URL is the search URL with .json appended: /search.json, not /search.",
+    "Search returns works by default, not editions. Edition fields come from fields=editions.<field>, e.g. fields=key,title,editions.key,editions.language.",
+    "The editions sub-object shows only one edition and has no editions.row or editions.start pagination yet.",
+    "fields=* is documented as expensive; use sparingly.",
+    "fields=*,availability fetches archive.org availability for the first item in the ia field.",
+    "sort=key sorts as a string, not as the number inside the key.",
+    "The total count is num_found in the main example but numFound with numFoundExact in the editions example. Handle both.",
+    "Work keys appear as OL27448W in one example and /works/OL166894W in another. Do not assume one form.",
+    "The Solr field schema is not guaranteed stable; common fields such as title and ia are described as safe to depend on.",
+    "Cover images are served from covers.openlibrary.org (for example /a/olid/OL23919A-M.jpg), not from the base URL."
+  ],
+  "confidence": {
+    "api": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Search endpoint is /search.json on openlibrary.org",
+          "quote": "The URL format for API is simple. Take the search URL and add .json to the end.",
+          "source": "Examples"
+        }
+      ]
+    },
+    "auth": {
+      "level": "low",
+      "evidence": []
+    },
+    "endpoints": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "Search parameters q, fields, sort, lang, offset/limit, page/limit are documented",
+          "quote": "Use for pagination, with limit corresponding to the page size. Note page starts at 1.",
+          "source": "Parameter table"
+        }
+      ]
+    },
+    "pagination": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Page-based pagination with page starting at 1",
+          "quote": "Use for pagination, with limit corresponding to the page size. Note page starts at 1.",
+          "source": "Parameter table"
+        }
+      ]
+    },
+    "rate_limits": {
+      "level": "low",
+      "evidence": []
+    },
+    "errors": {
+      "level": "low",
+      "evidence": []
+    }
+  },
+  "unknowns": [
+    "No documented get-by-key endpoint for a single work or edition.",
+    "Response format and parameters for /search/authors.json are not documented.",
+    "Error status codes and bodies for missing records and failed auth are not documented.",
+    "No rate limits or retryable status codes are documented.",
+    "No maximum page size is documented.",
+    "The docs do not say how the end of results is signalled beyond start and num_found.",
+    "Whether the docs' title and author field parameters are officially supported is not stated.",
+    "Whether there is a versioned API path or a separate sandbox environment is not documented."
+  ]
+}

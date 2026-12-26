@@ -1,0 +1,21 @@
+{
+  "api": {
+    "id": "openbrewerydb",
+    "name": "Open Brewery DB",
+    "held_out": true,
+    "docs_url": "https://www.openbrewerydb.org/documentation",
+    "hosts": [
+      "api.openbrewerydb.org"
+    ]
+  },
+  "status": "PASS_FIRST_TRY",
+  "checks": "9/9",
+  "checks_digest": "fd2610fb7d27",
+  "docs_sha256": "65e8544e9252e28c8ed778d165a58f4c28790e73fdaac31059a116b2837cdf69",
+  "checks_provenance": "auto",
+  "checks_written_by": "claude-sonnet-5-6",
+  "built_by": "claude-haiku-5-5",
+  "built_at": "2026-12-25T12:04:39Z",
+  "retries": 0,
+  "cost_usd": 0.01421
+}

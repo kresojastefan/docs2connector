@@ -1,0 +1,140 @@
+# Official checks. Frozen: every model is scored against exactly this file.
+# Change it only with `d2c checks review` or `d2c checks regenerate`.
+api: usgs
+version: 1
+docs_url: https://earthquake.usgs.gov/fdsnws/event/1/
+docs_sha256: 72ccf78cdbbce4a983f340ec60f139492d834e6d887fd4be9e5025334e51c8c8
+written_by: claude-sonnet-5-6
+provenance: auto
+created: '2026-12-25T11:20:24Z'
+discarded: []
+checks:
+- id: list_events_2010_major
+  kind: list_records
+  description: Querying GeoJSON events of magnitude 7 or more in 2010 returns earthquake features.
+  url: https://earthquake.usgs.gov/fdsnws/event/1/query
+  params:
+    format: geojson
+    starttime: '2010-01-01'
+    endtime: '2011-01-01'
+    minmagnitude: '7'
+    orderby: time-asc
+    limit: '10'
+  records_path: features
+  expected_fields:
+  - id
+  - properties.mag
+  - properties.time
+  - geometry.coordinates
+  min_records: 10
+  id_field: id
+- id: list_catalogs
+  kind: list_records
+  description: The catalogs method returns the list of available catalog names.
+  url: https://earthquake.usgs.gov/fdsnws/event/1/catalogs
+  records_path: Catalog
+  expected_fields:
+  - value
+  min_records: 5
+  id_field: value
+- id: list_contributors
+  kind: list_records
+  description: The contributors method returns the list of available contributor names.
+  url: https://earthquake.usgs.gov/fdsnws/event/1/contributors
+  records_path: Contributor
+  expected_fields:
+  - value
+  min_records: 5
+  id_field: value
+- id: paginate_events_2014
+  kind: pagination
+  description: Event queries page through distinct results using a 1-based offset and a limit.
+  url: https://earthquake.usgs.gov/fdsnws/event/1/query
+  params:
+    format: geojson
+    starttime: '2014-01-01'
+    endtime: '2014-02-01'
+    minmagnitude: '4.5'
+    orderby: time-asc
+    limit: '5'
+  records_path: features
+  expected_fields:
+  - id
+  - properties.mag
+  - properties.time
+  id_field: id
+  paging:
+    style: offset
+    param: offset
+    start: 1
+    step: 5
+    next_path: ''
+- id: pagination_stops_2010_major
+  kind: pagination_stop
+  description: Iterating all magnitude 7 or greater events of 2010 ends after a few pages.
+  url: https://earthquake.usgs.gov/fdsnws/event/1/query
+  params:
+    format: geojson
+    starttime: '2010-01-01'
+    endtime: '2011-01-01'
+    minmagnitude: '7'
+    orderby: time-asc
+    limit: '10'
+  records_path: features
+  expected_fields:
+  - id
+  - properties.mag
+  id_field: id
+  paging:
+    style: offset
+    param: offset
+    start: 1
+    step: 10
+    next_path: ''
+  expected_total: 24
+- id: filter_min_magnitude
+  kind: filter
+  description: The minmagnitude filter changes which events are returned for a fixed time window.
+  url: https://earthquake.usgs.gov/fdsnws/event/1/query
+  params:
+    format: geojson
+    starttime: '2014-01-01'
+    endtime: '2014-02-01'
+    orderby: time-asc
+    limit: '10'
+    minmagnitude: '5'
+  records_path: features
+  expected_fields:
+  - id
+  - properties.mag
+  id_field: id
+  baseline_params:
+    format: geojson
+    starttime: '2014-01-01'
+    endtime: '2014-02-01'
+    orderby: time-asc
+    limit: '10'
+- id: event_not_found
+  kind: not_found
+  description: Requesting an event id that does not exist answers 404.
+  url: https://earthquake.usgs.gov/fdsnws/event/1/query
+  params:
+    format: geojson
+    eventid: zz00000000doesnotexist
+- id: retry_events_after_429
+  kind: retry_429
+  description: An event query still succeeds after one injected 429 response.
+  url: https://earthquake.usgs.gov/fdsnws/event/1/query
+  params:
+    format: geojson
+    starttime: '2014-01-01'
+    endtime: '2014-01-02'
+    orderby: time-asc
+    limit: '5'
+  records_path: features
+  expected_fields:
+  - id
+  - properties.time
+  - geometry.coordinates
+  min_records: 5
+  id_field: id

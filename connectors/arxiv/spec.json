@@ -1,0 +1,253 @@
+{
+  "api": {
+    "name": "arXiv API",
+    "version": null,
+    "base_url": "https://export.arxiv.org/api",
+    "environments": {},
+    "docs_source": {
+      "url": "https://info.arxiv.org/help/api/user-manual.html",
+      "snapshot_hash": "75cb4a28769ca2df7a5009cfbf24e6f84e9bc6ab08da3eb26e517bf7459023a4"
+    },
+    "docs_type": "html"
+  },
+  "auth": {
+    "type": "none",
+    "location": null,
+    "param_name": null,
+    "env_var": null,
+    "notes": "The manual describes no credentials or auth headers. Requests are plain HTTP GET or POST."
+  },
+  "endpoints": [
+    {
+      "id": "search_articles",
+      "method": "GET",
+      "path": "/query",
+      "summary": "Search articles by query",
+      "operation_type": "search",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "search_query",
+          "type": "string",
+          "required": false,
+          "description": "Field-prefixed query, e.g. ti:electron, au:del_maestro, all:electron"
+        },
+        {
+          "name": "start",
+          "type": "int",
+          "required": false,
+          "description": "0-based index of first result, default 0"
+        },
+        {
+          "name": "max_results",
+          "type": "int",
+          "required": false,
+          "description": "Results per call, default 10, max 2000 per call"
+        },
+        {
+          "name": "sortBy",
+          "type": "string",
+          "required": false,
+          "description": "relevance, lastUpdatedDate or submittedDate"
+        },
+        {
+          "name": "sortOrder",
+          "type": "string",
+          "required": false,
+          "description": "ascending or descending"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "xml",
+        "key_fields": [
+          "id",
+          "title",
+          "published",
+          "updated",
+          "author/name",
+          "category",
+          "arxiv:primary_category",
+          "link"
+        ],
+        "records_path": "feed.entry"
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_articles_by_id",
+      "method": "GET",
+      "path": "/query",
+      "summary": "Fetch articles by arXiv id",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "id_list",
+          "type": "comma-delimited string",
+          "required": false,
+          "description": "Comma-separated arXiv ids, optionally versioned like cond-mat/0207270v1"
+        },
+        {
+          "name": "search_query",
+          "type": "string",
+          "required": false,
+          "description": "Optional filter applied to the id_list results"
+        },
+        {
+          "name": "start",
+          "type": "int",
+          "required": false,
+          "description": "0-based index of first result, default 0"
+        },
+        {
+          "name": "max_results",
+          "type": "int",
+          "required": false,
+          "description": "Results per call, default 10"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "xml",
+        "key_fields": [
+          "id",
+          "title",
+          "published",
+          "updated",
+          "author/name",
+          "category",
+          "arxiv:primary_category",
+          "link"
+        ],
+        "records_path": "feed.entry"
+      },
+      "read_only": true
+    }
+  ],
+  "pagination": {
+    "style": "offset_limit",
+    "request_params": [
+      "start",
+      "max_results"
+    ],
+    "page_size_param": "max_results",
+    "response_fields": [
+      "opensearch:totalResults",
+      "opensearch:startIndex",
+      "opensearch:itemsPerPage"
+    ],
+    "first_page": 0,
+    "max_page_size": 2000,
+    "notes": "start is a 0-based offset. max_results is capped at 2000 per call and start plus max_results can reach at most 30000 total results. Use opensearch:totalResults to know the full count. The manual does not state an explicit end marker; inferred: stop when start reaches totalResults or a page returns fewer entries. Only the search and id endpoints paginate in the documented way."
+  },
+  "rate_limits": {
+    "documented": "The manual asks clients to incorporate a 3 second delay between repeated calls. No numeric quota or rate-limit headers are documented.",
+    "headers": [],
+    "backoff": "Wait at least 3 seconds between sequential calls. Cache results, since feed content changes only once per day."
+  },
+  "errors": {
+    "format": "Atom XML for both success and error responses. An error is a feed with one entry whose title is Error and whose summary holds the message.",
+    "retryable_status": [],
+    "not_found": "No documented not-found response. An id with no match returns a feed with totalResults 0 and no entries (inferred). A malformed id returns a 200 feed containing an Error entry.",
+    "unauthorized": "No auth is documented, so no unauthorized response is described."
+  },
+  "quirks": [
+    "Responses are Atom 1.0 XML, not JSON, even for errors. Parse the XML and check for an entry titled Error.",
+    "The manual shows both http:// and https:// for export.arxiv.org. Use https for the base URL.",
+    "The API returns results ordered by relevance by default, not by date. Sort with sortBy and sortOrder if needed.",
+    "start is 0-based. Requests above max_results 30000 return HTTP 400 with an explanation.",
+    "Each result's id field is a URL like http://arxiv.org/abs/hep-ex/0307015. Strip the http://arxiv.org/abs/ prefix to get the bare arXiv id.",
+    "The id field may include a version suffix such as v1. published is the date of version 1; updated is the date of the retrieved version. They are equal for v1.",
+    "Feed updated is midnight of the day the response was generated. Results change only once a day, so caching is recommended.",
+    "Use id_list rather than search_query=id:... to fetch specific articles, because id_list handles versions properly.",
+    "Spaces in query strings are encoded as +. Parentheses are %28 and %29; double quotes are %22. Use a standard URL-escaping library.",
+    "The submittedDate range format is [YYYYMMDDTTTT+TO+YYYYMMDDTTTT] in GMT, where TTTT is 24-hour hours and minutes.",
+    "The feed title is a canonicalized copy of the query, which helps check escaping.",
+    "Author affiliation appears as arxiv:affiliation inside each author element. Journal ref, DOI, and comment are optional arxiv: elements.",
+    "Both search_query and id_list are optional in the docs. Behaviour when both are absent is not described.",
+    "Use the feed entry path for records. Each entry holds the full metadata, including abstract and categories."
+  ],
+  "confidence": {
+    "api": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Base query URL and example queries on export.arxiv.org",
+          "quote": "http://export.arxiv.org/api/query?search_query=all:electron+AND+all:proton",
+          "source": "2. API QuickStart"
+        }
+      ]
+    },
+    "auth": {
+      "level": "low",
+      "evidence": [
+        {
+          "claim": "Manual points to Terms of Use but describes no credentials",
+          "quote": "Please review the Terms of Use for arXiv APIs before using the arXiv API.",
+          "source": "arXiv API User's Manual"
+        }
+      ]
+    },
+    "endpoints": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Method name query with search_query and id_list parameters",
+          "quote": "The API query interface has method_name=query.",
+          "source": "3.1.1 Query Interface"
+        },
+        {
+          "claim": "Responses are Atom 1.0 XML",
+          "quote": "Everything returned by the API in the body of the HTTP responses is Atom 1.0, including errors.",
+          "source": "3.2 The API Response"
+        }
+      ]
+    },
+    "pagination": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "start and max_results paging with 2000 per slice and 30000 total",
+          "quote": "limited to 30000 in slices of at most 2000 at a time",
+          "source": "3.1.1.2 start and max_results paging"
+        }
+      ]
+    },
+    "rate_limits": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "Asks for a 3 second delay between repeated calls",
+          "quote": "we encourage you to play nice and incorporate a 3 second delay in your code",
+          "source": "3.1.1.2 start and max_results paging"
+        }
+      ]
+    },
+    "errors": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "Errors come back as Atom feeds with one entry",
+          "quote": "Errors are returned as Atom feeds with a single entry representing the error.",
+          "source": "3.4 Errors"
+        },
+        {
+          "claim": "Over-limit requests return HTTP 400",
+          "quote": "A request with max_results >30,000 will result in an HTTP 400 error code",
+          "source": "3.1.1.2 start and max_results paging"
+        }
+      ]
+    }
+  },
+  "unknowns": [
+    "No authentication or API key scheme is documented.",
+    "Documented HTTP status codes for errors other than the max_results over-limit (HTTP 400) are not given.",
+    "No retryable status codes (e.g. 429, 503) are documented.",
+    "No numeric rate limit or quota is documented; only the suggested 3 second delay.",
+    "The end-of-results signal for paging is inferred from totalResults, not stated.",
+    "Behaviour of a query with neither search_query nor id_list is not described.",
+    "The manual does not say whether sortBy and sortOrder apply to the id_list endpoint.",
+    "The manual does not give a schema or version number for the API."
+  ]
+}

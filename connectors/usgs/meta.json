@@ -1,0 +1,22 @@
+{
+  "api": {
+    "id": "usgs",
+    "name": "USGS Earthquakes",
+    "docs_url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+    "hosts": [
+      "earthquake.usgs.gov"
+    ],
+    "snapshot": "commit",
+    "license": "US public domain"
+  },
+  "status": "PASS_FIRST_TRY",
+  "checks": "8/8",
+  "checks_digest": "d4c72e702951",
+  "docs_sha256": "72ccf78cdbbce4a983f340ec60f139492d834e6d887fd4be9e5025334e51c8c8",
+  "checks_provenance": "auto",
+  "checks_written_by": "claude-sonnet-5-6",
+  "built_by": "claude-sonnet-5-6",
+  "built_at": "2026-12-25T11:52:41Z",
+  "retries": 0,
+  "cost_usd": 0.225094
+}

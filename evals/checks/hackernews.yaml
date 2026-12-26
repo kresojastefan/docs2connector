@@ -1,0 +1,85 @@
+# Official checks. Frozen: every model is scored against exactly this file.
+# Change it only with `d2c checks review` or `d2c checks regenerate`.
+api: hackernews
+version: 1
+docs_url: https://raw.githubusercontent.com/HackerNews/API/HEAD/README.md
+docs_sha256: d05432c450dbf604b62611ec012cdf18ca15e31005a3c2ab071d6bb8de82e61b
+written_by: claude-sonnet-5-6
+provenance: auto
+created: '2026-12-25T11:17:38Z'
+discarded: []
+checks:
+- id: list_top_stories
+  kind: list_records
+  description: The top stories endpoint returns a collection of many item ids.
+  url: https://hacker-news.firebaseio.com/v0/topstories.json
+  expected_fields:
+  - value
+  min_records: 100
+  id_field: value
+- id: list_ask_stories
+  kind: list_records
+  description: The Ask HN stories endpoint returns a collection of item ids.
+  url: https://hacker-news.firebaseio.com/v0/askstories.json
+  expected_fields:
+  - value
+  min_records: 5
+  id_field: value
+- id: list_new_stories
+  kind: list_records
+  description: The new stories endpoint returns a collection of many item ids.
+  url: https://hacker-news.firebaseio.com/v0/newstories.json
+  expected_fields:
+  - value
+  min_records: 100
+  id_field: value
+- id: get_story_item
+  kind: get_by_id
+  description: Item 8863 is the Dropbox story submitted by dhouston.
+  url: https://hacker-news.firebaseio.com/v0/item/8863.json
+  expected_fields:
+  - id
+  - by
+  - type
+  - title
+  - time
+  id_field: id
+  expect:
+    id: 8863
+    by: dhouston
+    type: story
+- id: get_comment_item
+  kind: get_by_id
+  description: Item 2921983 is a comment by norvig on parent 2921506.
+  url: https://hacker-news.firebaseio.com/v0/item/2921983.json
+  expected_fields:
+  - id
+  - by
+  - type
+  - parent
+  - text
+  id_field: id
+  expect:
+    by: norvig
+    type: comment
+    parent: 2921506
+- id: get_user_jl
+  kind: get_by_id
+  description: The user jl has a fixed id and account creation time.
+  url: https://hacker-news.firebaseio.com/v0/user/jl.json
+  expected_fields:
+  - id
+  - created
+  - karma
+  id_field: id
+  expect:
+    id: jl
+    created: 1173923446
+- id: retry_429_top_stories
+  kind: retry_429
+  description: Listing top stories still succeeds after one injected 429 response.
+  url: https://hacker-news.firebaseio.com/v0/topstories.json
+  expected_fields:
+  - value
+  min_records: 100
+  id_field: value

@@ -1,0 +1,100 @@
+# Official checks. Frozen: every model is scored against exactly this file.
+# Change it only with `d2c checks review` or `d2c checks regenerate`.
+api: jsonplaceholder
+version: 1
+docs_url: https://raw.githubusercontent.com/typicode/jsonplaceholder/master/README.md
+docs_sha256: 25eb4d4ff6ae45ab525a3e058f4d1c13b73c9b68578beeedad613a44f12387e6
+written_by: claude-sonnet-5-6
+provenance: auto
+created: '2026-12-25T11:17:10Z'
+discarded: []
+checks:
+- id: list_posts
+  kind: list_records
+  description: The posts collection returns the documented set of posts with their core fields.
+  url: https://jsonplaceholder.typicode.com/posts
+  expected_fields:
+  - userId
+  - id
+  - title
+  - body
+  min_records: 100
+  id_field: id
+- id: list_post_comments_nested
+  kind: list_records
+  description: The nested route returns the comments belonging to post 1.
+  url: https://jsonplaceholder.typicode.com/posts/1/comments
+  expected_fields:
+  - postId
+  - id
+  - name
+  - email
+  - body
+  min_records: 5
+  id_field: id
+- id: get_post_1
+  kind: get_by_id
+  description: Post 1 is returned with its well-known title and author.
+  url: https://jsonplaceholder.typicode.com/posts/1
+  expected_fields:
+  - userId
+  - id
+  - title
+  - body
+  id_field: id
+  expect:
+    id: 1
+    userId: 1
+    title: sunt aut facere repellat provident occaecati excepturi optio reprehenderit
+- id: get_user_1
+  kind: get_by_id
+  description: User 1 is returned with the well-known name and username.
+  url: https://jsonplaceholder.typicode.com/users/1
+  expected_fields:
+  - id
+  - name
+  - username
+  - email
+  id_field: id
+  expect:
+    id: 1
+    name: Leanne Graham
+    username: Bret
+- id: filter_posts_by_user
+  kind: filter
+  description: Filtering posts by userId returns a different set from the unfiltered list.
+  url: https://jsonplaceholder.typicode.com/posts
+  params:
+    userId: 2
+  expected_fields:
+  - userId
+  - id
+  - title
+  id_field: id
+- id: filter_comments_by_post
+  kind: filter
+  description: Filtering comments by postId returns a different set from all comments.
+  url: https://jsonplaceholder.typicode.com/comments
+  params:
+    postId: 3
+  expected_fields:
+  - postId
+  - id
+  - email
+  id_field: id
+- id: post_not_found
+  kind: not_found
+  description: Requesting a post id that does not exist answers 404.
+  url: https://jsonplaceholder.typicode.com/posts/99999999
+  id_field: id
+- id: retry_429_todos
+  kind: retry_429
+  description: Listing todos succeeds after one injected 429 response.
+  url: https://jsonplaceholder.typicode.com/todos
+  expected_fields:
+  - userId
+  - id
+  - title
+  - completed
+  min_records: 200
+  id_field: id

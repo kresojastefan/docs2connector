@@ -1,0 +1,22 @@
+{
+  "api": {
+    "id": "nager",
+    "name": "Nager.Holidays",
+    "docs_url": "https://nagerholidays.com/openapi/community-v4.json",
+    "hosts": [
+      "nagerholidays.com"
+    ],
+    "snapshot": "commit",
+    "license": "MIT"
+  },
+  "status": "PASS_FIRST_TRY",
+  "checks": "7/7",
+  "checks_digest": "ea3cbf9ad59f",
+  "docs_sha256": "fd0829f72adc1ce43742e4a9320299424c33ff423736a176b0663cf5535c448d",
+  "checks_provenance": "auto",
+  "checks_written_by": "claude-sonnet-5-6",
+  "built_by": "claude-haiku-5-5",
+  "built_at": "2026-12-25T12:02:49Z",
+  "retries": 0,
+  "cost_usd": 0.017273
+}

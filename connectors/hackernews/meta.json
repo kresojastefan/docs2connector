@@ -1,0 +1,22 @@
+{
+  "api": {
+    "id": "hackernews",
+    "name": "Hacker News",
+    "docs_url": "https://raw.githubusercontent.com/HackerNews/API/HEAD/README.md",
+    "hosts": [
+      "hacker-news.firebaseio.com"
+    ],
+    "snapshot": "commit",
+    "license": "MIT"
+  },
+  "status": "PASS_FIRST_TRY",
+  "checks": "7/7",
+  "checks_digest": "31842e1a386c",
+  "docs_sha256": "d05432c450dbf604b62611ec012cdf18ca15e31005a3c2ab071d6bb8de82e61b",
+  "checks_provenance": "auto",
+  "checks_written_by": "claude-sonnet-5-6",
+  "built_by": "claude-haiku-5-5",
+  "built_at": "2026-12-25T12:10:35Z",
+  "retries": 0,
+  "cost_usd": 0.014654
+}

@@ -1,0 +1,164 @@
+[
+{
+"method": "GET",
+"url": "https://geocoding-api.open-meteo.com/v1/get?id=2950159",
+"status": 200,
+"headers": {
+"content-type": "application/json; charset=utf-8"
+},
+"body": "{\"id\": 2950159, \"name\": \"Berlin\", \"latitude\": 52.52437, \"longitude\": 13.41053, \"elevation\": 74.0, \"feature_code\": \"PPLC\", \"country_code\": \"DE\", \"admin1_id\": 2950157, \"admin3_id\": 6547383, \"admin4_id\": 6547539, \"timezone\": \"Europe/Berlin\", \"population\": 3426354, \"postcodes\": [\"10967\", \"13347\"], \"country_id\": 2921044, \"country\": \"Germany\", \"admin1\": \"State of Berlin\", \"admin3\": \"Berlin, Stadt\", \"admin4\": \"Berlin\"}"
+},
+{
+"method": "GET",
+"url": "https://geocoding-api.open-meteo.com/v1/get?id=2988507",
+"status": 200,
+"headers": {
+"content-type": "application/json; charset=utf-8"
+},
+"body": "{\"id\": 2988507, \"name\": \"Paris\", \"latitude\": 48.85341, \"longitude\": 2.3488, \"elevation\": 42.0, \"feature_code\": \"PPLC\", \"country_code\": \"FR\", \"admin1_id\": 3012874, \"admin2_id\": 2968815, \"admin3_id\": 2988506, \"admin4_id\": 6455259, \"timezone\": \"Europe/Paris\", \"population\": 2138551, \"postcodes\": [\"75001\", \"75020\", \"75002\", \"75003\", \"75004\", \"75005\", \"75006\", \"75007\", \"75008\", \"75009\", \"75010\", \"75011\", \"75012\", \"75013\", \"75014\", \"75015\", \"75016\", \"75017\", \"75018\", \"75019\"], \"country_id\": 3017382, \"country\": \"France\", \"admin1\": \"Île-de-France Region\", \"admin2\": \"Paris Department\", \"admin3\": \"Paris\", \"admin4\": \"Paris\"}"
+},
+{
+"method": "GET",
+"url": "https://geocoding-api.open-meteo.com/v1/get?id=999999999",
+"status": 400,
+"headers": {
+"content-type": "application/json; charset=utf-8"
+},
+"body": "{\"reason\": \"Location ID not found.\", \"error\": true}"
+},
+{
+"method": "GET",
+"url": "https://geocoding-api.open-meteo.com/v1/search?apikey=%5BREDACTED%5D&name=Berlin&count=1",
+"status": 200,
+"headers": {
+"content-type": "application/json; charset=utf-8"
+},
+"body": "{\"results\": [{\"id\": 2950159, \"name\": \"Berlin\", \"latitude\": 52.52437, \"longitude\": 13.41053, \"elevation\": 74.0, \"feature_code\": \"PPLC\", \"country_code\": \"DE\", \"admin1_id\": 2950157, \"admin3_id\": 6547383, \"admin4_id\": 6547539, \"timezone\": \"Europe/Berlin\", \"population\": 3426354, \"postcodes\": [\"10967\", \"13347\"], \"country_id\": 2921044, \"country\": \"Germany\", \"admin1\": \"State of Berlin\", \"admin3\": \"Berlin, Stadt\", \"admin4\": \"Berlin\"}], \"generationtime_ms\": 0.113296}"
+},
+{
+"method": "GET",
+"url": "https://geocoding-api.open-meteo.com/v1/search?name=Berlin&count=1",
+"status": 200,
+"headers": {
+"content-type": "application/json; charset=utf-8"
+},
+"body": "{\"results\": [{\"id\": 2950159, \"name\": \"Berlin\", \"latitude\": 52.52437, \"longitude\": 13.41053, \"elevation\": 74.0, \"feature_code\": \"PPLC\", \"country_code\": \"DE\", \"admin1_id\": 2950157, \"admin3_id\": 6547383, \"admin4_id\": 6547539, \"timezone\": \"Europe/Berlin\", \"population\": 3426354, \"postcodes\": [\"10967\", \"13347\"], \"country_id\": 2921044, \"country\": \"Germany\", \"admin1\": \"State of Berlin\", \"admin3\": \"Berlin, Stadt\", \"admin4\": \"Berlin\"}], \"generationtime_ms\": 0.148413}"
+},
+{
+"method": "GET",
+"url": "https://geocoding-api.open-meteo.com/v1/search?name=Berlin&count=3",
+"status": 200,
+"headers": {
+"content-type": "application/json; charset=utf-8"
+},
+"body": "{\"results\": [{\"id\": 2950159, \"name\": \"Berlin\", \"latitude\": 52.52437, \"longitude\": 13.41053, \"elevation\": 74.0, \"feature_code\": \"PPLC\", \"country_code\": \"DE\", \"admin1_id\": 2950157, \"admin3_id\": 6547383, \"admin4_id\": 6547539, \"timezone\": \"Europe/Berlin\", \"population\": 3426354, \"postcodes\": [\"10967\", \"13347\"], \"country_id\": 2921044, \"country\": \"Germany\", \"admin1\": \"State of Berlin\", \"admin3\": \"Berlin, Stadt\", \"admin4\": \"Berlin\"}, {\"id\": 5083330, \"name\": \"Berlin\", \"latitude\": 44.46867, \"longitude\": -71.18508, \"elevation\": 311.0, \"feature_code\": \"PPL\", \"country_code\": \"US\", \"admin1_id\": 5090174, \"admin2_id\": 5084973, \"admin3_id\": 5083340, \"timezone\": \"America/New_York\", \"population\": 9367, \"postcodes\": [\"03570\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"New Hampshire\", \"admin2\": \"Coos\", \"admin3\": \"City of Berlin\"}, {\"id\": 4500771, \"name\": \"Berlin\", \"latitude\": 39.79123, \"longitude\": -74.92905, \"elevation\": 50.0, \"feature_code\": \"PPL\", \"country_code\": \"US\", \"admin1_id\": 5101760, \"admin2_id\": 4501019, \"admin3_id\": 4500776, \"timezone\": \"America/New_York\", \"population\": 7590, \"postcodes\": [\"08009\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"New Jersey\", \"admin2\": \"Camden\", \"admin3\": \"Borough of Berlin\"}], \"generationtime_ms\": 0.708272}"
+},
+{
+"method": "GET",
+"url": "https://geocoding-api.open-meteo.com/v1/search?name=Berlin&count=5",
+"status": 200,
+"headers": {
+"content-type": "application/json; charset=utf-8"
+},
+"body": "{\"results\": [{\"id\": 2950159, \"name\": \"Berlin\", \"latitude\": 52.52437, \"longitude\": 13.41053, \"elevation\": 74.0, \"feature_code\": \"PPLC\", \"country_code\": \"DE\", \"admin1_id\": 2950157, \"admin3_id\": 6547383, \"admin4_id\": 6547539, \"timezone\": \"Europe/Berlin\", \"population\": 3426354, \"postcodes\": [\"10967\", \"13347\"], \"country_id\": 2921044, \"country\": \"Germany\", \"admin1\": \"State of Berlin\", \"admin3\": \"Berlin, Stadt\", \"admin4\": \"Berlin\"}, {\"id\": 5083330, \"name\": \"Berlin\", \"latitude\": 44.46867, \"longitude\": -71.18508, \"elevation\": 311.0, \"feature_code\": \"PPL\", \"country_code\": \"US\", \"admin1_id\": 5090174, \"admin2_id\": 5084973, \"admin3_id\": 5083340, \"timezone\": \"America/New_York\", \"population\": 9367, \"postcodes\": [\"03570\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"New Hampshire\", \"admin2\": \"Coos\", \"admin3\": \"City of Berlin\"}, {\"id\": 4500771, \"name\": \"Berlin\", \"latitude\": 39.79123, \"longitude\": -74.92905, \"elevation\": 50.0, \"feature_code\": \"PPL\", \"country_code\": \"US\", \"admin1_id\": 5101760, \"admin2_id\": 4501019, \"admin3_id\": 4500776, \"timezone\": \"America/New_York\", \"population\": 7590, \"postcodes\": [\"08009\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"New Jersey\", \"admin2\": \"Camden\", \"admin3\": \"Borough of Berlin\"}, {\"id\": 5245497, \"name\": \"Berlin\", \"latitude\": 43.96804, \"longitude\": -88.94345, \"elevation\": 246.0, \"feature_code\": \"PPL\", \"country_code\": \"US\", \"admin1_id\": 5279468, \"admin2_id\": 5255015, \"admin3_id\": 5245510, \"timezone\": \"America/Chicago\", \"population\": 5420, \"postcodes\": [\"54923\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Wisconsin\", \"admin2\": \"Green Lake\", \"admin3\": \"City of Berlin\"}, {\"id\": 4348460, \"name\": \"Berlin\", \"latitude\": 38.32262, \"longitude\": -75.21769, \"elevation\": 11.0, \"feature_code\": \"PPL\", \"country_code\": \"US\", \"admin1_id\": 4361885, \"admin2_id\": 4374180, \"timezone\": \"America/New_York\", \"population\": 5065, \"postcodes\": [\"21811\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Maryland\", \"admin2\": \"Worcester\"}], \"generationtime_ms\": 0.165887}"
+},
+{
+"method": "GET",
+"url": "https://geocoding-api.open-meteo.com/v1/search?name=London&count=5",
+"status": 200,
+"headers": {
+"content-type": "application/json; charset=utf-8"
+},
+"body": "{\"results\": [{\"id\": 2643743, \"name\": \"London\", \"latitude\": 51.50853, \"longitude\": -0.12574, \"elevation\": 25.0, \"feature_code\": \"PPLC\", \"country_code\": \"GB\", \"admin1_id\": 6269131, \"admin2_id\": 2648110, \"timezone\": \"Europe/London\", \"population\": 8961989, \"country_id\": 2635167, \"country\": \"United Kingdom\", \"admin1\": \"England\", \"admin2\": \"Greater London\"}, {\"id\": 6058560, \"name\": \"London\", \"latitude\": 42.98339, \"longitude\": -81.23304, \"elevation\": 252.0, \"feature_code\": \"PPL\", \"country_code\": \"CA\", \"admin1_id\": 6093943, \"admin2_id\": 6073256, \"admin3_id\": 13680305, \"timezone\": \"America/Toronto\", \"population\": 422324, \"country_id\": 6251999, \"country\": \"Canada\", \"admin1\": \"Ontario\", \"admin2\": \"Middlesex County\", \"admin3\": \"London\"}, {\"id\": 4517009, \"name\": \"London\", \"latitude\": 39.88645, \"longitude\": -83.44825, \"elevation\": 321.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 5165418, \"admin2_id\": 4517365, \"admin3_id\": 4517024, \"timezone\": \"America/New_York\", \"population\": 10060, \"postcodes\": [\"43140\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Ohio\", \"admin2\": \"Madison\", \"admin3\": \"City of London\"}, {\"id\": 4298960, \"name\": \"London\", \"latitude\": 37.12898, \"longitude\": -84.08326, \"elevation\": 378.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 6254925, \"admin2_id\": 4297480, \"timezone\": \"America/New_York\", \"population\": 8126, \"postcodes\": [\"40741\", \"40742\", \"40743\", \"40744\", \"40745\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Kentucky\", \"admin2\": \"Laurel\"}, {\"id\": 4119617, \"name\": \"London\", \"latitude\": 35.32897, \"longitude\": -93.25296, \"elevation\": 116.0, \"feature_code\": \"PPL\", \"country_code\": \"US\", \"admin1_id\": 4099753, \"admin2_id\": 4127100, \"admin3_id\": 4105863, \"timezone\": \"America/Chicago\", \"population\": 1046, \"postcodes\": [\"72847\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Arkansas\", \"admin2\": \"Pope\", \"admin3\": \"Clark Township\"}], \"generationtime_ms\": 0.171738}"
+},
+{
+"method": "GET",
+"url": "https://geocoding-api.open-meteo.com/v1/search?name=Madrid&count=1",
+"status": 200,
+"headers": {
+"content-type": "application/json; charset=utf-8"
+},
+"body": "{\"results\": [{\"id\": 3117735, \"name\": \"Madrid\", \"latitude\": 40.4165, \"longitude\": -3.70256, \"elevation\": 665.0, \"feature_code\": \"PPLC\", \"country_code\": \"ES\", \"admin1_id\": 3117732, \"admin2_id\": 6355233, \"admin3_id\": 6359304, \"timezone\": \"Europe/Madrid\", \"population\": 3255944, \"postcodes\": [\"28706\", \"28754\", \"28011\", \"28017\", \"28021\", \"28023\", \"28024\", \"28025\", \"28026\", \"28030\", \"28031\", \"28032\", \"28038\", \"28039\", \"28041\", \"28047\", \"28048\", \"28049\", \"28051\", \"28052\", \"28070\", \"28071\", \"28080\", \"28082\", \"28083\", \"28085\", \"28086\", \"28016\", \"28008\", \"28002\", \"28019\", \"28013\", \"28012\", \"28036\", \"28045\", \"28022\", \"28005\", \"28007\", \"28035\", \"28033\", \"28018\", \"28014\", \"28053\", \"28020\", \"28001\", \"28037\", \"28010\", \"28004\", \"28015\", \"28042\", \"28028\", \"28046\", \"28029\", \"28040\", \"28003\", \"28044\", \"28034\", \"28027\", \"28009\", \"28043\", \"28087\", \"28006\", \"28050\", \"28000\"], \"country_id\": 2510769, \"country\": \"Spain\", \"admin1\": \"Madrid\", \"admin2\": \"Madrid\", \"admin3\": \"Madrid\"}], \"generationtime_ms\": 0.248244}"
+},
+{
+"method": "GET",
+"url": "https://geocoding-api.open-meteo.com/v1/search?name=Paris&count=1",
+"status": 200,
+"headers": {
+"content-type": "application/json; charset=utf-8"
+},
+"body": "{\"results\": [{\"id\": 2988507, \"name\": \"Paris\", \"latitude\": 48.85341, \"longitude\": 2.3488, \"elevation\": 42.0, \"feature_code\": \"PPLC\", \"country_code\": \"FR\", \"admin1_id\": 3012874, \"admin2_id\": 2968815, \"admin3_id\": 2988506, \"admin4_id\": 6455259, \"timezone\": \"Europe/Paris\", \"population\": 2138551, \"postcodes\": [\"75001\", \"75020\", \"75002\", \"75003\", \"75004\", \"75005\", \"75006\", \"75007\", \"75008\", \"75009\", \"75010\", \"75011\", \"75012\", \"75013\", \"75014\", \"75015\", \"75016\", \"75017\", \"75018\", \"75019\"], \"country_id\": 3017382, \"country\": \"France\", \"admin1\": \"Île-de-France Region\", \"admin2\": \"Paris Department\", \"admin3\": \"Paris\", \"admin4\": \"Paris\"}], \"generationtime_ms\": 0.165415}"
+},
+{
+"method": "GET",
+"url": "https://geocoding-api.open-meteo.com/v1/search?name=Paris&count=3",
+"status": 200,
+"headers": {
+"content-type": "application/json; charset=utf-8"
+},
+"body": "{\"results\": [{\"id\": 2988507, \"name\": \"Paris\", \"latitude\": 48.85341, \"longitude\": 2.3488, \"elevation\": 42.0, \"feature_code\": \"PPLC\", \"country_code\": \"FR\", \"admin1_id\": 3012874, \"admin2_id\": 2968815, \"admin3_id\": 2988506, \"admin4_id\": 6455259, \"timezone\": \"Europe/Paris\", \"population\": 2138551, \"postcodes\": [\"75001\", \"75020\", \"75002\", \"75003\", \"75004\", \"75005\", \"75006\", \"75007\", \"75008\", \"75009\", \"75010\", \"75011\", \"75012\", \"75013\", \"75014\", \"75015\", \"75016\", \"75017\", \"75018\", \"75019\"], \"country_id\": 3017382, \"country\": \"France\", \"admin1\": \"Île-de-France Region\", \"admin2\": \"Paris Department\", \"admin3\": \"Paris\", \"admin4\": \"Paris\"}, {\"id\": 4717560, \"name\": \"Paris\", \"latitude\": 33.66094, \"longitude\": -95.55551, \"elevation\": 183.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 4736286, \"admin2_id\": 4705086, \"timezone\": \"America/Chicago\", \"population\": 24782, \"postcodes\": [\"75460\", \"75461\", \"75462\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Texas\", \"admin2\": \"Lamar\"}, {\"id\": 4647963, \"name\": \"Paris\", \"latitude\": 36.302, \"longitude\": -88.32671, \"elevation\": 157.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 4662168, \"admin2_id\": 4628829, \"timezone\": \"America/Chicago\", \"population\": 10150, \"postcodes\": [\"38242\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Tennessee\", \"admin2\": \"Henry\"}], \"generationtime_ms\": 0.197096}"
+},
+{
+"method": "GET",
+"url": "https://geocoding-api.open-meteo.com/v1/search?name=Paris&count=5",
+"status": 200,
+"headers": {
+"content-type": "application/json; charset=utf-8"
+},
+"body": "{\"results\": [{\"id\": 2988507, \"name\": \"Paris\", \"latitude\": 48.85341, \"longitude\": 2.3488, \"elevation\": 42.0, \"feature_code\": \"PPLC\", \"country_code\": \"FR\", \"admin1_id\": 3012874, \"admin2_id\": 2968815, \"admin3_id\": 2988506, \"admin4_id\": 6455259, \"timezone\": \"Europe/Paris\", \"population\": 2138551, \"postcodes\": [\"75001\", \"75020\", \"75002\", \"75003\", \"75004\", \"75005\", \"75006\", \"75007\", \"75008\", \"75009\", \"75010\", \"75011\", \"75012\", \"75013\", \"75014\", \"75015\", \"75016\", \"75017\", \"75018\", \"75019\"], \"country_id\": 3017382, \"country\": \"France\", \"admin1\": \"Île-de-France Region\", \"admin2\": \"Paris Department\", \"admin3\": \"Paris\", \"admin4\": \"Paris\"}, {\"id\": 4717560, \"name\": \"Paris\", \"latitude\": 33.66094, \"longitude\": -95.55551, \"elevation\": 183.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 4736286, \"admin2_id\": 4705086, \"timezone\": \"America/Chicago\", \"population\": 24782, \"postcodes\": [\"75460\", \"75461\", \"75462\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Texas\", \"admin2\": \"Lamar\"}, {\"id\": 4647963, \"name\": \"Paris\", \"latitude\": 36.302, \"longitude\": -88.32671, \"elevation\": 157.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 4662168, \"admin2_id\": 4628829, \"timezone\": \"America/Chicago\", \"population\": 10150, \"postcodes\": [\"38242\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Tennessee\", \"admin2\": \"Henry\"}, {\"id\": 4303602, \"name\": \"Paris\", \"latitude\": 38.2098, \"longitude\": -84.25299, \"elevation\": 257.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 6254925, \"admin2_id\": 4285233, \"timezone\": \"America/New_York\", \"population\": 9870, \"postcodes\": [\"40361\", \"40362\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Kentucky\", \"admin2\": \"Bourbon\"}, {\"id\": 4246659, \"name\": \"Paris\", \"latitude\": 39.61115, \"longitude\": -87.69614, \"elevation\": 220.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 4896861, \"admin2_id\": 4237672, \"admin3_id\": 4246667, \"timezone\": \"America/Chicago\", \"population\": 8432, \"postcodes\": [\"61944\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Illinois\", \"admin2\": \"Edgar\", \"admin3\": \"Paris Township\"}], \"generationtime_ms\": 0.132102}"
+},
+{
+"method": "GET",
+"url": "https://geocoding-api.open-meteo.com/v1/search?name=Paris&count=5&countryCode=FR",
+"status": 200,
+"headers": {
+"content-type": "application/json; charset=utf-8"
+},
+"body": "{\"results\": [{\"id\": 2988507, \"name\": \"Paris\", \"latitude\": 48.85341, \"longitude\": 2.3488, \"elevation\": 42.0, \"feature_code\": \"PPLC\", \"country_code\": \"FR\", \"admin1_id\": 3012874, \"admin2_id\": 2968815, \"admin3_id\": 2988506, \"admin4_id\": 6455259, \"timezone\": \"Europe/Paris\", \"population\": 2138551, \"postcodes\": [\"75001\", \"75020\", \"75002\", \"75003\", \"75004\", \"75005\", \"75006\", \"75007\", \"75008\", \"75009\", \"75010\", \"75011\", \"75012\", \"75013\", \"75014\", \"75015\", \"75016\", \"75017\", \"75018\", \"75019\"], \"country_id\": 3017382, \"country\": \"France\", \"admin1\": \"Île-de-France Region\", \"admin2\": \"Paris Department\", \"admin3\": \"Paris\", \"admin4\": \"Paris\"}, {\"id\": 2970479, \"name\": \"Paris 15 Vaugirard\", \"latitude\": 48.8412, \"longitude\": 2.3003, \"elevation\": 47.0, \"feature_code\": \"PPL\", \"country_code\": \"FR\", \"admin1_id\": 3012874, \"admin2_id\": 2968815, \"admin3_id\": 2988506, \"admin4_id\": 6455259, \"timezone\": \"Europe/Paris\", \"population\": 229713, \"postcodes\": [\"75015\", \"75115 CEDEX 15\", \"75502 CEDEX 15\", \"75503 CEDEX 15\", \"75504 CEDEX 15\", \"75505 CEDEX 15\", \"75506 CEDEX 15\", \"75507 CEDEX 15\", \"75508 CEDEX 15\", \"75509 CEDEX 15\", \"75510 CEDEX 15\", \"75511 CEDEX 15\", \"75512 CEDEX 15\", \"75710 CEDEX 15\", \"75712 CEDEX 15\", \"75713 CEDEX 15\", \"75714 CEDEX 15\", \"75716 CEDEX 15\", \"75718 CEDEX 15\", \"75719 CEDEX 15\", \"75720 CEDEX 15\", \"75721 CEDEX 15\", \"75722 CEDEX 15\", \"75723 CEDEX 15\", \"75724 CEDEX 15\", \"75725 CEDEX 15\", \"75726 CEDEX 15\", \"75727 CEDEX 15\", \"75729 CEDEX 15\", \"75730 CEDEX 15\", \"75731 CEDEX 15\", \"75732 CEDEX 15\", \"75734 CEDEX 15\", \"75737 CEDEX 15\", \"75738 CEDEX 15\", \"75739 CEDEX 15\", \"75740 CEDEX 15\", \"75741 CEDEX 15\", \"75742 CEDEX 15\", \"75743 CEDEX 15\", \"75745 CEDEX 15\", \"75747 CEDEX 15\", \"75748 CEDEX 15\", \"75749 CEDEX 15\", \"75750 CEDEX 15\", \"75753 CEDEX 15\", \"75754 CEDEX 15\", \"75755 CEDEX 15\", \"75756 CEDEX 15\", \"75757 CEDEX 15\", \"75759 CEDEX 15\", \"75900 CEDEX 15\", \"75901 CEDEX 15\", \"75902 CEDEX 15\", \"75903 CEDEX 15\", \"75904 CEDEX 15\", \"75905 CEDEX 15\", \"75907 CEDEX 15\", \"75908 CEDEX 15\", \"75909 CEDEX 15\", \"75911 CEDEX 15\", \"75717 CEDEX 15\"], \"country_id\": 3017382, \"country\": \"France\", \"admin1\": \"Île-de-France Region\", \"admin2\": \"Paris Department\", \"admin3\": \"Paris\", \"admin4\": \"Paris\"}, {\"id\": 3000074, \"name\": \"Les Paris\", \"latitude\": 45.63972, \"longitude\": 5.73742, \"elevation\": 503.0, \"feature_code\": \"PPL\", \"country_code\": \"FR\", \"admin1_id\": 11071625, \"admin2_id\": 2975517, \"admin3_id\": 3027421, \"admin4_id\": 6442817, \"timezone\": \"Europe/Paris\", \"country_id\": 3017382, \"country\": \"France\", \"admin1\": \"Auvergne-Rhône-Alpes\", \"admin2\": \"Savoy\", \"admin3\": \"Arrondissement of Chambéry\", \"admin4\": \"Loisieux\"}, {\"id\": 2988499, \"name\": \"Parisot\", \"latitude\": 43.79997, \"longitude\": 1.82871, \"elevation\": 193.0, \"feature_code\": \"PPL\", \"country_code\": \"FR\", \"admin1_id\": 11071623, \"admin2_id\": 2973362, \"admin3_id\": 3038260, \"admin4_id\": 6613989, \"timezone\": \"Europe/Paris\", \"population\": 595, \"postcodes\": [\"81310\"], \"country_id\": 3017382, \"country\": \"France\", \"admin1\": \"Occitanie\", \"admin2\": \"Tarn\", \"admin3\": \"Arrondissement of Albi\", \"admin4\": \"Parisot\"}, {\"id\": 3015772, \"name\": \"Paris 13 Gobelins\", \"latitude\": 48.8322, \"longitude\": 2.3561, \"elevation\": 63.0, \"feature_code\": \"PPL\", \"country_code\": \"FR\", \"admin1_id\": 3012874, \"admin2_id\": 2968815, \"admin3_id\": 2988506, \"admin4_id\": 6455259, \"timezone\": \"Europe/Paris\", \"population\": 181271, \"postcodes\": [\"75013\", \"75201 CEDEX 13\", \"75204 CEDEX 13\", \"75205 CEDEX 13\", \"75206 CEDEX 13\", \"75210 CEDEX 13\", \"75211 CEDEX 13\", \"75212 CEDEX 13\", \"75214 CEDEX 13\", \"75243 CEDEX 13\", \"75619 CEDEX 13\", \"75621 CEDEX 13\", \"75622 CEDEX 13\", \"75623 CEDEX 13\", \"75624 CEDEX 13\", \"75625 CEDEX 13\", \"75626 CEDEX 13\", \"75627 CEDEX 13\", \"75628 CEDEX 13\", \"75629 CEDEX 13\", \"75630 CEDEX 13\", \"75631 CEDEX 13\", \"75632 CEDEX 13\", \"75634 CEDEX 13\", \"75635 CEDEX 13\", \"75636 CEDEX 13\", \"75637 CEDEX 13\", \"75638 CEDEX 13\", \"75639 CEDEX 13\", \"75640 CEDEX 13\", \"75641 CEDEX 13\", \"75642 CEDEX 13\", \"75643 CEDEX 13\", \"75644 CEDEX 13\", \"75646 CEDEX 13\", \"75647 CEDEX 13\", \"75648 CEDEX 13\", \"75649 CEDEX 13\", \"75650 CEDEX 13\", \"75651 CEDEX 13\", \"75652 CEDEX 13\", \"75653 CEDEX 13\", \"75654 CEDEX 13\", \"75655 CEDEX 13\", \"75656 CEDEX 13\", \"75657 CEDEX 13\", \"75658 CEDEX 13\", \"75659 CEDEX 13\", \"75701 CEDEX 13\", \"75702 CEDEX 13\", \"75703 CEDEX 13\", \"75705 CEDEX 13\", \"75706 CEDEX 13\", \"75707 CEDEX 13\", \"75708 CEDEX 13\", \"75709 CEDEX 13\", \"75914 CEDEX 13\", \"75633 CEDEX 13\", \"75244 CEDEX 13\"], \"country_id\": 3017382, \"country\": \"France\", \"admin1\": \"Île-de-France Region\", \"admin2\": \"Paris Department\", \"admin3\": \"Paris\", \"admin4\": \"Paris\"}], \"generationtime_ms\": 0.33545}"
+},
+{
+"method": "GET",
+"url": "https://geocoding-api.open-meteo.com/v1/search?name=Paris&count=5&countryCode=US",
+"status": 200,
+"headers": {
+"content-type": "application/json; charset=utf-8"
+},
+"body": "{\"results\": [{\"id\": 4717560, \"name\": \"Paris\", \"latitude\": 33.66094, \"longitude\": -95.55551, \"elevation\": 183.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 4736286, \"admin2_id\": 4705086, \"timezone\": \"America/Chicago\", \"population\": 24782, \"postcodes\": [\"75460\", \"75461\", \"75462\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Texas\", \"admin2\": \"Lamar\"}, {\"id\": 4647963, \"name\": \"Paris\", \"latitude\": 36.302, \"longitude\": -88.32671, \"elevation\": 157.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 4662168, \"admin2_id\": 4628829, \"timezone\": \"America/Chicago\", \"population\": 10150, \"postcodes\": [\"38242\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Tennessee\", \"admin2\": \"Henry\"}, {\"id\": 4303602, \"name\": \"Paris\", \"latitude\": 38.2098, \"longitude\": -84.25299, \"elevation\": 257.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 6254925, \"admin2_id\": 4285233, \"timezone\": \"America/New_York\", \"population\": 9870, \"postcodes\": [\"40361\", \"40362\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Kentucky\", \"admin2\": \"Bourbon\"}, {\"id\": 4246659, \"name\": \"Paris\", \"latitude\": 39.61115, \"longitude\": -87.69614, \"elevation\": 220.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 4896861, \"admin2_id\": 4237672, \"admin3_id\": 4246667, \"timezone\": \"America/Chicago\", \"population\": 8432, \"postcodes\": [\"61944\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Illinois\", \"admin2\": \"Edgar\", \"admin3\": \"Paris Township\"}, {\"id\": 4974617, \"name\": \"Paris\", \"latitude\": 44.25979, \"longitude\": -70.50062, \"elevation\": 247.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 4971068, \"admin2_id\": 4974522, \"admin3_id\": 4974624, \"timezone\": \"America/New_York\", \"population\": 5073, \"postcodes\": [\"04271\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Maine\", \"admin2\": \"Oxford\", \"admin3\": \"Town of Paris\"}], \"generationtime_ms\": 0.26202}"
+},
+{
+"method": "GET",
+"url": "https://geocoding-api.open-meteo.com/v1/search?name=Rome&count=1",
+"status": 200,
+"headers": {
+"content-type": "application/json; charset=utf-8"
+},
+"body": "{\"results\": [{\"id\": 3169070, \"name\": \"Rome\", \"latitude\": 41.89193, \"longitude\": 12.51133, \"elevation\": 20.0, \"feature_code\": \"PPLC\", \"country_code\": \"IT\", \"admin1_id\": 3174976, \"admin2_id\": 3169069, \"admin3_id\": 3169071, \"timezone\": \"Europe/Rome\", \"population\": 2318895, \"postcodes\": [\"00187\"], \"country_id\": 3175395, \"country\": \"Italy\", \"admin1\": \"Lazio\", \"admin2\": \"Province of Rome\", \"admin3\": \"Rome\"}], \"generationtime_ms\": 0.15739}"
+},
+{
+"method": "GET",
+"url": "https://geocoding-api.open-meteo.com/v1/search?name=Springfield&count=10",
+"status": 200,
+"headers": {
+"content-type": "application/json; charset=utf-8"
+},
+"body": "{\"results\": [{\"id\": 4409896, \"name\": \"Springfield\", \"latitude\": 37.21533, \"longitude\": -93.29824, \"elevation\": 396.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 4398678, \"admin2_id\": 4388781, \"admin3_id\": 4409903, \"timezone\": \"America/Chicago\", \"population\": 170188, \"postcodes\": [\"65801\", \"65802\", \"65803\", \"65804\", \"65805\", \"65806\", \"65807\", \"65808\", \"65809\", \"65810\", \"65814\", \"65817\", \"65890\", \"65898\", \"65899\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Missouri\", \"admin2\": \"Greene\", \"admin3\": \"Springfield Township\"}, {\"id\": 4250542, \"name\": \"Springfield\", \"latitude\": 39.80172, \"longitude\": -89.64371, \"elevation\": 182.0, \"feature_code\": \"PPLA\", \"country_code\": \"US\", \"admin1_id\": 4896861, \"admin2_id\": 4249472, \"admin3_id\": 4235184, \"timezone\": \"America/Chicago\", \"population\": 114394, \"postcodes\": [\"62701\", \"62702\", \"62703\", \"62704\", \"62705\", \"62706\", \"62707\", \"62708\", \"62715\", \"62716\", \"62719\", \"62722\", \"62723\", \"62726\", \"62736\", \"62739\", \"62756\", \"62757\", \"62761\", \"62762\", \"62763\", \"62764\", \"62765\", \"62766\", \"62767\", \"62769\", \"62776\", \"62777\", \"62781\", \"62786\", \"62791\", \"62794\", \"62796\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Illinois\", \"admin2\": \"Sangamon\", \"admin3\": \"Capital Township\"}, {\"id\": 4951788, \"name\": \"Springfield\", \"latitude\": 42.10148, \"longitude\": -72.58981, \"elevation\": 25.0, \"feature_code\": \"PPL\", \"country_code\": \"US\", \"admin1_id\": 6254926, \"admin2_id\": 4938741, \"admin3_id\": 4951829, \"timezone\": \"America/New_York\", \"population\": 154341, \"postcodes\": [\"01101\", \"01102\", \"01103\", \"01104\", \"01105\", \"01107\", \"01108\", \"01109\", \"01111\", \"01115\", \"01118\", \"01119\", \"01128\", \"01129\", \"01138\", \"01139\", \"01144\", \"01152\", \"01199\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Massachusetts\", \"admin2\": \"Hampden\", \"admin3\": \"City of Springfield\"}, {\"id\": 4525353, \"name\": \"Springfield\", \"latitude\": 39.92423, \"longitude\": -83.80882, \"elevation\": 298.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 5165418, \"admin2_id\": 4508810, \"admin3_id\": 4525341, \"timezone\": \"America/New_York\", \"population\": 59680, \"postcodes\": [\"45501\", \"45502\", \"45503\", \"45504\", \"45505\", \"45506\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Ohio\", \"admin2\": \"Clark\", \"admin3\": \"City of Springfield\"}, {\"id\": 4659557, \"name\": \"Springfield\", \"latitude\": 36.50921, \"longitude\": -86.885, \"elevation\": 203.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 4662168, \"admin2_id\": 4653638, \"timezone\": \"America/Chicago\", \"population\": 16808, \"postcodes\": [\"37172\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Tennessee\", \"admin2\": \"Robertson\"}, {\"id\": 4309329, \"name\": \"Springfield\", \"latitude\": 37.68534, \"longitude\": -85.22218, \"elevation\": 234.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 6254925, \"admin2_id\": 4312745, \"timezone\": \"America/New_York\", \"population\": 3055, \"postcodes\": [\"40069\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Kentucky\", \"admin2\": \"Washington\"}, {\"id\": 4224162, \"name\": \"Springfield\", \"latitude\": 32.37241, \"longitude\": -81.3115, \"elevation\": 24.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 4197000, \"admin2_id\": 4193042, \"timezone\": \"America/New_York\", \"population\": 2889, \"postcodes\": [\"31329\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Georgia\", \"admin2\": \"Effingham County\"}, {\"id\": 5440032, \"name\": \"Springfield\", \"latitude\": 37.40835, \"longitude\": -102.61436, \"elevation\": 1329.0, \"feature_code\": \"PPLA2\", \"country_code\": \"US\", \"admin1_id\": 5417618, \"admin2_id\": 5412453, \"timezone\": \"America/Denver\", \"population\": 1396, \"postcodes\": [\"81073\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Colorado\", \"admin2\": \"Baca\"}, {\"id\": 5754005, \"name\": \"Springfield\", \"latitude\": 44.04624, \"longitude\": -123.02203, \"elevation\": 140.0, \"feature_code\": \"PPL\", \"country_code\": \"US\", \"admin1_id\": 5744337, \"admin2_id\": 5735869, \"timezone\": \"America/Los_Angeles\", \"population\": 60870, \"postcodes\": [\"97477\", \"97478\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Oregon\", \"admin2\": \"Lane\"}, {\"id\": 4787117, \"name\": \"Springfield\", \"latitude\": 38.78928, \"longitude\": -77.1872, \"elevation\": 75.0, \"feature_code\": \"PPL\", \"country_code\": \"US\", \"admin1_id\": 6254928, \"admin2_id\": 4758041, \"timezone\": \"America/New_York\", \"population\": 30484, \"postcodes\": [\"22150\", \"22151\", \"22152\", \"22153\", \"22156\", \"22158\", \"22159\", \"22160\", \"22161\"], \"country_id\": 6252001, \"country\": \"United States\", \"admin1\": \"Virginia\", \"admin2\": \"Fairfax\"}], \"generationtime_ms\": 0.179803}"
+},
+{
+"method": "GET",
+"url": "https://geocoding-api.open-meteo.com/v1/search?name=a&count=5",
+"status": 200,
+"headers": {
+"content-type": "application/json; charset=utf-8"
+},
+"body": "{\"generationtime_ms\": 0.086235}"
+},
+{
+"method": "GET",
+"url": "https://geocoding-api.open-meteo.com/v1/search?name=zzqxjwvkq&count=5",
+"status": 200,
+"headers": {
+"content-type": "application/json; charset=utf-8"
+},
+"body": "{\"generationtime_ms\": 0.091244}"
+}
+]

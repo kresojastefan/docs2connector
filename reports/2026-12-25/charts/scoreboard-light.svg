@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350" role="img" font-size="15" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Pass rate, cost and time per model</title>
+<path d="M0 2h360" stroke="#121212" stroke-width="2"/>
+<text x="0.0" y="27.0" fill="#121212" font-weight="600">Passed every check</text>
+<text x="0.0" y="54.0" fill="#121212" font-weight="600">Haiku 5.5</text>
+<path fill="#2e6f8e" d="M90.0 40h175.1q4 0 4 4v10q0 4 -4 4h-175.1z"/>
+<text x="277.1" y="54.0" fill="#121212" font-weight="600">90%</text>
+<text x="0.0" y="84.0" fill="#121212">Sonnet 5.6</text>
+<path fill="#8f9da5" d="M90.0 70h179.9q4 0 4 4v10q0 4 -4 4h-179.9z"/>
+<text x="281.9" y="84.0" fill="#121212">93%</text>
+<text x="0.0" y="114.0" fill="#121212">Opus 5.5</text>
+<path fill="#8f9da5" d="M90.0 100h194.0q4 0 4 4v10q0 4 -4 4h-194.0z"/>
+<text x="296.0" y="114.0" fill="#121212">100%</text>
+<text x="0.0" y="144.0" fill="#121212">Opus 5.6</text>
+<path fill="#8f9da5" d="M90.0 130h194.0q4 0 4 4v10q0 4 -4 4h-194.0z"/>
+<text x="296.0" y="144.0" fill="#121212">100%</text>
+<path d="M400 2h360" stroke="#121212" stroke-width="2"/>
+<text x="400.0" y="27.0" fill="#121212" font-weight="600">Passed without needing a fix</text>
+<text x="400.0" y="54.0" fill="#121212" font-weight="600">Haiku 5.5</text>
+<path fill="#2e6f8e" d="M490.0 40h165.7q4 0 4 4v10q0 4 -4 4h-165.7z"/>
+<text x="667.7" y="54.0" fill="#121212" font-weight="600">86%</text>
+<text x="400.0" y="84.0" fill="#121212">Sonnet 5.6</text>
+<path fill="#8f9da5" d="M490.0 70h137.4q4 0 4 4v10q0 4 -4 4h-137.4z"/>
+<text x="639.4" y="84.0" fill="#121212">71%</text>
+<text x="400.0" y="114.0" fill="#121212">Opus 5.5</text>
+<path fill="#8f9da5" d="M490.0 100h179.9q4 0 4 4v10q0 4 -4 4h-179.9z"/>
+<text x="681.9" y="114.0" fill="#121212">93%</text>
+<text x="400.0" y="144.0" fill="#121212">Opus 5.6</text>
+<path fill="#8f9da5" d="M490.0 130h165.7q4 0 4 4v10q0 4 -4 4h-165.7z"/>
+<text x="667.7" y="144.0" fill="#121212">86%</text>
+<path d="M0 186h360" stroke="#121212" stroke-width="2"/>
+<text x="0.0" y="211.0" fill="#121212" font-weight="600">Average cost per connector</text>
+<text x="0.0" y="238.0" fill="#121212" font-weight="600">Haiku 5.5</text>
+<path fill="#2e6f8e" d="M90.0 224h3.7q3.6959928617780666 0 3.6959928617780666 3.6959928617780666v10.608014276443868q0 3.6959928617780666 -3.6959928617780666 3.6959928617780666h-3.7z"/>
+<text x="105.4" y="238.0" fill="#121212" font-weight="600">$0.019</text>
+<text x="0.0" y="268.0" fill="#121212">Sonnet 5.6</text>
+<path fill="#8f9da5" d="M90.0 254h86.6q4 0 4 4v10q0 4 -4 4h-86.6z"/>
+<text x="188.6" y="268.0" fill="#121212">$0.24</text>
+<text x="0.0" y="298.0" fill="#121212">Opus 5.5</text>
+<path fill="#8f9da5" d="M90.0 284h176.4q4 0 4 4v10q0 4 -4 4h-176.4z"/>
+<text x="278.4" y="298.0" fill="#121212">$0.47</text>
+<text x="0.0" y="328.0" fill="#121212">Opus 5.6</text>
+<path fill="#8f9da5" d="M90.0 314h194.0q4 0 4 4v10q0 4 -4 4h-194.0z"/>
+<text x="296.0" y="328.0" fill="#121212">$0.52</text>
+<path d="M400 186h360" stroke="#121212" stroke-width="2"/>
+<text x="400.0" y="211.0" fill="#121212" font-weight="600">Average time per connector</text>
+<text x="400.0" y="238.0" fill="#121212" font-weight="600">Haiku 5.5</text>
+<path fill="#2e6f8e" d="M490.0 224h159.6q4 0 4 4v10q0 4 -4 4h-159.6z"/>
+<text x="661.6" y="238.0" fill="#121212" font-weight="600">2m 25s</text>
+<text x="400.0" y="268.0" fill="#121212">Sonnet 5.6</text>
+<path fill="#8f9da5" d="M490.0 254h131.1q4 0 4 4v10q0 4 -4 4h-131.1z"/>
+<text x="633.1" y="268.0" fill="#121212">2m 00s</text>
+<text x="400.0" y="298.0" fill="#121212">Opus 5.5</text>
+<path fill="#8f9da5" d="M490.0 284h194.0q4 0 4 4v10q0 4 -4 4h-194.0z"/>
+<text x="696.0" y="298.0" fill="#121212">2m 56s</text>
+<text x="400.0" y="328.0" fill="#121212">Opus 5.6</text>
+<path fill="#8f9da5" d="M490.0 314h171.3q4 0 4 4v10q0 4 -4 4h-171.3z"/>
+<text x="673.3" y="328.0" fill="#121212">2m 36s</text>
+</svg>

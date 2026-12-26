@@ -1,0 +1,111 @@
+# Official checks. Frozen: every model is scored against exactly this file.
+# Change it only with `d2c checks review` or `d2c checks regenerate`.
+api: openmeteo
+version: 1
+docs_url: https://open-meteo.com/en/docs/geocoding-api
+docs_sha256: e1a2dff9cef4c5ab409b2fe26dc431a935c647919beca2f498f8a5a78e075638
+written_by: claude-sonnet-5-6
+provenance: auto
+created: '2026-12-25T11:17:51Z'
+discarded:
+- 'get_unknown_location (not_found): HTTP 400 for https://geocoding-api.open-meteo.com/v1/get?id=999999999;
+  expected status 404'
+checks:
+- id: search_berlin
+  kind: list_records
+  description: Searching for Berlin returns a list of matching locations.
+  url: https://geocoding-api.open-meteo.com/v1/search
+  params:
+    name: Berlin
+    count: 5
+  records_path: results
+  expected_fields:
+  - id
+  - name
+  - latitude
+  - longitude
+  min_records: 3
+  id_field: id
+- id: search_springfield
+  kind: list_records
+  description: Searching for Springfield returns several locations with coordinates and a feature code.
+  url: https://geocoding-api.open-meteo.com/v1/search
+  params:
+    name: Springfield
+    count: 10
+  records_path: results
+  expected_fields:
+  - id
+  - name
+  - latitude
+  - longitude
+  - feature_code
+  min_records: 5
+  id_field: id
+- id: get_berlin
+  kind: get_by_id
+  description: Location 2950159 is Berlin in Germany.
+  url: https://geocoding-api.open-meteo.com/v1/get
+  params:
+    id: 2950159
+  expected_fields:
+  - id
+  - name
+  - latitude
+  - longitude
+  - country_code
+  id_field: id
+  expect:
+    id: 2950159
+    name: Berlin
+    country_code: DE
+- id: get_paris
+  kind: get_by_id
+  description: Location 2988507 is Paris in France.
+  url: https://geocoding-api.open-meteo.com/v1/get
+  params:
+    id: 2988507
+  expected_fields:
+  - id
+  - name
+  - latitude
+  - longitude
+  - timezone
+  id_field: id
+  expect:
+    name: Paris
+    country_code: FR
+    timezone: Europe/Paris
+- id: search_country_filter
+  kind: filter
+  description: The countryCode filter restricts a Paris search to the United States, which changes the
+    results.
+  url: https://geocoding-api.open-meteo.com/v1/search
+  params:
+    name: Paris
+    count: 5
+    countryCode: US
+  records_path: results
+  expected_fields:
+  - id
+  - name
+  - country_code
+  id_field: id
+  baseline_params:
+    name: Paris
+    count: 5
+- id: search_retry_after_429
+  kind: retry_429
+  description: A location search succeeds after one injected 429 response.
+  url: https://geocoding-api.open-meteo.com/v1/search
+  params:
+    name: London
+    count: 5
+  records_path: results
+  expected_fields:
+  - id
+  - name
+  - latitude
+  - longitude
+  min_records: 3
+  id_field: id

@@ -1,0 +1,132 @@
+# Official checks. Frozen: every model is scored against exactly this file.
+# Change it only with `d2c checks review` or `d2c checks regenerate`.
+api: openbrewerydb
+version: 1
+docs_url: https://www.openbrewerydb.org/documentation
+docs_sha256: 65e8544e9252e28c8ed778d165a58f4c28790e73fdaac31059a116b2837cdf69
+written_by: claude-sonnet-5-6
+provenance: auto
+created: '2026-12-25T11:20:21Z'
+discarded: []
+checks:
+- id: list_breweries
+  kind: list_records
+  description: Listing breweries returns a page of brewery records.
+  url: https://api.openbrewerydb.org/v1/breweries
+  params:
+    per_page: 10
+  expected_fields:
+  - id
+  - name
+  - brewery_type
+  - city
+  - country
+  min_records: 10
+  id_field: id
+- id: search_breweries
+  kind: list_records
+  description: Searching breweries by the term 'dog' returns matching brewery records.
+  url: https://api.openbrewerydb.org/v1/breweries/search
+  params:
+    query: dog
+    per_page: 10
+  expected_fields:
+  - id
+  - name
+  - brewery_type
+  - city
+  min_records: 5
+  id_field: id
+- id: paginate_breweries
+  kind: pagination
+  description: Three consecutive pages of the brewery list are all different.
+  url: https://api.openbrewerydb.org/v1/breweries
+  params:
+    per_page: 5
+  expected_fields:
+  - id
+  - name
+  id_field: id
+  paging:
+    style: page
+    param: page
+    start: 1
+    step: 1
+    next_path: ''
+- id: pagination_stops_south_korea
+  kind: pagination_stop
+  description: Iterating all South Korean breweries ends by itself after a few pages.
+  url: https://api.openbrewerydb.org/v1/breweries
+  params:
+    by_country: South Korea
+    per_page: 30
+  expected_fields:
+  - id
+  - name
+  - country
+  id_field: id
+  paging:
+    style: page
+    param: page
+    start: 1
+    step: 1
+    next_path: ''
+  expected_total: 62
+- id: get_brewery_405
+  kind: get_by_id
+  description: Fetching a known brewery by id returns that brewery in Norman.
+  url: https://api.openbrewerydb.org/v1/breweries/5128df48-79fc-4f0f-8b52-d06be54d0cec
+  expected_fields:
+  - id
+  - name
+  - brewery_type
+  - city
+  id_field: id
+  expect:
+    id: 5128df48-79fc-4f0f-8b52-d06be54d0cec
+    name: (405) Brewing Co
+    city: Norman
+- id: get_brewery_512
+  kind: get_by_id
+  description: Fetching another known brewery by id returns that brewery in Austin.
+  url: https://api.openbrewerydb.org/v1/breweries/9c5a66c8-cc13-416f-a5d9-0a769c87d318
+  expected_fields:
+  - id
+  - name
+  - brewery_type
+  - city
+  id_field: id
+  expect:
+    id: 9c5a66c8-cc13-416f-a5d9-0a769c87d318
+    city: Austin
+- id: filter_by_city
+  kind: filter
+  description: Filtering by city San Diego changes the results compared with the unfiltered list.
+  url: https://api.openbrewerydb.org/v1/breweries
+  params:
+    by_city: San Diego
+    per_page: 10
+  expected_fields:
+  - id
+  - name
+  - city
+  id_field: id
+  baseline_params:
+    per_page: 10
+- id: brewery_not_found
+  kind: not_found
+  description: Fetching a brewery id that cannot exist answers 404.
+  url: https://api.openbrewerydb.org/v1/breweries/00000000-0000-0000-0000-000000000000
+  id_field: id
+- id: retry_after_429
+  kind: retry_429
+  description: Listing breweries succeeds after one injected 429 response.
+  url: https://api.openbrewerydb.org/v1/breweries
+  params:
+    per_page: 5
+  expected_fields:
+  - id
+  - name
+  - brewery_type
+  min_records: 5
+  id_field: id

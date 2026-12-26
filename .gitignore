@@ -1,0 +1,40 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# local state: model cache, raw recordings, run outputs (may hold unsanitised data)
+.d2c/
+runs/
+*.sqlite
+*.sqlite3
+*.log
+
+# private notes
+*.local.md
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# editors / os / assistants
+.DS_Store
+.idea/
+.vscode/
+.claude/
+
+# local monitor results (the nightly workflow keeps its own on a branch)
+monitor/
+monitor-status/

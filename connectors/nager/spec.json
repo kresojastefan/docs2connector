@@ -1,0 +1,286 @@
+{
+  "api": {
+    "name": "Nager.Date Community API",
+    "version": "v4",
+    "base_url": "https://nagerholidays.com/api",
+    "environments": {},
+    "docs_source": {
+      "url": "https://nagerholidays.com/openapi/community-v4.json",
+      "snapshot_hash": "fd0829f72adc1ce43742e4a9320299424c33ff423736a176b0663cf5535c448d"
+    },
+    "docs_type": "openapi"
+  },
+  "auth": {
+    "type": "none",
+    "location": null,
+    "param_name": null,
+    "env_var": null,
+    "notes": "Global security is empty; no credentials are required."
+  },
+  "endpoints": [
+    {
+      "id": "get_country",
+      "method": "GET",
+      "path": "/v4/Countries/{countryCode}",
+      "summary": "Get country metadata by ISO alpha-2 code",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": true,
+          "description": "ISO 3166-1 alpha-2 country code, e.g. US or GB"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "countryCode",
+          "commonName",
+          "officialName",
+          "region",
+          "borders"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_countries",
+      "method": "GET",
+      "path": "/v4/Countries/Available",
+      "summary": "List all countries with holiday data",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "countryCode",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_holidays",
+      "method": "GET",
+      "path": "/v4/Holidays/{countryCode}/{year}",
+      "summary": "List public holidays for a country and year",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": true,
+          "description": "ISO 3166-1 alpha-2 country code"
+        },
+        {
+          "name": "year",
+          "type": "integer",
+          "required": true,
+          "description": "Target year"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "date",
+          "countryCode",
+          "name",
+          "nationalHoliday",
+          "subdivisionCodes",
+          "holidayTypes"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_next_holidays",
+      "method": "GET",
+      "path": "/v4/Holidays/{countryCode}/Next",
+      "summary": "List upcoming holidays within the next 365 days",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": true,
+          "description": "ISO 3166-1 alpha-2 country code"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "date",
+          "countryCode",
+          "name",
+          "nationalHoliday",
+          "subdivisionCodes",
+          "holidayTypes"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "check_today_holiday",
+      "method": "GET",
+      "path": "/v4/IotHolidays/{isoCode}/IsToday/{offset}",
+      "summary": "Check whether today is a public holiday (status code only)",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "isoCode",
+          "type": "string",
+          "required": true,
+          "description": "ISO 3166-1 alpha-2 country code or ISO 3166-2 subdivision code, e.g. AT or AT-1"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": true,
+          "description": "UTC offset in hours, -12 to 12; 0 for UTC"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "other",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_versions",
+      "method": "GET",
+      "path": "/v4/Versions",
+      "summary": "Get Nager.Date library version information",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "name",
+          "version"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    }
+  ],
+  "pagination": {
+    "style": "none",
+    "request_params": [],
+    "page_size_param": null,
+    "response_fields": [],
+    "first_page": null,
+    "max_page_size": null,
+    "notes": "No endpoint documents paging. List endpoints return the full array in one response. The end of data is the end of the array. list_next_holidays returns HTTP 204 with no body when nothing is upcoming, not an empty array."
+  },
+  "rate_limits": {
+    "documented": null,
+    "headers": [],
+    "backoff": "Honour Retry-After, otherwise exponential backoff"
+  },
+  "errors": {
+    "format": "JSON problem details: type, title, status, detail, instance; 400 may add errors map",
+    "retryable_status": [],
+    "not_found": "HTTP 404 with a JSON problem-details body for an unrecognised country code (get_country, list_holidays, list_next_holidays)",
+    "unauthorized": "Not applicable; no authentication is required"
+  },
+  "quirks": [
+    "base_url is set to the nagerholidays.com host, which is where this docs source is served. The curl example in the docs uses date.nager.at/Api/v4 instead; that host was not confirmed as the production API host and must be verified against the live server.",
+    "Path casing differs between headings (/api/v4) and the curl example (/Api/v4). base_url uses lowercase /api to match the headings. Verify whether the live server is case-sensitive.",
+    "check_today_holiday signals its result through status code alone: 200 means today is a holiday and 204 means it is not. It has no body.",
+    "list_next_holidays returns 204 with no body when there are no upcoming holidays, not an empty array.",
+    "Literal paths such as /Countries/Available and /Holidays/{countryCode}/Next must be matched exactly; they are not year or code parameters.",
+    "The default values 'us' and 2026 in the docs are example defaults, not server-side defaults.",
+    "Error bodies for 404 and 400 use nullable fields, so every field may be null.",
+    "The offset parameter must be an integer between -12 and 12 inclusive."
+  ],
+  "confidence": {
+    "api": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "The API is the Nager.Date Community API, v4.",
+          "quote": "The Nager.Date Community API is a public service that provides reliable information about public holidays for countries around the world.",
+          "source": "https://nagerholidays.com/openapi/community-v4.json"
+        },
+        {
+          "claim": "The docs do not state a server URL; the base URL is inferred from paths and examples.",
+          "quote": "servers: not stated",
+          "source": "https://nagerholidays.com/openapi/community-v4.json"
+        }
+      ]
+    },
+    "auth": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "No security is required.",
+          "quote": "global security: []",
+          "source": "https://nagerholidays.com/openapi/community-v4.json"
+        }
+      ]
+    },
+    "endpoints": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Six GET endpoints are documented.",
+          "quote": "## GET /api/v4/Holidays/{countryCode}/{year}",
+          "source": "https://nagerholidays.com/openapi/community-v4.json"
+        },
+        {
+          "claim": "The example URL uses the /Api/v4 prefix on date.nager.at.",
+          "quote": "https://date.nager.at/Api/v4/IotHolidays/AT-1/IsToday/2",
+          "source": "https://nagerholidays.com/openapi/community-v4.json"
+        }
+      ]
+    },
+    "pagination": {
+      "level": "low",
+      "evidence": []
+    },
+    "rate_limits": {
+      "level": "low",
+      "evidence": []
+    },
+    "errors": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "A 404 is returned for an unrecognised country code.",
+          "quote": "The provided country code is invalid or not recognized.",
+          "source": "https://nagerholidays.com/openapi/community-v4.json"
+        }
+      ]
+    }
+  },
+  "unknowns": [
+    "The production base URL is not stated in the docs. The curl example points to date.nager.at, which conflicts with the nagerholidays.com host this spec must use; the live host is unconfirmed.",
+    "The exact casing of the path prefix (/api or /Api) on the live server is not confirmed.",
+    "The format of the date string in holiday records is not stated; it is probably ISO 8601 (YYYY-MM-DD).",
+    "No rate limits, quotas or rate-limit headers are documented.",
+    "No pagination is documented. The lists are assumed to be complete responses.",
+    "Which HTTP status codes are retryable is not documented.",
+    "The meaning of holidayTypes values is not enumerated.",
+    "Whether list_next_holidays is computed from the current server date or UTC is not stated.",
+    "The 500 error body format for /Versions is not documented.",
+    "The shape of the borders items on get_country may be a list of partial country objects; this is not confirmed."
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "api": {
+    "name": "Open-Meteo Geocoding API",
+    "version": "v1",
+    "base_url": "https://geocoding-api.open-meteo.com/v1",
+    "environments": {
+      "customer": "https://customer-geocoding-api.open-meteo.com/v1"
+    },
+    "docs_source": {
+      "url": "https://open-meteo.com/en/docs/geocoding-api",
+      "snapshot_hash": "e1a2dff9cef4c5ab409b2fe26dc431a935c647919beca2f498f8a5a78e075638"
+    },
+    "docs_type": "html"
+  },
+  "auth": {
+    "type": "api_key",
+    "location": "query",
+    "param_name": "apikey",
+    "env_var": "OPEN_METEO_API_KEY",
+    "notes": "Optional. Only needed for commercial use to access reserved resources. When a key is used, the server URL requires the prefix customer-."
+  },
+  "endpoints": [
+    {
+      "id": "search_locations",
+      "method": "GET",
+      "path": "/search",
+      "summary": "Search locations by name or postcode",
+      "operation_type": "search",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "Location or postal code, optionally followed by ', country or admin1'. Two chars exact match; three or more prefix match."
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results, 1 to 100, default 10"
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "description": "Lower-case language code for translated names, default en"
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "required": false,
+          "description": "ISO 3166-1 alpha-2 country code filter"
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false,
+          "description": "json (default) or protobuf"
+        },
+        {
+          "name": "apikey",
+          "type": "string",
+          "required": false,
+          "description": "Commercial API key"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "id",
+          "name",
+          "latitude",
+          "longitude",
+          "country_code"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_location",
+      "method": "GET",
+      "path": "/get",
+      "summary": "Resolve a location by ID",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Location ID, e.g. from a search result"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    }
+  ],
+  "pagination": {
+    "style": "none",
+    "request_params": [],
+    "page_size_param": "count",
+    "response_fields": [],
+    "first_page": null,
+    "max_page_size": 100,
+    "notes": "No paging. Results are capped by count (default 10, max 100). Use a larger count to get more matches in one call."
+  },
+  "rate_limits": {
+    "documented": null,
+    "headers": [],
+    "backoff": "Honour Retry-After, otherwise exponential backoff"
+  },
+  "errors": {
+    "format": "JSON object with error: true and a reason string",
+    "retryable_status": [],
+    "not_found": "Not documented. A search with no matches is not described; the docs only say empty fields are omitted.",
+    "unauthorized": "Not documented. Reserved resources presumably need a valid apikey and customer- host."
+  },
+  "quirks": [
+    "The search name must be at least 3 characters for prefix matching. Two characters give an exact match; one or empty returns no results.",
+    "The country or admin1 qualifier must match exactly. Prefix or partial matches such as 'Calif' for 'California' do not work.",
+    "Only the text between the first and second comma is used as the qualifier. Extra commas are ignored.",
+    "If an abbreviation is both an admin1 abbreviation and a country code, the admin1 abbreviation wins. Use countryCode for unambiguous filtering.",
+    "countryCode filters are applied before the count limit.",
+    "Empty fields are omitted from results, so admin2, admin3, admin4, and postcodes may be missing and must be treated as optional.",
+    "format=protobuf is available for more compact transfer; the .proto file is in the geocoding GitHub repository. Default is JSON.",
+    "Errors return HTTP 400 with a JSON body {error: true, reason: ...}.",
+    "The get endpoint takes id as a query parameter (/get?id=...), not a path segment.",
+    "Commercial use needs the customer- host prefix on the server URL."
+  ],
+  "confidence": {
+    "api": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Search endpoint URL and version prefix",
+          "quote": "The API endpoint https://geocoding-api.open-meteo.com/v1/search accepts a search term",
+          "source": "API Documentation"
+        }
+      ]
+    },
+    "auth": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "apikey is optional and only for commercial use",
+          "quote": "Only required to commercial use to access reserved API resources for customers. The server URL requires the prefix customer-.",
+          "source": "URL parameters table"
+        }
+      ]
+    },
+    "endpoints": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "Get endpoint takes id as query parameter",
+          "quote": "https://geocoding-api.open-meteo.com/v1/get?id=2950159",
+          "source": "Note on IDs"
+        }
+      ]
+    },
+    "pagination": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Result count is capped and there is no paging",
+          "quote": "Up to 100 results can be retrieved.",
+          "source": "count parameter"
+        }
+      ]
+    },
+    "rate_limits": {
+      "level": "low",
+      "evidence": []
+    },
+    "errors": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "Errors return HTTP 400 with a JSON error object",
+          "quote": "a JSON error object is returned with a HTTP 400 status code.",
+          "source": "Errors section"
+        }
+      ]
+    }
+  },
+  "unknowns": [
+    "Response body of the /get endpoint is not shown. Its shape, and whether it is wrapped in results, is unconfirmed.",
+    "No-match behaviour is not documented. It is unclear whether results is an empty array or missing.",
+    "No HTTP 404 or not-found response is documented.",
+    "No rate limits, quotas, or rate-limit headers are documented.",
+    "Behaviour of the apikey and customer- host, including error status and response when the key is wrong, is not documented.",
+    "Full list of supported language codes is not given.",
+    "Protobuf schema details are only referenced in an external repository and not included."
+  ]
+}

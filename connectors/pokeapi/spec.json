@@ -1,0 +1,1113 @@
+{
+  "api": {
+    "name": "PokéAPI",
+    "version": "2.10.0",
+    "base_url": "https://pokeapi.co/api/v2",
+    "environments": {},
+    "docs_source": {
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/openapi.yml",
+      "snapshot_hash": "868337e6d08de75be0d621e7cfa1f88a86bd0476ed34adc9378643b5ac0f556b"
+    },
+    "docs_type": "openapi"
+  },
+  "auth": {
+    "type": "none",
+    "location": null,
+    "param_name": null,
+    "env_var": null,
+    "notes": "The docs set global security to an empty list. No key or token is needed."
+  },
+  "endpoints": [
+    {
+      "id": "list_pokemon",
+      "method": "GET",
+      "path": "/pokemon/",
+      "summary": "List Pokémon",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per page"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Index to start from"
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive name filter, local only"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "name",
+          "url"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_pokemon",
+      "method": "GET",
+      "path": "/pokemon/{id}/",
+      "summary": "Get Pokémon",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Numeric id or name"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_pokemon_species",
+      "method": "GET",
+      "path": "/pokemon-species/",
+      "summary": "List Pokémon species",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per page"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Index to start from"
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive name filter, local only"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "name",
+          "url"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_pokemon_species",
+      "method": "GET",
+      "path": "/pokemon-species/{id}/",
+      "summary": "Get Pokémon species",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Numeric id or name"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_type",
+      "method": "GET",
+      "path": "/type/",
+      "summary": "List types",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per page"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Index to start from"
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive name filter, local only"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "name",
+          "url"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_type",
+      "method": "GET",
+      "path": "/type/{id}/",
+      "summary": "Get type",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Numeric id or name"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_ability",
+      "method": "GET",
+      "path": "/ability/",
+      "summary": "List abilities",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per page"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Index to start from"
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive name filter, local only"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "name",
+          "url"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_ability",
+      "method": "GET",
+      "path": "/ability/{id}/",
+      "summary": "Get ability",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Numeric id or name"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_move",
+      "method": "GET",
+      "path": "/move/",
+      "summary": "List moves",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per page"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Index to start from"
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive name filter, local only"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "name",
+          "url"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_move",
+      "method": "GET",
+      "path": "/move/{id}/",
+      "summary": "Get move",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Numeric id or name"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_item",
+      "method": "GET",
+      "path": "/item/",
+      "summary": "List items",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per page"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Index to start from"
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive name filter, local only"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "name",
+          "url"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_item",
+      "method": "GET",
+      "path": "/item/{id}/",
+      "summary": "Get item",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Numeric id or name"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_generation",
+      "method": "GET",
+      "path": "/generation/",
+      "summary": "List generations",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per page"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Index to start from"
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive name filter, local only"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "name",
+          "url"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_generation",
+      "method": "GET",
+      "path": "/generation/{id}/",
+      "summary": "Get generation",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Numeric id or name"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_region",
+      "method": "GET",
+      "path": "/region/",
+      "summary": "List regions",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per page"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Index to start from"
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive name filter, local only"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "name",
+          "url"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_region",
+      "method": "GET",
+      "path": "/region/{id}/",
+      "summary": "Get region",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Numeric id or name"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_berry",
+      "method": "GET",
+      "path": "/berry/",
+      "summary": "List berries",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per page"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Index to start from"
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive name filter, local only"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "name",
+          "url"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_berry",
+      "method": "GET",
+      "path": "/berry/{id}/",
+      "summary": "Get berry",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Numeric id or name"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_nature",
+      "method": "GET",
+      "path": "/nature/",
+      "summary": "List natures",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per page"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Index to start from"
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive name filter, local only"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "name",
+          "url"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_nature",
+      "method": "GET",
+      "path": "/nature/{id}/",
+      "summary": "Get nature",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Numeric id or name"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_egg_group",
+      "method": "GET",
+      "path": "/egg-group/",
+      "summary": "List egg groups",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per page"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Index to start from"
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive name filter, local only"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "name",
+          "url"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_egg_group",
+      "method": "GET",
+      "path": "/egg-group/{id}/",
+      "summary": "Get egg group",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Numeric id or name"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_evolution_chain",
+      "method": "GET",
+      "path": "/evolution-chain/",
+      "summary": "List evolution chains",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per page"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Index to start from"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "url"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_evolution_chain",
+      "method": "GET",
+      "path": "/evolution-chain/{id}/",
+      "summary": "Get evolution chain",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Numeric id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_stat",
+      "method": "GET",
+      "path": "/stat/",
+      "summary": "List stats",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per page"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Index to start from"
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive name filter, local only"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "name",
+          "url"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_stat",
+      "method": "GET",
+      "path": "/stat/{id}/",
+      "summary": "Get stat",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Numeric id or name"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_version",
+      "method": "GET",
+      "path": "/version/",
+      "summary": "List versions",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per page"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Index to start from"
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive name filter, local only"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "name",
+          "url"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_version",
+      "method": "GET",
+      "path": "/version/{id}/",
+      "summary": "Get version",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Numeric id or name"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "list_location",
+      "method": "GET",
+      "path": "/location/",
+      "summary": "List locations",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Number of results per page"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Index to start from"
+        },
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive name filter, local only"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "name",
+          "url"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_location",
+      "method": "GET",
+      "path": "/location/{id}/",
+      "summary": "Get location",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Numeric id or name"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "id",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_pokemon_encounters",
+      "method": "GET",
+      "path": "/pokemon/{pokemon_id}/encounters",
+      "summary": "Get Pokémon encounters",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "pokemon_id",
+          "type": "integer",
+          "required": true,
+          "description": "Numeric Pokémon id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "location_area"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "get_meta",
+      "method": "GET",
+      "path": "/meta/",
+      "summary": "Get API metadata",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "hash",
+          "deploy_date",
+          "tag"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    }
+  ],
+  "pagination": {
+    "style": "offset_limit",
+    "request_params": [
+      "limit",
+      "offset"
+    ],
+    "page_size_param": "limit",
+    "response_fields": [
+      "count",
+      "next",
+      "previous",
+      "results"
+    ],
+    "first_page": null,
+    "max_page_size": null,
+    "notes": "List endpoints return count, next and previous URLs, and results. The end is reached when next is null. The docs give no maximum limit. The q filter is documented as local-only, and some list endpoints (evolution-chain, location-area, machine, characteristic) have no q param. get_pokemon_encounters returns a bare array and does not paginate."
+  },
+  "rate_limits": {
+    "documented": null,
+    "headers": [],
+    "backoff": "Honour Retry-After, otherwise exponential backoff"
+  },
+  "errors": {
+    "format": "JSON",
+    "retryable_status": [],
+    "not_found": "Not documented. Verify the status and body for an unknown id.",
+    "unauthorized": "Not applicable; the API requires no authentication."
+  },
+  "quirks": [
+    "Paths end with a trailing slash (e.g. /pokemon/), except /pokemon/{pokemon_id}/encounters, which has none.",
+    "The id path parameter accepts either a numeric id or a lowercase name (e.g. /pokemon/ditto/ or /pokemon/25/).",
+    "The q filter is documented as 'Only available locally and not at pokeapi.co', so it may be ignored on the public host.",
+    "The get_move response in the docs is truncated, so its full field list is unknown.",
+    "Many fields are nullable integers, and nested objects are typed as 'object' in the docs.",
+    "Pokemon get responses include large nested sprites and version objects; use a subset of fields where possible.",
+    "Documented resource names contain typos (e.g. 'genrations', 'pokemom habitas'); use the paths shown, not the titles."
+  ],
+  "confidence": {
+    "api": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "API is a free RESTful Pokémon data API",
+          "quote": "All the Pokémon data you'll ever need in one place",
+          "source": "docs"
+        }
+      ]
+    },
+    "auth": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "No security is required",
+          "quote": "global security: []",
+          "source": "docs"
+        }
+      ]
+    },
+    "endpoints": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Pokemon get endpoint path",
+          "quote": "## GET /api/v2/pokemon/{id}/",
+          "source": "docs"
+        }
+      ]
+    },
+    "pagination": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "Limit and offset query params",
+          "quote": "Number of results to return per page.",
+          "source": "docs"
+        }
+      ]
+    },
+    "rate_limits": {
+      "level": "low",
+      "evidence": []
+    },
+    "errors": {
+      "level": "low",
+      "evidence": []
+    }
+  },
+  "unknowns": [
+    "Rate limits are not documented.",
+    "Error status codes and bodies for not-found and invalid requests are not documented.",
+    "Maximum limit value for list endpoints is not documented.",
+    "The full get_move response schema is truncated in the docs.",
+    "Whether the q filter works on the public pokeapi.co host is unclear, since the docs say it is local-only."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "api": {
+    "id": "pokeapi",
+    "name": "PokeAPI",
+    "docs_url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/openapi.yml",
+    "hosts": [
+      "pokeapi.co"
+    ],
+    "snapshot": "commit",
+    "license": "BSD-3-Clause"
+  },
+  "status": "PASS_FIRST_TRY",
+  "checks": "8/8",
+  "checks_digest": "0f4cbf2ab541",
+  "docs_sha256": "868337e6d08de75be0d621e7cfa1f88a86bd0476ed34adc9378643b5ac0f556b",
+  "checks_provenance": "auto",
+  "checks_written_by": "claude-sonnet-5-6",
+  "built_by": "claude-haiku-5-5",
+  "built_at": "2026-12-25T12:02:19Z",
+  "retries": 0,
+  "cost_usd": 0.020934
+}

@@ -1,0 +1,12 @@
+{
+ "model": "claude-haiku-5-5",
+ "prompt_sha": "a0d6ec8d2b7e5f1a",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7016,
+  "output_tokens": 926,
+  "cache_read_tokens": 3963,
+  "cache_write_tokens": 0
+ },
+ "text": "```json\n{\"findings\": [{\"test\": \"test_public_holidays_key_fields_and_country_filter\", \"fault\": \"test\", \"problem\": \"The test hardcodes year 2024, which the API rejects with HTTP 400 and the body {\\\"title\\\":\\\"One or more validation errors occurred.\\\",\\\"status\\\":400,\\\"errors\\\":{\\\"year\\\":[\\\"The specified year '2024' is not supported.\\\"]}}. The spec lists the valid year range as unknown, and the contract promises nothing about which years are accepted, so the test assumed a year the API does not support. The connector behaved correctly: _send raised a ConnectorError with status 400 and the problem text, as the contract requires for non-404 client errors. The fix is to choose a year the API accepts, for example by discovering the supported window from a real response or by using a year close to the current one, and not to change the connector. The spec should also record that the Holidays endpoints return a 400 with a per-parameter errors map for unsupported years, since the docs currently leave that open.\"}]}\n```"
+}

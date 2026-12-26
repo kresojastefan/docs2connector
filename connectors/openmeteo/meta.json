@@ -1,0 +1,20 @@
+{
+  "api": {
+    "id": "openmeteo",
+    "name": "Open-Meteo Geocoding",
+    "docs_url": "https://open-meteo.com/en/docs/geocoding-api",
+    "hosts": [
+      "geocoding-api.open-meteo.com"
+    ]
+  },
+  "status": "PASS_FIRST_TRY",
+  "checks": "6/6",
+  "checks_digest": "725e58cc1467",
+  "docs_sha256": "e1a2dff9cef4c5ab409b2fe26dc431a935c647919beca2f498f8a5a78e075638",
+  "checks_provenance": "auto",
+  "checks_written_by": "claude-sonnet-5-6",
+  "built_by": "claude-haiku-5-5",
+  "built_at": "2026-12-25T12:11:40Z",
+  "retries": 0,
+  "cost_usd": 0.011977
+}

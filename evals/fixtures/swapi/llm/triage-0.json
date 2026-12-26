@@ -1,0 +1,12 @@
+{
+ "model": "claude-haiku-5-5",
+ "prompt_sha": "3fee74432d1cfc64",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7003,
+  "output_tokens": 759,
+  "cache_read_tokens": 4780,
+  "cache_write_tokens": 0
+ },
+ "text": "The only failing test is `test_root_and_schema_endpoints_return_objects`. The connector behaved correctly: it got a 404 and raised `NotFoundError`, as the contract requires. The spec documented `/people/schema/` as an existing endpoint, and the live API returned 404 for it. The docs were wrong about that endpoint, so the fault is in the spec. The 404 body, `{\"detail\":\"Not found.\"}`, also fills in the previously undocumented error body format.\n\n```json\n{\"findings\": [{\"test\": \"test_root_and_schema_endpoints_return_objects\", \"fault\": \"spec\", \"problem\": \"The spec lists GET /people/schema/ (and the other /{resource}/schema/ endpoints) as existing endpoints returning attribute definitions, but the live API returns HTTP 404 with body {\\\"detail\\\":\\\"Not found.\\\"} for /people/schema/. The connector correctly raised NotFoundError(status=404) per the contract. The schema endpoints should be treated as unavailable (or removed from ENDPOINTS, or excluded from the test) rather than assumed to return an object. The root endpoint itself works: GET /api/ returns 200 with a flat JSON object of resource-name to URL links. The 404 body is JSON with a 'detail' field, which resolves part of the spec's 'error body format' unknown.\"}]}\n```"
+}

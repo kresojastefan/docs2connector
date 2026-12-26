@@ -1,0 +1,107 @@
+# Official checks. Frozen: every model is scored against exactly this file.
+# Change it only with `d2c checks review` or `d2c checks regenerate`.
+api: tvmaze
+version: 1
+docs_url: https://www.tvmaze.com/api
+docs_sha256: 265e31fa9bc2d05ec7b5bb32fbe83882e0ea230da060c8e47a223832798100e7
+written_by: claude-sonnet-5-6
+provenance: auto
+created: '2026-12-25T11:20:18Z'
+discarded: []
+checks:
+- id: show_episodes_list
+  kind: list_records
+  description: The episode list of show 1 returns its full set of regular episodes.
+  url: https://api.tvmaze.com/shows/1/episodes
+  expected_fields:
+  - id
+  - name
+  - season
+  - number
+  - url
+  min_records: 30
+  id_field: id
+- id: show_cast_list
+  kind: list_records
+  description: The main cast of show 1 is a list of person and character pairs.
+  url: https://api.tvmaze.com/shows/1/cast
+  expected_fields:
+  - person.id
+  - person.name
+  - character.id
+  - character.name
+  min_records: 5
+  id_field: character.id
+- id: show_index_pagination
+  kind: pagination
+  description: The show index returns different shows on three consecutive pages, starting at page 0.
+  url: https://api.tvmaze.com/shows
+  params:
+    page: 0
+  expected_fields:
+  - id
+  - name
+  - url
+  id_field: id
+  paging:
+    style: page
+    param: page
+    start: 0
+    step: 1
+    next_path: ''
+- id: get_show_1
+  kind: get_by_id
+  description: Show 1 is Under the Dome.
+  url: https://api.tvmaze.com/shows/1
+  expected_fields:
+  - id
+  - name
+  - premiered
+  id_field: id
+  expect:
+    id: 1
+    name: Under the Dome
+    premiered: '2013-06-24'
+- id: get_person_1
+  kind: get_by_id
+  description: Person 1 is Mike Vogel.
+  url: https://api.tvmaze.com/people/1
+  expected_fields:
+  - id
+  - name
+  - url
+  id_field: id
+  expect:
+    id: 1
+    name: Mike Vogel
+- id: schedule_country_filter
+  kind: filter
+  description: Filtering a past date's schedule by country GB gives different episodes from the default
+    US schedule.
+  url: https://api.tvmaze.com/schedule
+  params:
+    date: '2014-12-01'
+    country: GB
+  expected_fields:
+  - id
+  - name
+  - airdate
+  - show.id
+  id_field: id
+  baseline_params:
+    date: '2014-12-01'
+- id: show_not_found
+  kind: not_found
+  description: A show id that cannot exist answers 404.
+  url: https://api.tvmaze.com/shows/999999999
+  id_field: id
+- id: show_seasons_retry_429
+  kind: retry_429
+  description: Listing the seasons of show 1 succeeds after one injected 429 response.
+  url: https://api.tvmaze.com/shows/1/seasons
+  expected_fields:
+  - id
+  - number
+  - url
+  min_records: 3
+  id_field: id

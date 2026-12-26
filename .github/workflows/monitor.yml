@@ -1,0 +1,52 @@
+# Nightly health check of the built connectors. No model calls and, for Tier 1, no keys.
+# Results are kept on the `monitor-status` branch: STATUS.md and history.jsonl.
+name: monitor
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # only to push the monitor-status branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      # Only the two git steps get the token, not the one that runs connectors.
+      - name: check out the status branch
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh auth setup-git
+          if git fetch origin monitor-status; then
+            git worktree add monitor-status FETCH_HEAD
+          else
+            git worktree add --detach monitor-status
+            git -C monitor-status switch --orphan monitor-status
+          fi
+      - name: run the frozen checks live
+        run: >
+          uv run d2c monitor
+          --history monitor-status/history.jsonl --status monitor-status/STATUS.md
+        # Tier 2 is opt-in: build the connector, add the repository secret, then uncomment.
+        # env:
+        #   STRIPE_TEST_KEY: ${{ secrets.STRIPE_TEST_KEY }}
+      - name: publish
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cat monitor-status/STATUS.md >> "$GITHUB_STEP_SUMMARY"
+          cd monitor-status
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add STATUS.md history.jsonl
+          git commit -m "Monitor $(date -u +%F)"
+          git push origin HEAD:refs/heads/monitor-status

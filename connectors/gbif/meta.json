@@ -1,0 +1,21 @@
+{
+  "api": {
+    "id": "gbif",
+    "name": "GBIF Species",
+    "held_out": true,
+    "docs_url": "https://techdocs.gbif.org/openapi/checklistbank.json",
+    "hosts": [
+      "api.gbif.org"
+    ]
+  },
+  "status": "PASS_FIRST_TRY",
+  "checks": "9/9",
+  "checks_digest": "2f622403b26c",
+  "docs_sha256": "2bf48a12589f0e915c5899b72c6ce36767c684945ce1db2beb256113ed5b7ab9",
+  "checks_provenance": "auto",
+  "checks_written_by": "claude-sonnet-5-6",
+  "built_by": "claude-haiku-5-5",
+  "built_at": "2026-12-25T11:59:17Z",
+  "retries": 0,
+  "cost_usd": 0.030038
+}

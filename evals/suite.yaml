@@ -1,0 +1,180 @@
+# The eval suite. Tier 1 needs no keys. Tier 2 runs only when the listed env vars are set.
+#
+# hosts:    the only hosts the sandbox may reach for this API
+# held_out: never used while tuning prompts; reported separately
+# snapshot: "commit" when the docs licence allows redistribution, otherwise "hash" (the text is
+#           fetched when needed and only its hash is kept in the repo)
+
+- id: jsonplaceholder
+  name: JSONPlaceholder
+  about: Made-up posts, users and comments for practice
+  tier: 1
+  docs_url: https://raw.githubusercontent.com/typicode/jsonplaceholder/master/README.md
+  extra_docs: [https://jsonplaceholder.typicode.com/guide/]
+  hosts: [jsonplaceholder.typicode.com]
+  snapshot: commit
+  license: MIT
+
+- id: pokeapi
+  name: PokeAPI
+  about: Pokémon data
+  tier: 1
+  docs_url: https://raw.githubusercontent.com/PokeAPI/pokeapi/master/openapi.yml
+  hosts: [pokeapi.co]
+  snapshot: commit
+  license: BSD-3-Clause
+
+- id: frankfurter
+  name: Frankfurter
+  about: Currency exchange rates
+  tier: 1
+  docs_url: https://api.frankfurter.dev/v2/openapi.json
+  hosts: [api.frankfurter.dev]
+  snapshot: commit
+  license: MIT
+
+- id: hackernews
+  name: Hacker News
+  about: Hacker News stories and comments
+  tier: 1
+  docs_url: https://raw.githubusercontent.com/HackerNews/API/HEAD/README.md
+  hosts: [hacker-news.firebaseio.com]
+  snapshot: commit
+  license: MIT
+
+- id: nager
+  name: Nager.Holidays
+  about: Public holidays by country
+  tier: 1
+  docs_url: https://nagerholidays.com/openapi/community-v4.json
+  hosts: [nagerholidays.com]
+  snapshot: commit
+  license: MIT
+
+- id: usgs
+  name: USGS Earthquakes
+  about: Earthquakes around the world
+  tier: 1
+  docs_url: https://earthquake.usgs.gov/fdsnws/event/1/
+  hosts: [earthquake.usgs.gov]
+  snapshot: commit
+  license: US public domain
+
+- id: swapi
+  name: SWAPI
+  about: Star Wars films, people and planets
+  tier: 1
+  docs_url: https://swapi.dev/documentation
+  hosts: [swapi.dev]
+  snapshot: commit
+  license: BSD-3-Clause
+
+- id: openmeteo
+  name: Open-Meteo Geocoding
+  about: Coordinates for place names
+  tier: 1
+  docs_url: https://open-meteo.com/en/docs/geocoding-api
+  hosts: [geocoding-api.open-meteo.com]
+  snapshot: hash
+
+- id: openlibrary
+  name: Open Library Search
+  about: Book search
+  tier: 1
+  docs_url: https://openlibrary.org/dev/docs/api/search
+  hosts: [openlibrary.org]
+  snapshot: hash
+  min_interval: 0.5
+
+- id: arxiv
+  name: arXiv
+  about: Scientific papers, returned as XML
+  tier: 1
+  docs_url: https://info.arxiv.org/help/api/user-manual.html
+  hosts: [export.arxiv.org]
+  snapshot: hash
+  min_interval: 3.0
+
+# Held out
+
+- id: openbrewerydb
+  name: Open Brewery DB
+  about: Breweries
+  tier: 1
+  held_out: true
+  docs_url: https://www.openbrewerydb.org/documentation
+  hosts: [api.openbrewerydb.org]
+  snapshot: hash
+
+- id: tvmaze
+  name: TVmaze
+  about: TV shows and episodes
+  tier: 1
+  held_out: true
+  docs_url: https://www.tvmaze.com/api
+  hosts: [api.tvmaze.com]
+  snapshot: hash
+  min_interval: 0.5
+
+- id: datamuse
+  name: Datamuse
+  about: Words by meaning, sound or spelling
+  tier: 1
+  held_out: true
+  docs_url: https://www.datamuse.com/api/
+  hosts: [api.datamuse.com]
+  snapshot: hash
+
+- id: gbif
+  name: GBIF Species
+  about: Plant and animal species
+  tier: 1
+  held_out: true
+  docs_url: https://techdocs.gbif.org/openapi/checklistbank.json
+  hosts: [api.gbif.org]
+  snapshot: hash
+
+# Tier 2: opt-in, sandbox or test-mode credentials only
+
+- id: stripe
+  name: Stripe (test mode)
+  tier: 2
+  docs_url: https://docs.stripe.com/api/customers.md
+  extra_docs: [https://docs.stripe.com/api/pagination.md, https://docs.stripe.com/api/errors.md]
+  hosts: [api.stripe.com]
+  snapshot: hash
+  env_vars: [STRIPE_TEST_KEY]
+  key_prefix: sk_test_
+
+- id: github
+  name: GitHub
+  tier: 2
+  docs_url: https://docs.github.com/en/rest/issues/issues
+  hosts: [api.github.com]
+  snapshot: hash
+  env_vars: [GITHUB_TOKEN]
+
+- id: notion
+  name: Notion
+  tier: 2
+  docs_url: https://developers.notion.com/reference/get-users.md
+  extra_docs: [https://developers.notion.com/reference/intro.md]
+  hosts: [api.notion.com]
+  snapshot: hash
+  env_vars: [NOTION_TOKEN]
+
+- id: hubspot
+  name: HubSpot
+  tier: 2
+  docs_url: https://developers.hubspot.com/docs/api-reference/crm-contacts-v3/guide
+  hosts: [api.hubapi.com]
+  snapshot: hash
+  env_vars: [HUBSPOT_TOKEN]
+
+- id: openweather
+  name: OpenWeather
+  tier: 2
+  docs_url: https://openweathermap.org/current
+  hosts: [api.openweathermap.org]
+  snapshot: hash
+  env_vars: [OPENWEATHER_API_KEY]

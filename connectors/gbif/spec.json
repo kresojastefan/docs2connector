@@ -1,0 +1,1194 @@
+{
+  "api": {
+    "name": "GBIF Checklist Bank Species API",
+    "version": "v1",
+    "base_url": "https://api.gbif.org",
+    "environments": {
+      "sandbox": "https://api.gbif-uat.org"
+    },
+    "docs_source": {
+      "url": "https://techdocs.gbif.org/openapi/checklistbank.json",
+      "snapshot_hash": "2bf48a12589f0e915c5899b72c6ce36767c684945ce1db2beb256113ed5b7ab9"
+    },
+    "docs_type": "openapi"
+  },
+  "auth": {
+    "type": "none",
+    "location": null,
+    "param_name": null,
+    "env_var": null,
+    "notes": "Public API. The docs declare 'global security: []', so no credentials are documented."
+  },
+  "endpoints": [
+    {
+      "id": "species_list",
+      "method": "GET",
+      "path": "/v1/species",
+      "summary": "List name usages",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "datasetKey",
+          "type": "array",
+          "required": false,
+          "description": "Checklist dataset UUID; repeatable"
+        },
+        {
+          "name": "sourceId",
+          "type": "string",
+          "required": false,
+          "description": "Source identifier filter"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Name without authorship, exact match"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "key",
+          "scientificName",
+          "datasetKey"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_get",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}",
+      "summary": "Get name usage by key",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Name usage key"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "key",
+          "scientificName",
+          "rank",
+          "taxonomicStatus"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_children",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}/children",
+      "summary": "Child name usages",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Parent name usage key"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Page size"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Result offset"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "key",
+          "parentKey",
+          "scientificName"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_children_all",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}/childrenAll",
+      "summary": "All descendants, brief form",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Parent name usage key"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "key",
+          "name",
+          "rank",
+          "size"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_parents",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}/parents",
+      "summary": "Parent name usages",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Name usage key"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "key",
+          "rank",
+          "scientificName"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_synonyms",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}/synonyms",
+      "summary": "Synonyms of a name usage",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Name usage key"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Page size"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Result offset"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "key",
+          "acceptedKey",
+          "scientificName"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_combinations",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}/combinations",
+      "summary": "Recombinations of a basionym",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Basionym usage key"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "key",
+          "basionymKey",
+          "scientificName"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_related",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}/related",
+      "summary": "Related name usages",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Name usage key"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "datasetKey",
+          "type": "array",
+          "required": false,
+          "description": "Restrict to checklist dataset UUIDs"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Page size"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Result offset"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "key",
+          "scientificName"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_vernacular_names",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}/vernacularNames",
+      "summary": "Vernacular names",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Name usage key"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Page size"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Result offset"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "taxonKey",
+          "vernacularName",
+          "language"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_verbatim",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}/verbatim",
+      "summary": "Verbatim source record",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Name usage key"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "key",
+          "lastCrawled",
+          "extensions"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_type_specimens",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}/typeSpecimens",
+      "summary": "Type specimens (partial coverage)",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Name usage key"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Page size"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Result offset"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "taxonKey",
+          "typeStatus",
+          "catalogNumber"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_parsed_name",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}/name",
+      "summary": "Parsed name for a usage",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Name usage key"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "key",
+          "canonicalName",
+          "authorship",
+          "rankMarker"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_metrics",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}/metrics",
+      "summary": "Child and descendant counts",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Name usage key"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "key",
+          "numChildren",
+          "numDescendants",
+          "numSynonyms"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_media",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}/media",
+      "summary": "Media for a usage",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Name usage key"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Page size"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Result offset"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "identifier",
+          "type",
+          "license"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_distributions",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}/distributions",
+      "summary": "Distributions for a usage",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Name usage key"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Page size"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Result offset"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "locationId",
+          "country",
+          "establishmentMeans"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_descriptions",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}/descriptions",
+      "summary": "Descriptions for a usage",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Name usage key"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Page size"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Result offset"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "key",
+          "type",
+          "language"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_references",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}/references",
+      "summary": "References for a usage",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Name usage key"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Page size"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Result offset"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "citation",
+          "doi",
+          "link"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_identifiers",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}/identifier",
+      "summary": "External identifiers for a usage",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Name usage key"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Page size"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Result offset"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "identifier",
+          "type",
+          "identifierLink"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_profiles",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}/speciesProfiles",
+      "summary": "Species profiles for a usage",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Name usage key"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Page size"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Result offset"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "taxonKey",
+          "habitat",
+          "extinct"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_iucn_category",
+      "method": "GET",
+      "path": "/v1/species/{usageKey}/iucnRedListCategory",
+      "summary": "IUCN Red List category",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "usageKey",
+          "type": "integer",
+          "required": true,
+          "description": "Name usage key"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "category",
+          "usageKey",
+          "iucnTaxonID"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_root",
+      "method": "GET",
+      "path": "/v1/species/root/{datasetKey}",
+      "summary": "Root usages of a checklist",
+      "operation_type": "list",
+      "path_params": [
+        {
+          "name": "datasetKey",
+          "type": "string",
+          "required": true,
+          "description": "Checklist dataset UUID"
+        }
+      ],
+      "query_params": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Page size"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Result offset"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "key",
+          "scientificName",
+          "kingdom"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_suggest",
+      "method": "GET",
+      "path": "/v1/species/suggest",
+      "summary": "Name autocomplete, up to 20",
+      "operation_type": "search",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "Prefix/phrase; no wildcards"
+        },
+        {
+          "name": "datasetKey",
+          "type": "string",
+          "required": false,
+          "description": "Checklist dataset UUID"
+        },
+        {
+          "name": "constituentKey",
+          "type": "string",
+          "required": false,
+          "description": "Constituent dataset UUID"
+        },
+        {
+          "name": "rank",
+          "type": "string",
+          "required": false,
+          "description": "Rank enum value"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "description": "TaxonomicStatus enum value"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "key",
+          "scientificName",
+          "rank",
+          "status"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_search",
+      "method": "GET",
+      "path": "/v1/species/search",
+      "summary": "Full-text search of name usages",
+      "operation_type": "search",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": false,
+          "description": "Full-text query; no wildcards"
+        },
+        {
+          "name": "datasetKey",
+          "type": "string",
+          "required": false,
+          "description": "Checklist dataset UUID"
+        },
+        {
+          "name": "constituentKey",
+          "type": "string",
+          "required": false,
+          "description": "Constituent dataset UUID"
+        },
+        {
+          "name": "rank",
+          "type": "string",
+          "required": false,
+          "description": "Rank enum value"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "description": "TaxonomicStatus enum value"
+        },
+        {
+          "name": "habitat",
+          "type": "string",
+          "required": false,
+          "description": "MARINE, FRESHWATER or TERRESTRIAL"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Page size"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "Result offset"
+        },
+        {
+          "name": "hl",
+          "type": "boolean",
+          "required": false,
+          "description": "Highlight matched terms"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "key",
+          "scientificName",
+          "datasetKey"
+        ],
+        "records_path": "results"
+      },
+      "read_only": true
+    },
+    {
+      "id": "match_v2",
+      "method": "GET",
+      "path": "/v2/species/match",
+      "summary": "Fuzzy name match (v2)",
+      "operation_type": "search",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "usageKey",
+          "type": "string",
+          "required": false,
+          "description": "Direct lookup; ignores other fields"
+        },
+        {
+          "name": "scientificName",
+          "type": "string",
+          "required": false,
+          "description": "Name to fuzzy match, may include authorship"
+        },
+        {
+          "name": "scientificNameAuthorship",
+          "type": "string",
+          "required": false,
+          "description": "Authorship to match"
+        },
+        {
+          "name": "taxonRank",
+          "type": "string",
+          "required": false,
+          "description": "Rank enum value"
+        },
+        {
+          "name": "kingdom",
+          "type": "string",
+          "required": false,
+          "description": "Classification context"
+        },
+        {
+          "name": "family",
+          "type": "string",
+          "required": false,
+          "description": "Classification context"
+        },
+        {
+          "name": "genus",
+          "type": "string",
+          "required": false,
+          "description": "Classification context"
+        },
+        {
+          "name": "checklistKey",
+          "type": "string",
+          "required": false,
+          "description": "Dataset key to match against"
+        },
+        {
+          "name": "strict",
+          "type": "boolean",
+          "required": false,
+          "description": "Match only the given name"
+        },
+        {
+          "name": "verbose",
+          "type": "boolean",
+          "required": false,
+          "description": "Include rejected alternatives"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "usage",
+          "acceptedUsage",
+          "classification",
+          "diagnostics"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "match_v2_batch",
+      "method": "POST",
+      "path": "/v2/species/match",
+      "summary": "Batch fuzzy name match (v2)",
+      "operation_type": "search",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [
+        {
+          "name": "body",
+          "type": "array",
+          "required": true,
+          "description": "Up to 1000 NameUsageQuery objects; results keep input order"
+        }
+      ],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "usage",
+          "acceptedUsage",
+          "diagnostics"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "match_metadata",
+      "method": "GET",
+      "path": "/v2/species/match/metadata",
+      "summary": "Matching index metadata",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "checklistKey",
+          "type": "string",
+          "required": false,
+          "description": "Dataset key of the checklist"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "created",
+          "mainIndex",
+          "buildInfo"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "parser_name_get",
+      "method": "GET",
+      "path": "/v1/parser/name",
+      "summary": "Parse scientific names",
+      "operation_type": "search",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "name",
+          "type": "array",
+          "required": false,
+          "description": "Scientific name to parse; repeatable"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "scientificName",
+          "canonicalName",
+          "parsed"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "parser_name_post",
+      "method": "POST",
+      "path": "/v1/parser/name",
+      "summary": "Parse a list of scientific names",
+      "operation_type": "search",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [
+        {
+          "name": "body",
+          "type": "string",
+          "required": true,
+          "description": "Names as JSON array, form field names, or UTF-8 text with \\n line endings"
+        }
+      ],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "scientificName",
+          "canonicalName",
+          "parsed"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    }
+  ],
+  "pagination": {
+    "style": "offset_limit",
+    "request_params": [
+      "limit",
+      "offset"
+    ],
+    "page_size_param": "limit",
+    "response_fields": [
+      "offset",
+      "limit",
+      "endOfRecords",
+      "count"
+    ],
+    "first_page": null,
+    "max_page_size": null,
+    "notes": "Paginated list endpoints wrap records in results with endOfRecords; stop when endOfRecords is true. The /v1/species list doc does not show limit/offset. Endpoints returning bare arrays (childrenAll, parents, combinations, suggest, parser, match batch) are not paginated. Some services have a maximum offset; the limit is not documented."
+  },
+  "rate_limits": {
+    "documented": null,
+    "headers": [],
+    "backoff": "Honour Retry-After, otherwise exponential backoff"
+  },
+  "errors": {
+    "format": "",
+    "retryable_status": [],
+    "not_found": "HTTP 404 with the text 'Name usage not found'; the body format is not documented.",
+    "unauthorized": ""
+  },
+  "quirks": [
+    "The Accept-Language header is optional on many usage endpoints. Its enum includes three-letter codes, but the docs say the value must be an ISO 639-1 two-letter code. The empty string is also allowed.",
+    "The parser endpoint is documented as /v1/parser/name, but the curl examples call /v1/species/parser/name. The header path is used here; verify against the live API.",
+    "Several query parameters are named arg0, arg1 or arg3 and marked required with no description. These look like documentation artefacts. They are omitted from the spec.",
+    "Names of v1 and v2 match responses differ in type. v1 usage keys are integers, while v2 match returns key and usageKey as strings.",
+    "datasetKey is an array on /v1/species and /related, but a single string on /suggest and /search.",
+    "/v1/species/match is legacy and documented for removal. Use /v2/species/match.",
+    "In v2 match, a usageKey short-circuits name matching and all other fields are ignored.",
+    "The /verbatim response has dynamic keys: term properties and an extensions map.",
+    "The /toc response wraps its data under a toc key and is omitted from this spec.",
+    "Many fields that look numeric, such as year and taxonKey on some records, are typed as strings in the docs. Check the actual JSON.",
+    "Type specimen data exists only for some genus and family names."
+  ],
+  "confidence": {
+    "api": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "The API serves data from the GBIF Checklist Bank.",
+          "quote": "This API works against data kept in the GBIF Checklist Bank",
+          "source": "docs intro"
+        }
+      ]
+    },
+    "auth": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "No security is required.",
+          "quote": "global security: []",
+          "source": "docs intro"
+        }
+      ]
+    },
+    "endpoints": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Root usages endpoint exists at this path.",
+          "quote": "## GET /v1/species/root/{datasetKey}",
+          "source": "endpoint list"
+        }
+      ]
+    },
+    "pagination": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "Offset and limit control paging.",
+          "quote": "A limit of 20 and offset of 40 will get the third page of 20 results.",
+          "source": "limit/offset params"
+        }
+      ]
+    },
+    "rate_limits": {
+      "level": "low",
+      "evidence": []
+    },
+    "errors": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "A missing usage returns 404.",
+          "quote": "response 404: Name usage not found",
+          "source": "endpoint responses"
+        }
+      ]
+    }
+  },
+  "unknowns": [
+    "The rate limits, quotas and any rate-limit headers are not documented.",
+    "No unauthorized or error body format is documented.",
+    "The v2 match GET and POST response bodies are truncated in the docs, so the full schema of the diagnostics, classification and additionalStatus fields is unknown.",
+    "The item schema for the batch match POST body (NameUsageQuery) is not given.",
+    "The maximum page size and maximum offset for paginated endpoints are not documented.",
+    "The /v1/species list doc does not show limit/offset parameters, although the endpoint is paginated.",
+    "Which HTTP statuses are retryable is not documented. 503 is returned by export endpoints when indexes are not loaded.",
+    "The parser endpoint path is inconsistent (/v1/parser/name vs /v1/species/parser/name).",
+    "Export endpoints (/v2/species/match/export/*), identifier lookup endpoints (/v2/species/match/id*, /joins/) and /toc are omitted from this spec.",
+    "Whether the sandbox environment has the same data and endpoints as production is not documented."
+  ]
+}

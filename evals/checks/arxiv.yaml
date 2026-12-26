@@ -1,0 +1,126 @@
+# Official checks. Frozen: every model is scored against exactly this file.
+# Change it only with `d2c checks review` or `d2c checks regenerate`.
+api: arxiv
+version: 1
+docs_url: https://info.arxiv.org/help/api/user-manual.html
+docs_sha256: 75cb4a28769ca2df7a5009cfbf24e6f84e9bc6ab08da3eb26e517bf7459023a4
+written_by: claude-sonnet-5-6
+provenance: auto
+created: '2026-12-25T11:18:32Z'
+discarded: []
+checks:
+- id: list_search_author
+  kind: list_records
+  description: Searching by author returns article entries with core metadata.
+  url: https://export.arxiv.org/api/query
+  params:
+    search_query: au:del_maestro
+    sortBy: submittedDate
+    sortOrder: ascending
+    max_results: 5
+  records_path: entry
+  expected_fields:
+  - id
+  - title
+  - published
+  - summary
+  min_records: 5
+  id_field: id
+- id: list_by_id_list
+  kind: list_records
+  description: Requesting several known arXiv ids returns one entry for each.
+  url: https://export.arxiv.org/api/query
+  params:
+    id_list: 1706.03762,1512.03385,hep-th/9711200
+    max_results: 5
+  records_path: entry
+  expected_fields:
+  - id
+  - title
+  - published
+  - updated
+  - summary
+  min_records: 3
+  id_field: id
+- id: list_search_title
+  kind: list_records
+  description: Searching titles for a common word returns a page of entries.
+  url: https://export.arxiv.org/api/query
+  params:
+    search_query: ti:electron
+    max_results: 5
+  records_path: entry
+  expected_fields:
+  - id
+  - title
+  - published
+  min_records: 5
+  id_field: id
+- id: paginate_author_search
+  kind: pagination
+  description: Three consecutive pages of an author search, sorted by submission date, are all different.
+  url: https://export.arxiv.org/api/query
+  params:
+    search_query: au:del_maestro
+    sortBy: submittedDate
+    sortOrder: ascending
+    max_results: 3
+  records_path: entry
+  expected_fields:
+  - id
+  - title
+  - published
+  id_field: id
+  paging:
+    style: offset
+    param: start
+    start: 0
+    step: 3
+- id: pagination_stops_id_list
+  kind: pagination_stop
+  description: Paging through a fixed list of seven ids three at a time ends by itself.
+  url: https://export.arxiv.org/api/query
+  params:
+    id_list: 1706.03762,1512.03385,1412.6980,1810.04805,hep-th/9711200,0704.0001,cs/9901002
+    max_results: 3
+  records_path: entry
+  expected_fields:
+  - id
+  - title
+  id_field: id
+  paging:
+    style: offset
+    param: start
+    start: 0
+    step: 3
+  expected_total: 7
+- id: filter_id_list_by_category
+  kind: filter
+  description: Adding a category search_query to an id_list keeps only the matching articles.
+  url: https://export.arxiv.org/api/query
+  params:
+    id_list: 1706.03762,1810.04805,hep-th/9711200,0704.0001
+    search_query: cat:cs.CL
+    max_results: 10
+  records_path: entry
+  expected_fields:
+  - id
+  - title
+  id_field: id
+  baseline_params:
+    id_list: 1706.03762,1810.04805,hep-th/9711200,0704.0001
+    max_results: 10
+- id: retry_after_429
+  kind: retry_429
+  description: A query still returns its entries after one injected 429 response.
+  url: https://export.arxiv.org/api/query
+  params:
+    id_list: 1706.03762,1412.6980
+    max_results: 5
+  records_path: entry
+  expected_fields:
+  - id
+  - title
+  - published
+  min_records: 2
+  id_field: id

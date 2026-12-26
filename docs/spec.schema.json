@@ -1,0 +1,557 @@
+{
+  "$defs": {
+    "ApiInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        },
+        "base_url": {
+          "description": "Production base URL, https",
+          "title": "Base Url",
+          "type": "string"
+        },
+        "environments": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Other base URLs by environment name, e.g. sandbox",
+          "title": "Environments",
+          "type": "object"
+        },
+        "docs_source": {
+          "$ref": "#/$defs/DocsSource"
+        },
+        "docs_type": {
+          "enum": [
+            "openapi",
+            "html",
+            "markdown",
+            "mixed"
+          ],
+          "title": "Docs Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "base_url",
+        "docs_source",
+        "docs_type"
+      ],
+      "title": "ApiInfo",
+      "type": "object"
+    },
+    "Auth": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "none",
+            "api_key",
+            "bearer",
+            "basic",
+            "oauth2_client_credentials",
+            "oauth2_authorization_code",
+            "custom"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "enum": [
+                "header",
+                "query",
+                "cookie"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location"
+        },
+        "param_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Param Name"
+        },
+        "env_var": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Environment variable NAME holding the credential, never a value",
+          "title": "Env Var"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "Auth",
+      "type": "object"
+    },
+    "DocsSource": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "snapshot_hash": {
+          "description": "sha256 of the normalised docs text",
+          "title": "Snapshot Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "snapshot_hash"
+      ],
+      "title": "DocsSource",
+      "type": "object"
+    },
+    "Endpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "path": {
+          "description": "Path template relative to base_url, e.g. /posts/{id}",
+          "title": "Path",
+          "type": "string"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        },
+        "operation_type": {
+          "enum": [
+            "list",
+            "get",
+            "create",
+            "update",
+            "delete",
+            "search"
+          ],
+          "title": "Operation Type",
+          "type": "string"
+        },
+        "path_params": {
+          "items": {
+            "$ref": "#/$defs/Param"
+          },
+          "title": "Path Params",
+          "type": "array"
+        },
+        "query_params": {
+          "items": {
+            "$ref": "#/$defs/Param"
+          },
+          "title": "Query Params",
+          "type": "array"
+        },
+        "body_params": {
+          "items": {
+            "$ref": "#/$defs/Param"
+          },
+          "title": "Body Params",
+          "type": "array"
+        },
+        "response": {
+          "$ref": "#/$defs/ResponseShape"
+        },
+        "read_only": {
+          "default": true,
+          "title": "Read Only",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "path",
+        "operation_type",
+        "response"
+      ],
+      "title": "Endpoint",
+      "type": "object"
+    },
+    "Errors": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "default": "",
+          "title": "Format",
+          "type": "string"
+        },
+        "retryable_status": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Retryable Status",
+          "type": "array"
+        },
+        "not_found": {
+          "default": "",
+          "title": "Not Found",
+          "type": "string"
+        },
+        "unauthorized": {
+          "default": "",
+          "title": "Unauthorized",
+          "type": "string"
+        }
+      },
+      "title": "Errors",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "title": "Claim",
+          "type": "string"
+        },
+        "quote": {
+          "description": "Short verbatim quote from the docs snapshot",
+          "maxLength": 300,
+          "title": "Quote",
+          "type": "string"
+        },
+        "source": {
+          "default": "",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim",
+        "quote"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Pagination": {
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "enum": [
+            "none",
+            "page",
+            "offset_limit",
+            "cursor",
+            "link_header",
+            "next_url",
+            "token"
+          ],
+          "title": "Style",
+          "type": "string"
+        },
+        "request_params": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Request Params",
+          "type": "array"
+        },
+        "page_size_param": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page Size Param"
+        },
+        "response_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Response Fields",
+          "type": "array"
+        },
+        "first_page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "0 or 1 for page style",
+          "title": "First Page"
+        },
+        "max_page_size": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Page Size"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "style"
+      ],
+      "title": "Pagination",
+      "type": "object"
+    },
+    "Param": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "default": "string",
+          "title": "Type",
+          "type": "string"
+        },
+        "required": {
+          "default": false,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Param",
+      "type": "object"
+    },
+    "RateLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "documented": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Documented"
+        },
+        "headers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Headers",
+          "type": "array"
+        },
+        "backoff": {
+          "default": "Honour Retry-After, otherwise exponential backoff",
+          "title": "Backoff",
+          "type": "string"
+        }
+      },
+      "title": "RateLimits",
+      "type": "object"
+    },
+    "ResponseShape": {
+      "additionalProperties": false,
+      "properties": {
+        "shape": {
+          "enum": [
+            "array",
+            "object",
+            "object_map",
+            "scalar_array",
+            "xml",
+            "other"
+          ],
+          "title": "Shape",
+          "type": "string"
+        },
+        "key_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Key Fields",
+          "type": "array"
+        },
+        "records_path": {
+          "default": "",
+          "description": "Dot path to the records; empty means the response root",
+          "title": "Records Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "shape"
+      ],
+      "title": "ResponseShape",
+      "type": "object"
+    },
+    "SectionConfidence": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "level"
+      ],
+      "title": "SectionConfidence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "api": {
+      "$ref": "#/$defs/ApiInfo"
+    },
+    "auth": {
+      "$ref": "#/$defs/Auth"
+    },
+    "endpoints": {
+      "items": {
+        "$ref": "#/$defs/Endpoint"
+      },
+      "minItems": 1,
+      "title": "Endpoints",
+      "type": "array"
+    },
+    "pagination": {
+      "$ref": "#/$defs/Pagination"
+    },
+    "rate_limits": {
+      "$ref": "#/$defs/RateLimits"
+    },
+    "errors": {
+      "$ref": "#/$defs/Errors"
+    },
+    "quirks": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Quirks",
+      "type": "array"
+    },
+    "confidence": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SectionConfidence"
+      },
+      "title": "Confidence",
+      "type": "object"
+    },
+    "unknowns": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unknowns",
+      "type": "array"
+    }
+  },
+  "required": [
+    "api",
+    "auth",
+    "endpoints",
+    "pagination",
+    "rate_limits",
+    "errors",
+    "confidence"
+  ],
+  "title": "ConnectorSpec",
+  "type": "object"
+}

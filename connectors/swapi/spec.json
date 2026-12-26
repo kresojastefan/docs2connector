@@ -1,0 +1,540 @@
+{
+  "api": {
+    "name": "SWAPI - The Star Wars API",
+    "version": null,
+    "base_url": "https://swapi.dev/api",
+    "environments": {},
+    "docs_source": {
+      "url": "https://swapi.dev/documentation",
+      "snapshot_hash": "7a23d67834fb528d4e1386e1857f279da30f6e623be63231724a0c9dec9e46c1"
+    },
+    "docs_type": "html"
+  },
+  "auth": {
+    "type": "none",
+    "location": null,
+    "param_name": null,
+    "env_var": null,
+    "notes": "The docs state SWAPI is completely open and needs no authentication. Read-only (GET) access only."
+  },
+  "endpoints": [
+    {
+      "id": "root",
+      "method": "GET",
+      "path": "/",
+      "summary": "API root: URLs of each resource",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "films",
+          "people",
+          "planets",
+          "species",
+          "starships",
+          "vehicles"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "people_list",
+      "method": "GET",
+      "path": "/people/",
+      "summary": "List people",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "search",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive partial match on name"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "url"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "people_get",
+      "method": "GET",
+      "path": "/people/{id}/",
+      "summary": "Get one person",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Numeric person id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "url",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "people_schema",
+      "method": "GET",
+      "path": "/people/schema/",
+      "summary": "JSON schema for people",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "films_list",
+      "method": "GET",
+      "path": "/films/",
+      "summary": "List films",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "search",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive partial match on title"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "url"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "films_get",
+      "method": "GET",
+      "path": "/films/{id}/",
+      "summary": "Get one film",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Numeric film id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "url",
+          "title",
+          "episode_id"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "films_schema",
+      "method": "GET",
+      "path": "/films/schema/",
+      "summary": "JSON schema for films",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "starships_list",
+      "method": "GET",
+      "path": "/starships/",
+      "summary": "List starships",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "search",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive partial match on name or model"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "url"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "starships_get",
+      "method": "GET",
+      "path": "/starships/{id}/",
+      "summary": "Get one starship",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Numeric starship id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "url",
+          "name",
+          "model"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "starships_schema",
+      "method": "GET",
+      "path": "/starships/schema/",
+      "summary": "JSON schema for starships",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "vehicles_list",
+      "method": "GET",
+      "path": "/vehicles/",
+      "summary": "List vehicles",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "search",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive partial match on name or model"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "url"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "vehicles_get",
+      "method": "GET",
+      "path": "/vehicles/{id}/",
+      "summary": "Get one vehicle",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Numeric vehicle id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "url",
+          "name",
+          "model"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "vehicles_schema",
+      "method": "GET",
+      "path": "/vehicles/schema/",
+      "summary": "JSON schema for vehicles",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_list",
+      "method": "GET",
+      "path": "/species/",
+      "summary": "List species",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "search",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive partial match on name"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "url"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_get",
+      "method": "GET",
+      "path": "/species/{id}/",
+      "summary": "Get one species",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Numeric species id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "url",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "species_schema",
+      "method": "GET",
+      "path": "/species/schema/",
+      "summary": "JSON schema for species",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "planets_list",
+      "method": "GET",
+      "path": "/planets/",
+      "summary": "List planets",
+      "operation_type": "list",
+      "path_params": [],
+      "query_params": [
+        {
+          "name": "search",
+          "type": "string",
+          "required": false,
+          "description": "Case-insensitive partial match on name"
+        }
+      ],
+      "body_params": [],
+      "response": {
+        "shape": "array",
+        "key_fields": [
+          "url"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "planets_get",
+      "method": "GET",
+      "path": "/planets/{id}/",
+      "summary": "Get one planet",
+      "operation_type": "get",
+      "path_params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "required": true,
+          "description": "Numeric planet id"
+        }
+      ],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [
+          "url",
+          "name"
+        ],
+        "records_path": ""
+      },
+      "read_only": true
+    },
+    {
+      "id": "planets_schema",
+      "method": "GET",
+      "path": "/planets/schema/",
+      "summary": "JSON schema for planets",
+      "operation_type": "get",
+      "path_params": [],
+      "query_params": [],
+      "body_params": [],
+      "response": {
+        "shape": "object",
+        "key_fields": [],
+        "records_path": ""
+      },
+      "read_only": true
+    }
+  ],
+  "pagination": {
+    "style": "none",
+    "request_params": [],
+    "page_size_param": null,
+    "response_fields": [],
+    "first_page": null,
+    "max_page_size": null,
+    "notes": "The docs do not describe pagination or the list response envelope. Only single-object examples are shown. Check a live list response before assuming a shape."
+  },
+  "rate_limits": {
+    "documented": "Limited to 10,000 API requests per day, per IP address.",
+    "headers": [],
+    "backoff": "Honour Retry-After, otherwise exponential backoff"
+  },
+  "errors": {
+    "format": "",
+    "retryable_status": [],
+    "not_found": "HTTP 404 NOT FOUND for a missing or wrong URL. The docs give no body format.",
+    "unauthorized": "Not applicable; the API is open and needs no credentials."
+  },
+  "quirks": [
+    "Base URL is https://swapi.dev/api/ with a trailing slash; endpoint paths here start with / and so are joined without the base's trailing slash.",
+    "Numeric fields such as height, mass, population and diameter are returned as strings, not numbers. Only episode_id is an integer.",
+    "Unknown or missing values use sentinel strings: 'unknown' or 'n/a' (for example eye_color, gender, max_atmosphering_speed).",
+    "Relationship fields (homeworld, films, people, species, starships, vehicles, planets, characters, residents, pilots) hold full URLs to other resources, not ids. Some are empty lists.",
+    "Examples use trailing slashes on every path (/people/1/). Use them.",
+    "Append ?format=wookiee to any URL for a Wookiee-translated rendering. Keep the default JSON output unless asked otherwise.",
+    "Search is ?search=<term> on each list endpoint. It is case-insensitive partial matching over the resource's search fields (people: name; films: title; starships and vehicles: name, model; species and planets: name).",
+    "Each resource has a /schema/ sub-path that returns its JSON schema.",
+    "The docs say the response may gain new fields over time, so clients should ignore unknown fields.",
+    "Writes are not supported. The API is GET-only."
+  ],
+  "confidence": {
+    "api": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Base URL is https://swapi.dev/api/",
+          "quote": "The Base URL for swapi is: https://swapi.dev/api/",
+          "source": "Base URL section"
+        }
+      ]
+    },
+    "auth": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "No authentication required",
+          "quote": "Swapi is a completely open API. No authentication is required to query and get data.",
+          "source": "Authentication section"
+        }
+      ]
+    },
+    "endpoints": {
+      "level": "high",
+      "evidence": [
+        {
+          "claim": "Each resource has list, get and schema endpoints",
+          "quote": "/people/ -- get all the people resources",
+          "source": "People resource"
+        }
+      ]
+    },
+    "pagination": {
+      "level": "low",
+      "evidence": []
+    },
+    "rate_limits": {
+      "level": "medium",
+      "evidence": [
+        {
+          "claim": "10,000 requests per day per IP",
+          "quote": "is currently limited to 10,000 API request per day",
+          "source": "Rate limiting section"
+        }
+      ]
+    },
+    "errors": {
+      "level": "low",
+      "evidence": []
+    }
+  },
+  "unknowns": [
+    "Pagination: list endpoints are not documented as paginated. Page size and the 'next' mechanism are unknown.",
+    "List response envelope: the docs show no list response, so records_path for list endpoints is a guess (empty means the root is the array).",
+    "Exact error body for 404 responses.",
+    "Whether 429 or other status codes are returned when the rate limit is hit.",
+    "Whether schema endpoints return JSON Schema in a standard form.",
+    "Whether search supports anything beyond the partial match described in the docs (the 'advanced search terms' link is not included in the page)."
+  ]
+}

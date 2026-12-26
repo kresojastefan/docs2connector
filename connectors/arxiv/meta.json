@@ -1,0 +1,21 @@
+{
+  "api": {
+    "id": "arxiv",
+    "name": "arXiv",
+    "docs_url": "https://info.arxiv.org/help/api/user-manual.html",
+    "hosts": [
+      "export.arxiv.org"
+    ],
+    "min_interval": 3.0
+  },
+  "status": "PASS_FIRST_TRY",
+  "checks": "7/7",
+  "checks_digest": "f84da2be4711",
+  "docs_sha256": "75cb4a28769ca2df7a5009cfbf24e6f84e9bc6ab08da3eb26e517bf7459023a4",
+  "checks_provenance": "auto",
+  "checks_written_by": "claude-sonnet-5-6",
+  "built_by": "claude-haiku-5-5",
+  "built_at": "2026-12-25T11:57:44Z",
+  "retries": 0,
+  "cost_usd": 0.017266
+}
