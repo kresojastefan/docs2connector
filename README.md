@@ -202,7 +202,7 @@ Runs the frozen checks for built connectors against the live APIs. Calls no mode
 |---|---|---|
 | `--summarize` | `--summarize` | let Haiku describe what changed in the docs |
 | `--accept-docs` | `--accept-docs` | make today's docs the new reference |
-| `--strict` | `--strict` | exit with 1 if an API is broken |
+| `--strict` | `--strict` | exit with 1 if an API is broken or cannot be checked |
 | `--history` | `--history h.jsonl` | default `monitor/history.jsonl` |
 | `--status` | `--status s.md` | default `monitor/STATUS.md` |
 | `--env` | `--env MY_TOKEN` | credential a connector outside the suite may use; repeatable |
@@ -442,6 +442,10 @@ built from.
 | FLAKY | pass in some of three attempts | any |
 | API_CHANGED | fail | changed |
 | API_BROKEN | fail | unchanged or unreachable |
+| BLOCKED | the API refuses every request (HTTP 403, 429 or 451) | any |
+
+The table also gives the reason for a failure. BLOCKED says nothing about the connector: some APIs
+turn away cloud servers, such as those of GitHub Actions, and work from other places.
 
 `.github/workflows/monitor.yml` does this every night without keys and publishes the table on the
 `monitor-status` branch. For keyed APIs, add the key as a repository secret and uncomment the

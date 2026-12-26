@@ -439,7 +439,7 @@ def report_cmd(settings: Settings, results: Path | None, out: Path | None) -> No
 @click.option("--history", type=click.Path(path_type=Path), default=Path("monitor/history.jsonl"))
 @click.option("--status", type=click.Path(path_type=Path), default=Path("monitor/STATUS.md"))
 @click.option("--accept-docs", is_flag=True, help="Treat today's docs as the new reference.")
-@click.option("--strict", is_flag=True, help="Exit 1 if any API is broken.")
+@click.option("--strict", is_flag=True, help="Exit 1 if an API is broken or cannot be checked.")
 @click.option("--env", multiple=True, help="Credential a connector outside the suite may use.")
 @click.option("--host", multiple=True, help="API host that credential may be sent to.")
 @click.pass_obj
@@ -488,7 +488,7 @@ def monitor(
     stamp = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
     status.write_text(f"# Connector status\n\nLast check: {stamp}\n\n{table}\n")
     click.echo(table)
-    broken = any(r.health in ("API_CHANGED", "API_BROKEN") for r in rows)
+    broken = any(r.health in ("API_CHANGED", "API_BROKEN", "BLOCKED") for r in rows)
     if strict and (broken or None in checked):
         raise SystemExit(1)
 

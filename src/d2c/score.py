@@ -31,6 +31,8 @@ class Score(BaseModel):
     checks_total: int = 0
     reason: str = ""
     checks: list[dict[str, Any]] = Field(default_factory=list)
+    # How often the API answered with each HTTP status. Used by the monitor, not saved with results.
+    statuses: dict[int, int] = Field(default_factory=dict, exclude=True)
 
     @property
     def passed(self) -> bool:
@@ -54,6 +56,9 @@ def score(result: SandboxResult, loops: int, total: int) -> Score:
         "checks_passed": sum(r["passed"] for r in result.results),
         "checks_total": len(result.results),
         "checks": result.results,
+        "statuses": Counter(
+            r["status"] for r in result.http_log if r["status"] and not r.get("fault")
+        ),
     }
     if not required:
         return failed("other", "no required checks were run", total)

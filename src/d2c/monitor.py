@@ -30,7 +30,8 @@ from d2c.spec import ConnectorSpec
 from d2c.suite import ApiEntry, fetch_docs, get_docs, load_suite, snapshot_dirs
 
 log = logging.getLogger("d2c.monitor")
-Health = Literal["OK", "DOCS_ONLY", "FLAKY", "API_CHANGED", "API_BROKEN"]
+Health = Literal["OK", "DOCS_ONLY", "FLAKY", "API_CHANGED", "API_BROKEN", "BLOCKED"]
+REFUSALS = {403, 429, 451}  # not 401: that is an API that now wants a key
 ATTEMPTS = 3
 TIMESTAMP = re.compile(r"\d{4}-\d\d-\d\d([T ][\d:.]+(Z|[+-]\d\d:?\d\d)?)?")
 TOPICS = {
@@ -47,8 +48,21 @@ class MonitorRow(BaseModel):
     health: Health
     attempts: list[str] = Field(description="checks passed per attempt, e.g. 7/8")
     failing: list[str] = Field(default_factory=list)
+    reason: str = Field(default="", description="why the last failed attempt failed")
     docs_changed: bool | None = None  # None: the docs could not be fetched
     diff_summary: str = ""
+
+
+def refused(score: Score) -> bool:
+    """The API turned every request away, so the checks say nothing about the connector."""
+    return not score.passed and bool(score.statuses) and set(score.statuses) <= REFUSALS
+
+
+def why(score: Score) -> str:
+    if refused(score):
+        codes = " or ".join(str(s) for s in sorted(score.statuses))
+        return f"every request was answered with HTTP {codes}"
+    return score.reason
 
 
 def classify(attempts: list[Score], docs_changed: bool | None) -> Health:
@@ -57,6 +71,8 @@ def classify(attempts: list[Score], docs_changed: bool | None) -> Health:
         return "DOCS_ONLY" if docs_changed else "OK"
     if any(passed):
         return "FLAKY"
+    if all(refused(a) for a in attempts):
+        return "BLOCKED"
     return "API_CHANGED" if docs_changed else "API_BROKEN"
 
 
@@ -205,12 +221,14 @@ def monitor_one(
         docs.save(new, s.settings.state / "snapshots", api.id)
         update_meta(folder, docs_sha256=new.sha256)
     failing = sorted({c["id"] for a in attempts for c in a.checks if not c["passed"]})
+    failures = [a for a in attempts if not a.passed]
     return MonitorRow(
         api=api.id,
         ts=datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         health=classify(attempts, changed),
         attempts=[f"{a.checks_passed}/{a.checks_total}" for a in attempts],
         failing=failing,
+        reason=why(failures[-1]) if failures else "",
         docs_changed=changed,
         diff_summary=summary,
     )
@@ -241,8 +259,8 @@ def status_table(history: list[MonitorRow], now: datetime | None = None) -> str:
         return (now - datetime.fromisoformat(ts)).days
 
     out = [
-        "| API | Health | Checks | Last pass | Days since last breakage | Docs |",
-        "|---|---|---|---|---|---|",
+        "| API | Health | Checks | Last pass | Days since last breakage | Docs | Reason |",
+        "|---|---|---|---|---|---|---|",
     ]
     by_api: dict[str, list[MonitorRow]] = {}
     for r in history:
@@ -257,7 +275,8 @@ def status_table(history: list[MonitorRow], now: datetime | None = None) -> str:
         out.append(
             f"| {api} | {last.health} | {last.attempts[-1]} "
             f"| {passes[-1].ts[:10] if passes else 'never'} "
-            f"| {age(breaks[-1].ts) if breaks else 'none recorded'} | {docs_state} |"
+            f"| {age(breaks[-1].ts) if breaks else 'none recorded'} | {docs_state} "
+            f"| {as_code(last.reason[:160]) if last.reason else ''} |"
         )
     return "\n".join(out)
 
@@ -275,6 +294,8 @@ def repair_one(s: Session, folder: Path, model: str) -> tuple[bool, Score, str]:
     before = pipe.rescore(api, checks)
     if before.passed:
         return False, before, "all checks pass; nothing to repair"
+    if refused(before):
+        return False, before, f"{why(before)}; that is not something a new connector can fix"
     if pipe.spec is None:
         raise ValueError(f"{folder} has no spec.json to repair from")
     pipe.model = model

@@ -102,6 +102,9 @@ Choices made while building v1, with the alternatives. Newest last within each g
 - **Docs drift is measured against the docs the connector was built from.** After a repair or
   `d2c monitor --accept-docs` the new docs become the reference; otherwise DOCS_ONLY would never
   clear.
+- **BLOCKED is its own status.** Open Brewery DB failed every check in the first run on GitHub and
+  passed elsewhere. An API that refuses every request is not a broken connector, so it does not count
+  as a breakage and `d2c repair` spends nothing on it. A 401 stays API_BROKEN: the API wants a key.
 
 ## Tooling
 

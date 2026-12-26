@@ -231,6 +231,7 @@ def test_repair_replaces_only_on_a_full_pass(
     folder, session = published(tmp_path, broken, spec_dict)
     row = monitor.monitor_one(session, folder)
     assert (row.health, row.failing) == ("API_BROKEN", ["missing"])
+    assert row.reason.startswith("missing: ")
 
     def client_with(*answers):
         monkeypatch.setattr(
@@ -248,6 +249,24 @@ def test_repair_replaces_only_on_a_full_pass(
     assert replaced and score.passed
     assert "404" in (folder / "connector.py").read_text()
     assert monitor.monitor_one(session, folder).health == "OK"
+
+
+@pytest.mark.docker
+def test_a_blocked_api_is_reported_and_not_repaired(
+    tmp_path, spec_dict, connector_source, tape, offline, monkeypatch
+):
+    folder, session = published(tmp_path, connector_source, spec_dict)
+    urls = {r["url"] for r in tape} | {"https://api.example.com/posts"}
+    refusals = {f"GET {u}": tape[0] | {"url": u, "status": 403, "body": "Forbidden"} for u in urls}
+    monkeypatch.setattr(monitor, "HttpTape", lambda: HttpTape("replay", refusals))
+    script = Script()  # any model call would fail
+    monkeypatch.setattr(
+        monitor, "ModelClient", lambda *a, **k: ModelClient(CostTracker(), provider=script)
+    )
+    row = monitor.monitor_one(session, folder)
+    assert (row.health, row.reason) == ("BLOCKED", "every request was answered with HTTP 403")
+    replaced, _, message = monitor.repair_one(session, folder, "claude-haiku-5-5")
+    assert not replaced and "HTTP 403" in message and not script.requests
 
 
 # --- command line

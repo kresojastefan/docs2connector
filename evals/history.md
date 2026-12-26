@@ -16,3 +16,4 @@ Appended by `d2c gate`. Offline costs are the recorded costs of the replayed ans
 | 2026-12-26 09:06 | Dated report for sharing | PASS | 6/6 | 9/10, $0.0197/connector | 3/3, $0.0199/connector | $0.0000 | `af642b743b` | none |
 | 2026-12-26 09:22 | Security review fixes | PASS | 6/6 | 9/10, $0.0197/connector | 3/3, $0.0199/connector | $0.0000 | `af642b743b` | none |
 | 2026-12-26 09:52 | Second audit fixes | PASS | 6/6 | 9/10, $0.0197/connector | 3/3, $0.0199/connector | $0.0000 | `af642b743b` | none |
+| 2026-12-26 16:13 | monitor: reasons and BLOCKED | PASS | 6/6 | 9/10, $0.0197/connector | not run | $0.0000 | `af642b743b` | none |

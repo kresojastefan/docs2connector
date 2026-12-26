@@ -4,7 +4,7 @@ import pytest
 
 from d2c.docs import make_snapshot
 from d2c.gate import regressions
-from d2c.monitor import MonitorRow, classify, differs, status_table, summarise_diff
+from d2c.monitor import MonitorRow, classify, differs, status_table, summarise_diff, why
 from d2c.pipeline import RunResult
 from d2c.report import leaderboard, matrix, summarise
 from d2c.sandbox import SandboxResult
@@ -69,6 +69,23 @@ def test_monitor_classification():
     assert classify([bad] * 3, False) == classify([bad] * 3, None) == "API_BROKEN"
 
 
+def answered(*statuses, passed=False):
+    log = [{"method": "GET", "url": "https://x.io", "status": s} for s in statuses]
+    log.append({"method": "GET", "url": "https://x.io", "status": 429, "fault": True})  # ours
+    return scored(row(passed, "list_records"), http_log=log)
+
+
+def test_an_api_that_refuses_every_request_is_blocked():
+    no = answered(403, 403, 429)
+    assert classify([no] * 3, False) == classify([no] * 3, True) == "BLOCKED"
+    assert why(no) == "every request was answered with HTTP 403 or 429"
+    assert "statuses" not in no.model_dump()  # saved results keep their format
+    # one real answer, a 401, a server error, or no answer at all is something else
+    for other in (answered(403, 200), answered(401), answered(500), answered()):
+        assert classify([other] * 3, False) == classify([no, no, other], False) == "API_BROKEN"
+    assert classify([no, no, answered(200, passed=True)], False) == "FLAKY"
+
+
 def test_diff_summary_and_status_table():
     text = summarise_diff("GET /v1/a\nlimit\nx", "GET /v2/a\nlimit\nx\nneeds token")
     assert "+2 -1" in text and "endpoints: 2" in text and "auth: 1" in text
@@ -77,7 +94,11 @@ def test_diff_summary_and_status_table():
         MonitorRow(api="a", ts="2026-01-05T00:00:00Z", health="OK", attempts=["2/2"]),
     ]
     table = status_table(rows, datetime(2026, 1, 11, tzinfo=UTC))
-    assert "| a | OK | 2/2 | 2026-01-05 | 10 |" in table
+    assert "| a | OK | 2/2 | 2026-01-05 | 10 | unreachable |  |" in table
+    blocked = MonitorRow(api="b", ts="2026-01-05T00:00:00Z", health="BLOCKED", attempts=["0/2"],
+                         docs_changed=False, reason="a | b")  # fmt: skip
+    table = status_table([blocked], datetime(2026, 1, 11, tzinfo=UTC))
+    assert "| b | BLOCKED | 0/2 | never | none recorded | unchanged | `a / b` |" in table
 
 
 def test_docs_that_print_the_time_are_not_changed():

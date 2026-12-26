@@ -41,3 +41,5 @@ reasons behind choices in [DECISIONS.md](DECISIONS.md).
   for each (`tests/test_boundaries.py`).
 - 2026-12-26: Second audit of the public copy, with another review. Fixed: the README's code example, limits
   in the docs parser, gaps in the scrubber, clean-up when `d2c` is killed.
+- 2026-12-26: First monitor run on GitHub: 13 of 14 OK. The monitor now records why checks fail and has a
+  BLOCKED status for APIs that refuse every request.
