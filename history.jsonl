@@ -12,3 +12,17 @@
 {"api":"swapi","ts":"2026-12-26T15:31:43Z","health":"OK","attempts":["9/9"],"failing":[],"docs_changed":false,"diff_summary":""}
 {"api":"tvmaze","ts":"2026-12-26T15:31:49Z","health":"OK","attempts":["8/8"],"failing":[],"docs_changed":false,"diff_summary":""}
 {"api":"usgs","ts":"2026-12-26T15:31:49Z","health":"OK","attempts":["8/8"],"failing":[],"docs_changed":false,"diff_summary":""}
+{"api":"arxiv","ts":"2026-12-26T17:26:41Z","health":"OK","attempts":["7/7"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"datamuse","ts":"2026-12-26T17:26:11Z","health":"OK","attempts":["7/7"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"frankfurter","ts":"2026-12-26T17:26:12Z","health":"OK","attempts":["7/7"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"gbif","ts":"2026-12-26T17:26:18Z","health":"OK","attempts":["9/9"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"hackernews","ts":"2026-12-26T17:26:10Z","health":"OK","attempts":["7/7"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"jsonplaceholder","ts":"2026-12-26T17:26:14Z","health":"OK","attempts":["8/8"],"failing":[],"reason":"","docs_changed":null,"diff_summary":""}
+{"api":"nager","ts":"2026-12-26T17:26:15Z","health":"OK","attempts":["7/7"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"openbrewerydb","ts":"2026-12-26T17:26:29Z","health":"BLOCKED","attempts":["0/9","0/9","0/9"],"failing":["brewery_not_found","filter_by_city","get_brewery_405","get_brewery_512","list_breweries","paginate_breweries","pagination_stops_south_korea","retry_after_429","search_breweries"],"reason":"every request was answered with HTTP 403 or 429","docs_changed":false,"diff_summary":""}
+{"api":"openlibrary","ts":"2026-12-26T17:26:38Z","health":"OK","attempts":["7/7"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"openmeteo","ts":"2026-12-26T17:26:22Z","health":"OK","attempts":["6/6"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"pokeapi","ts":"2026-12-26T17:26:23Z","health":"OK","attempts":["8/8"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"swapi","ts":"2026-12-26T17:26:32Z","health":"OK","attempts":["9/9"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"tvmaze","ts":"2026-12-26T17:26:33Z","health":"OK","attempts":["8/8"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"usgs","ts":"2026-12-26T17:26:35Z","health":"OK","attempts":["8/8"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
