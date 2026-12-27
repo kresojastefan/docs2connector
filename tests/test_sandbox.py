@@ -2,7 +2,9 @@ from pathlib import Path
 
 import pytest
 
+from d2c.monitor import classify, why
 from d2c.sandbox import Sandbox, check_source
+from d2c.score import score
 
 HOST = {"api.example.com"}
 
@@ -132,6 +134,16 @@ def test_broken_connectors_fail_the_right_check(
     result = run(connector_source.replace(old, new), tape)
     failed = {r["id"]: r["category"] for r in result.results if not r["passed"]}
     assert failed.get(failing) == category
+
+
+@pytest.mark.docker
+@pytest.mark.parametrize("answer,health", [(None, "API_BROKEN"), (403, "BLOCKED")])
+def test_our_own_429_is_not_taken_for_a_refusal(connector_source, tape, answer, health):
+    recordings = [e | {"status": answer, "body": "no"} for e in tape] if answer else []
+    checks = [c for c in CHECKS if c["id"] in ("list", "retry")]
+    result = score(run(connector_source, recordings, checks), 0, len(checks))
+    assert (result.passed, classify([result], False)) == (False, health)
+    assert "429" not in why(result) if answer else not result.statuses
 
 
 @pytest.mark.docker

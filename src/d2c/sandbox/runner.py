@@ -214,7 +214,8 @@ class Sandbox:
             result.results = data["results"]
             result.load_error = data["load_error"]
             result.http_log = [
-                {"method": e["method"], "url": e["url"], "status": e["status"]}
+                # `fault` marks an answer the harness made up, so nobody takes it for the API's own
+                {k: e[k] for k in ("method", "url", "status", "fault") if k in e}
                 for e in data["http_log"]
             ]
             result.recordings = data.get("recordings", [])
