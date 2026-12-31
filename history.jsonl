@@ -82,3 +82,17 @@
 {"api":"swapi","ts":"2026-12-30T10:45:34Z","health":"OK","attempts":["9/9"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
 {"api":"tvmaze","ts":"2026-12-30T10:45:38Z","health":"DOCS_ONLY","attempts":["8/8"],"failing":[],"reason":"","docs_changed":true,"diff_summary":"docs text changed (only the old hash was kept, so no diff is available)"}
 {"api":"usgs","ts":"2026-12-30T10:45:38Z","health":"OK","attempts":["8/8"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"arxiv","ts":"2026-12-31T10:55:54Z","health":"OK","attempts":["7/7"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"datamuse","ts":"2026-12-31T10:55:24Z","health":"OK","attempts":["7/7"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"frankfurter","ts":"2026-12-31T10:55:24Z","health":"OK","attempts":["7/7"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"gbif","ts":"2026-12-31T10:55:31Z","health":"OK","attempts":["9/9"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"hackernews","ts":"2026-12-31T10:55:24Z","health":"OK","attempts":["7/7"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"jsonplaceholder","ts":"2026-12-31T10:55:28Z","health":"DOCS_ONLY","attempts":["8/8"],"failing":[],"reason":"","docs_changed":true,"diff_summary":"+1 -1 lines"}
+{"api":"nager","ts":"2026-12-31T10:55:28Z","health":"OK","attempts":["7/7"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"openbrewerydb","ts":"2026-12-31T10:55:41Z","health":"BLOCKED","attempts":["0/9","0/9","0/9"],"failing":["brewery_not_found","filter_by_city","get_brewery_405","get_brewery_512","list_breweries","paginate_breweries","pagination_stops_south_korea","retry_after_429","search_breweries"],"reason":"every request was answered with HTTP 403","docs_changed":true,"diff_summary":"docs text changed (only the old hash was kept, so no diff is available)"}
+{"api":"openlibrary","ts":"2026-12-31T10:55:38Z","health":"DOCS_ONLY","attempts":["7/7"],"failing":[],"reason":"","docs_changed":true,"diff_summary":"docs text changed (only the old hash was kept, so no diff is available)"}
+{"api":"openmeteo","ts":"2026-12-31T10:55:35Z","health":"OK","attempts":["6/6"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"pokeapi","ts":"2026-12-31T10:55:36Z","health":"OK","attempts":["8/8"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"swapi","ts":"2026-12-31T10:55:43Z","health":"OK","attempts":["9/9"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
+{"api":"tvmaze","ts":"2026-12-31T10:55:46Z","health":"DOCS_ONLY","attempts":["8/8"],"failing":[],"reason":"","docs_changed":true,"diff_summary":"docs text changed (only the old hash was kept, so no diff is available)"}
+{"api":"usgs","ts":"2026-12-31T10:55:44Z","health":"OK","attempts":["8/8"],"failing":[],"reason":"","docs_changed":false,"diff_summary":""}
